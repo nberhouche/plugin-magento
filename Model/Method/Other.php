@@ -1,20 +1,20 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\Method;
+namespace Lyranetwork\Scellius\Model\Method;
 
-use Lyranetwork\Payzen\Helper\Data;
+use Lyranetwork\Scellius\Helper\Data;
 
-class Other extends Payzen
+class Other extends Scellius
 {
-    protected $_code = \Lyranetwork\Payzen\Helper\Data::METHOD_OTHER;
-    protected $_formBlockType = \Lyranetwork\Payzen\Block\Payment\Form\Other::class;
+    protected $_code = \Lyranetwork\Scellius\Helper\Data::METHOD_OTHER;
+    protected $_formBlockType = \Lyranetwork\Scellius\Block\Payment\Form\Other::class;
 
     protected $_canUseInternal = false;
 
@@ -24,26 +24,26 @@ class Other extends Payzen
     protected function setExtraFields($order)
     {
         $info = $this->getInfoInstance();
-        $this->payzenRequest->set('payment_cards', $info->getCcType());
+        $this->scelliusRequest->set('payment_cards', $info->getCcType());
 
-        $option = @unserialize($info->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::OTHER_OPTION));
+        $option = @unserialize($info->getAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::OTHER_OPTION));
 
         // Check if capture_delay and validation_mode are overriden.
         if (isset($option['capture_delay']) && is_numeric($option['capture_delay'])) {
-            $this->payzenRequest->set('capture_delay', $option['capture_delay']);
+            $this->scelliusRequest->set('capture_delay', $option['capture_delay']);
         }
 
         if (isset($option['validation_mode']) && ($option['validation_mode'] !== '-1')) {
-            $this->payzenRequest->set('validation_mode', $option['validation_mode']);
+            $this->scelliusRequest->set('validation_mode', $option['validation_mode']);
         }
 
         // Add cart data.
         if (isset($option['cart_data']) && ($option['cart_data'] === '1')) {
-            $this->checkoutHelper->setCartData($order, $this->payzenRequest, true);
+            $this->checkoutHelper->setCartData($order, $this->scelliusRequest, true);
         }
 
         if (isset($option['embedded_mode']) && ($option['embedded_mode'] === '1')) {
-            $this->payzenRequest->set('embedded_mode', $option['embedded_mode']);
+            $this->scelliusRequest->set('embedded_mode', $option['embedded_mode']);
         }
     }
 
@@ -58,12 +58,12 @@ class Other extends Payzen
         parent::assignData($data);
 
         $info = $this->getInfoInstance();
-        $payzenData = $this->extractPaymentData($data);
+        $scelliusData = $this->extractPaymentData($data);
 
         // Load option information.
-        $option = $this->_getMeans($payzenData->getData('payzen_other_option'));
+        $option = $this->_getMeans($scelliusData->getData('scellius_other_option'));
         if ($option) {
-            $info->setCcType($option['means'])->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::OTHER_OPTION, serialize($option));
+            $info->setCcType($option['means'])->setAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::OTHER_OPTION, serialize($option));
         }
 
         return $this;
@@ -164,7 +164,7 @@ class Other extends Payzen
 
     public function getSupportedPaymentMeans()
     {
-        $supportedCards = \Lyranetwork\Payzen\Model\Api\Form\Api::getSupportedCardTypes();
+        $supportedCards = \Lyranetwork\Scellius\Model\Api\Form\Api::getSupportedCardTypes();
 
         // Added payment means.
         $addedCards = $this->getAddedPaymentMeans();

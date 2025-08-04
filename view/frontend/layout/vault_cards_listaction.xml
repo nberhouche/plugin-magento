@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -14,16 +14,16 @@
     <update handle="customer_account" />
 
     <head>
-        <css src="Lyranetwork_Payzen::css/payzen.css" />
+        <css src="Lyranetwork_Scellius::css/scellius.css" />
     </head>
 
     <body>
         <referenceContainer name="head.additional">
-            <block class="Lyranetwork\Payzen\Block\Payment\Rest\Head" name="payzen_rest_head" template="Lyranetwork_Payzen::payment/rest/head.phtml" />
+            <block class="Lyranetwork\Scellius\Block\Payment\Rest\Head" name="scellius_rest_head" template="Lyranetwork_Scellius::payment/rest/head.phtml" />
         </referenceContainer>
 
         <referenceContainer name="content">
-            <block class="Lyranetwork\Payzen\Block\Customer\Wallet" name="payzen_wallet_renderer" cacheable="false" template="Lyranetwork_Payzen::customer/payment_means.phtml" />
+            <block class="Lyranetwork\Scellius\Block\Customer\Wallet" name="scellius_wallet_renderer" cacheable="false" template="Lyranetwork_Scellius::customer/payment_means.phtml" />
         </referenceContainer>
     </body>
 </page>

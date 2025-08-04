@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Customer;
+namespace Lyranetwork\Scellius\Controller\Customer;
 
 use Magento\Customer\Model\Session;
 use Magento\Framework\App\Action\Context;
@@ -15,19 +15,19 @@ use Magento\Framework\App\Action\Context;
 class Cancel extends AbstractAction
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Payment
+     * @var \Lyranetwork\Scellius\Helper\Payment
      */
     protected $paymentHelper;
 
     /**
      * @param Context $context
      * @param Session $customerSession
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Scellius\Helper\Payment $paymentHelper
      */
     public function __construct(
         Context $context,
         Session $customerSession,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper
+        \Lyranetwork\Scellius\Helper\Payment $paymentHelper
     ) {
         $this->paymentHelper = $paymentHelper;
 

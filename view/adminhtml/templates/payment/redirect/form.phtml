@@ -1,7 +1,7 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -9,7 +9,7 @@
  */
 ?>
 
-<form id="payzen_payment_form" action="<?php echo $block->escapeUrl($block->getFormAction()); ?>" method="POST">
+<form id="scellius_payment_form" action="<?php echo $block->escapeUrl($block->getFormAction()); ?>" method="POST">
     <?php foreach ($block->getFormFields() as $key => $value) : ?>
         <input type="hidden"
                name="<?php echo $block->escapeHtml($key); ?>"
@@ -21,12 +21,12 @@
             <tbody>
                 <tr>
                     <td style="vertical-align: middle;">
-                        <img src="<?php echo $block->escapeUrl($block->getViewFileUrl('Lyranetwork_Payzen::images/loading.gif')); ?>"
+                        <img src="<?php echo $block->escapeUrl($block->getViewFileUrl('Lyranetwork_Scellius::images/loading.gif')); ?>"
                              style="margin-right: 5px;">
                     </td>
                     <td style="vertical-align: middle;">
                         <span style="font-weight: bold;">
-                            <?php echo $block->escapeHtml(__('Please wait a moment. This page will transfer your data to PayZen payment gateway in a few seconds.')); ?>
+                            <?php echo $block->escapeHtml(__('Please wait a moment. This page will transfer your data to Scellius payment gateway in a few seconds.')); ?>
                         </span><br />
                         <span>
                             <?php echo $block->escapeHtml(__('If nothing happens in 10 seconds, click the button below.'));?>
@@ -40,7 +40,7 @@
             <button title="<?php echo $block->escapeHtml(__('Send')); ?>"
                     type="submit" class="action-default scalable primary"
                     data-ui-id="widget-button-4"
-                    id="payzen_payment_form_btn">
+                    id="scellius_payment_form_btn">
                 <span><?php echo $block->escapeHtml(__('Send')); ?></span>
             </button>
         </div>
@@ -52,10 +52,10 @@
         'jquery'
     ], function($) {
         $(function() {
-            $('#payzen_payment_form').submit(function() {
-                $('#payzen_payment_form_btn').prop('disabled', true);
+            $('#scellius_payment_form').submit(function() {
+                $('#scellius_payment_form_btn').prop('disabled', true);
             });
-            $('#payzen_payment_form').submit();
+            $('#scellius_payment_form').submit();
         });
     });
 </script>

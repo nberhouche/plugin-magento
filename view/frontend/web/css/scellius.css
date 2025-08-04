@@ -1,0 +1,123 @@
+.scellius-standard-cc-block {
+    display: none;
+}
+
+.scellius-sepa-cc-block {
+    display: none;
+}
+
+ul.scellius-identifier {
+    list-style-type: none;
+    display: initial;
+}
+
+a.scellius-payment-link {
+    color: #39C;
+    text-decoration: none;
+    font-family: Georgia,Times,"Times New Roman",serif;
+    font-size: 16px;
+}
+
+.kr-form-error span a {
+    all: inherit !important;
+    text-decoration: underline !important;
+    cursor: pointer !important;
+}
+
+.scellius-multi fieldset div.field {
+    float: left;
+    width: 50%;
+}
+
+.scellius-choozeo fieldset div.field {
+    float: left;
+    width: 50%;
+}
+.scellius-payment-option ul {
+    padding: 5px 5px;
+}
+
+
+.scellius-other fieldset div.field {
+    float: left;
+    width: 50%;
+}
+
+.scellius_review .small {
+    font-size: 10px;
+}
+
+.scellius_review {
+    margin-top: 10px;
+    margin-left: 20px;
+    border: 1px solid black;
+    font-size: 13px !important;
+    width: 50%;
+}
+
+.scellius_review thead tr {
+    border-bottom: 1px solid black;
+}
+
+.scellius_review .scellius_bold {
+    font-weight: bold;
+}
+
+.scellius_review td, .scellius_review th {
+    padding: 5px 5px;
+}
+
+button.kr-popin-button {
+    display: none !important;
+    width: 0;
+    height: 0;
+}
+
+.kr-smart-form .kr-smart-form-wrapper.kr-type-popin button.kr-smart-form-modal-button {
+    display: none !important;
+}
+
+div.kr-smart-form-list-section-name {
+    font-weight: bold !important;
+}
+
+div.scellius-hide-wallet-elements {
+    display: none !important;
+}
+
+.scellius-card {
+    display: inline !important;
+}
+
+.scellius-card img, .scellius-card span {
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.scellius-card img {
+    max-width: 90px;
+    max-height: 30px;
+}
+
+.scellius-card span {
+    height: 30px;
+}
+
+.scellius-confirm-delete {
+    max-width: 750px;
+    margin: auto;
+}
+
+.scellius-confirm-delete .modal-footer {
+    text-align: right;
+}
+
+.loading-mask .loader p {
+    display: block;
+    font-size: 16px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    margin-top: -50px;
+    margin-left: -100px;
+}

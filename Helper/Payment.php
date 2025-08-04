@@ -1,58 +1,58 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Helper;
+namespace Lyranetwork\Scellius\Helper;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
+use Lyranetwork\Scellius\Model\Api\Form\Api as ScelliusApi;
 
 class Payment
 {
     // Key to save if payment is by identifier.
-    const IDENTIFIER = 'payzen_identifier';
-    const SEPA_IDENTIFIER = 'payzen_sepa_identifier';
+    const IDENTIFIER = 'scellius_identifier';
+    const SEPA_IDENTIFIER = 'scellius_sepa_identifier';
 
-    const TOKEN_DATA = 'payzen_token_data'; // Key to save payment token data.
-    const TOKEN = 'payzen_token'; // Key to save payment token.
+    const TOKEN_DATA = 'scellius_token_data'; // Key to save payment token data.
+    const TOKEN = 'scellius_token'; // Key to save payment token.
 
     // Key to save choosen multi option.
-    const MULTI_OPTION = 'payzen_multi_option';
+    const MULTI_OPTION = 'scellius_multi_option';
 
     // Key to save choosen Choozeo option.
-    const CHOOZEO_OPTION = 'payzen_choozeo_option';
+    const CHOOZEO_OPTION = 'scellius_choozeo_option';
 
     // Key to save choosen Oney option.
-    const ONEY_OPTION = 'payzen_oney_option';
+    const ONEY_OPTION = 'scellius_oney_option';
 
     // Key to save choosen Full CB option.
-    const FULLCB_OPTION = 'payzen_fullcb_option';
+    const FULLCB_OPTION = 'scellius_fullcb_option';
 
     // Key to save choosen Franfinance option.
-    const FRANFINANCE_OPTION = 'payzen_franfinance_option';
+    const FRANFINANCE_OPTION = 'scellius_franfinance_option';
 
     // Key to save choosen other payment means.
-    const OTHER_OPTION = 'payzen_other_option';
+    const OTHER_OPTION = 'scellius_other_option';
 
     // Key to save risk control results.
-    const RISK_CONTROL = 'payzen_risk_control';
+    const RISK_CONTROL = 'scellius_risk_control';
 
     // Key to save risk assessment results.
-    const RISK_ASSESSMENT = 'payzen_risk_assessment';
+    const RISK_ASSESSMENT = 'scellius_risk_assessment';
 
     // Key to save payment results.
-    const ALL_RESULTS = 'payzen_all_results';
+    const ALL_RESULTS = 'scellius_all_results';
 
     // Key to save Rest Api error message.
-    const REST_ERROR_MESSAGE = 'payzen_rest_error';
+    const REST_ERROR_MESSAGE = 'scellius_rest_error';
 
-    const TRANS_UUID = 'payzen_trans_uuid';
+    const TRANS_UUID = 'scellius_trans_uuid';
 
-    const BRAND_USER_CHOICE = 'payzen_brand_user_choice';
+    const BRAND_USER_CHOICE = 'scellius_brand_user_choice';
 
     const SUCCESS = 1;
     const FAILURE = 2;
@@ -89,12 +89,12 @@ class Payment
     protected $orderSender;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Rest
+     * @var \Lyranetwork\Scellius\Helper\Rest
      */
     protected $restHelper;
 
@@ -140,8 +140,8 @@ class Payment
      * @param \Magento\Customer\Model\CustomerFactory $customerFactory
      * @param \Magento\Customer\Model\ResourceModel\CustomerFactory $customerResourceFactory
      * @param \Magento\Sales\Model\Order\Email\Sender\OrderSender $orderSender
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param \Lyranetwork\Payzen\Helper\Rest $restHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Rest $restHelper
      * @param \Magento\Framework\DataObject\Factory $dataObjectFactory
      * @param \Magento\Sales\Model\Order\Config $orderConfig
      * @param \Magento\Framework\Stdlib\DateTime\TimezoneInterface $timezone
@@ -157,8 +157,8 @@ class Payment
         \Magento\Customer\Model\CustomerFactory $customerFactory,
         \Magento\Customer\Model\ResourceModel\CustomerFactory $customerResourceFactory,
         \Magento\Sales\Model\Order\Email\Sender\OrderSender $orderSender,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-        \Lyranetwork\Payzen\Helper\Rest $restHelper,
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
+        \Lyranetwork\Scellius\Helper\Rest $restHelper,
         \Magento\Framework\DataObject\Factory $dataObjectFactory,
         \Magento\Sales\Model\Order\Config $orderConfig,
         \Magento\Framework\Stdlib\DateTime\TimezoneInterface $timezone,
@@ -188,11 +188,11 @@ class Payment
      * Update order status and eventually create invoice.
      *
      * @param \Magento\Sales\Model\Order $order
-     * @param \Lyranetwork\Payzen\Model\Api\Form\Response $response
+     * @param \Lyranetwork\Scellius\Model\Api\Form\Response $response
      */
     public function registerOrder(
         \Magento\Sales\Model\Order $order,
-        \Lyranetwork\Payzen\Model\Api\Form\Response $response
+        \Lyranetwork\Scellius\Model\Api\Form\Response $response
     ) {
         $this->registry->unregister('current_order');
         $this->registry->register('current_order', $order);
@@ -217,7 +217,7 @@ class Payment
 
         // Try to save gateway identifier if any.
         $method = $order->getPayment()->getMethodInstance();
-        if ($method instanceof \Lyranetwork\Payzen\Model\Method\Sepa)  {
+        if ($method instanceof \Lyranetwork\Scellius\Model\Method\Sepa)  {
             $this->saveSepaIdentifier($order, $response);
         } else {
             $this->saveIdentifier($order, $response);
@@ -241,10 +241,10 @@ class Payment
 
     /**
     * @param Magento\Sales\Model\Order $order
-    * @param \Lyranetwork\Payzen\Model\Api\Form\Response $response
+    * @param \Lyranetwork\Scellius\Model\Api\Form\Response $response
     * @param boolean $registerOrder
     */
-    public function updateTotalPaidAmount(\Magento\Sales\Model\Order $order, \Lyranetwork\Payzen\Model\Api\Form\Response $response, $registerOrder = false) {
+    public function updateTotalPaidAmount(\Magento\Sales\Model\Order $order, \Lyranetwork\Scellius\Model\Api\Form\Response $response, $registerOrder = false) {
        $multi = ($response->get('payment_config') != null) ? (strpos($response->get('payment_config'), 'MULTI') !== false) : false;
        $isMultiRecurrence = $response->get('occurrence_type') && in_array($response->get('occurrence_type'), ['RECURRENT_INITIAL', 'RECURRENT_INTERMEDIAIRE', 'RECURRENT_FINAL']);
 
@@ -253,7 +253,7 @@ class Payment
        }
 
        if ($registerOrder && ! $response->isToValidatePayment()) {
-           $currency = PayzenApi::findCurrencyByNumCode($response->get('currency'));
+           $currency = ScelliusApi::findCurrencyByNumCode($response->get('currency'));
            $totalPaid = round($currency->convertAmountToFloat($response->get('effective_amount')), $currency->getDecimals());
        } else {
            $orderTransactions = $this->dataHelper->getTransactionsList($this->convertTransactionType($response->getTransStatus()), $order->getId());
@@ -266,7 +266,7 @@ class Payment
                $additionalInfo = $txn->getAdditionalInformation(\Magento\Sales\Model\Order\Payment\Transaction::RAW_DETAILS);
                $transStatus = $additionalInfo['Transaction Status'];
 
-               if (! $transStatus || in_array($transStatus, PayzenApi::getPendingStatuses(), true)) {
+               if (! $transStatus || in_array($transStatus, ScelliusApi::getPendingStatuses(), true)) {
                    continue;
                }
 
@@ -283,17 +283,17 @@ class Payment
      * Get new order state and status according to gateway response.
      *
      * @param \Magento\Sales\Model\Order $order
-     * @param \Lyranetwork\Payzen\Model\Api\Form\Response $response
+     * @param \Lyranetwork\Scellius\Model\Api\Form\Response $response
      * @param boolean $ignoreFraud
      * @return \Magento\Framework\DataObject
      */
     public function nextOrderState(
         \Magento\Sales\Model\Order $order,
-        \Lyranetwork\Payzen\Model\Api\Form\Response $response,
+        \Lyranetwork\Scellius\Model\Api\Form\Response $response,
         $ignoreFraud = false
     ) {
         if ($response->isToValidatePayment()) {
-            $newStatus = 'payzen_to_validate';
+            $newStatus = 'scellius_to_validate';
             $newState = \Magento\Sales\Model\Order::STATE_PAYMENT_REVIEW;
         } elseif ($response->isPendingPayment()) {
             $newStatus = 'payment_review';
@@ -301,7 +301,7 @@ class Payment
         } else {
             if ($this->isSepa($response)) {
                 // Pending funds transfer order state.
-                $newStatus = 'payzen_pending_transfer';
+                $newStatus = 'scellius_pending_transfer';
             } else {
                 $newStatus = $this->dataHelper->getCommonConfigData(
                     'registered_order_status',
@@ -332,7 +332,7 @@ class Payment
         return $stateObject;
     }
 
-    public function updatePaymentInfo(\Magento\Sales\Model\Order $order, \Lyranetwork\Payzen\Model\Api\Form\Response $response, $registerOrder = false)
+    public function updatePaymentInfo(\Magento\Sales\Model\Order $order, \Lyranetwork\Scellius\Model\Api\Form\Response $response, $registerOrder = false)
     {
         $this->dataHelper->log("Updating payment information for order #{$order->getIncrementId()}.");
 
@@ -347,8 +347,8 @@ class Payment
             ->setCcType($response->get('card_brand'))
             ->setCcStatus($response->getResult())
             ->setCcStatusDescription($response->get('error_message') ?: $response->getMessage())
-            ->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::ALL_RESULTS, serialize($response->getAllResults()))
-            ->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::TRANS_UUID, $response->get('trans_uuid'));
+            ->setAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::ALL_RESULTS, serialize($response->getAllResults()))
+            ->setAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::TRANS_UUID, $response->get('trans_uuid'));
 
         $restErrorMsg = $response->get('error_message');
         if ($restErrorMsg) {
@@ -356,12 +356,12 @@ class Payment
                 $restErrorMsg .= ' ' . $response->get('detailed_error_message');
             }
 
-            $order->getPayment()->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::REST_ERROR_MESSAGE, $restErrorMsg);
+            $order->getPayment()->setAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::REST_ERROR_MESSAGE, $restErrorMsg);
         } else {
-            $order->getPayment()->unsAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::REST_ERROR_MESSAGE);
+            $order->getPayment()->unsAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::REST_ERROR_MESSAGE);
         }
 
-        $currency = PayzenApi::findCurrencyByNumCode($response->get('currency'));
+        $currency = ScelliusApi::findCurrencyByNumCode($response->get('currency'));
 
         // Authorized amount.
         if ($authorizedAmount = $response->get('authorized_amount')) {
@@ -399,7 +399,7 @@ class Payment
             $brandInfo = json_decode($response->get('brand_management'));
 
             $userChoice = (isset($brandInfo->userChoice) && $brandInfo->userChoice);
-            $order->getPayment()->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::BRAND_USER_CHOICE, $userChoice);
+            $order->getPayment()->setAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::BRAND_USER_CHOICE, $userChoice);
         }
 
         // Save risk control result if any.
@@ -459,7 +459,7 @@ class Payment
                 }
             }
 
-            $order->getPayment()->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::BRAND_USER_CHOICE, $userChoice);
+            $order->getPayment()->setAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::BRAND_USER_CHOICE, $userChoice);
         } else {
             // Save payment infos to sales_flat_order_payment.
             $order->getPayment()
@@ -484,13 +484,13 @@ class Payment
             $totalAmount = (int) $response->get('amount');
 
             // Get choosen payment option if any.
-            $option = @unserialize($order->getPayment()->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::MULTI_OPTION));
+            $option = @unserialize($order->getPayment()->getAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::MULTI_OPTION));
 
             // Check if it's the first installment.
             $multi = ($response->get('payment_config') != null) ? (strpos($response->get('payment_config'), 'MULTI') !== false) : false;
             $isFirstInstallment = $registerOrder && $multi;
 
-            if ($isFirstInstallment && (stripos($order->getPayment()->getMethod(), 'payzen_multi') === 0)
+            if ($isFirstInstallment && (stripos($order->getPayment()->getMethod(), 'scellius_multi') === 0)
                 && is_array($option) && ! empty($option)) {
                 $count = (int) $option['count'];
 
@@ -530,7 +530,7 @@ class Payment
                     if (($rate = $response->get('change_rate')) && $response->get('effective_currency') &&
                         ($response->get('currency') !== $response->get('effective_currency'))) {
                         // Effective amount.
-                        $effectiveCurrency = PayzenApi::findCurrencyByNumCode($response->get('effective_currency'));
+                        $effectiveCurrency = ScelliusApi::findCurrencyByNumCode($response->get('effective_currency'));
 
                         $effectiveAmount = round(
                             $effectiveCurrency->convertAmountToFloat(round($amount / $rate)),
@@ -578,7 +578,7 @@ class Payment
                 if ($response->get('effective_currency') &&
                     ($response->get('currency') !== $response->get('effective_currency'))) {
                     // Effective amount.
-                    $effectiveCurrency = PayzenApi::findCurrencyByNumCode($response->get('effective_currency'));
+                    $effectiveCurrency = ScelliusApi::findCurrencyByNumCode($response->get('effective_currency'));
 
                     $effectiveAmount = round(
                         $effectiveCurrency->convertAmountToFloat($response->get('effective_amount')),
@@ -646,7 +646,7 @@ class Payment
 
     public function saveIdentifier(
         \Magento\Sales\Model\Order $order,
-        \Lyranetwork\Payzen\Model\Api\Form\Response $response
+        \Lyranetwork\Scellius\Model\Api\Form\Response $response
     ) {
         if (! $order->getCustomerId()) {
             return;
@@ -668,17 +668,17 @@ class Payment
             $this->dataHelper->log("Identifier for customer #{$customer->getId()} successfully created" .
                  ' or updated on payment gateway. Let us save it to customer entity.');
 
-            $customerData->setCustomAttribute('payzen_identifier', $response->get('identifier'));
+            $customerData->setCustomAttribute('scellius_identifier', $response->get('identifier'));
 
             // Mask card number and save it to customer entity.
-            $customerData->setCustomAttribute('payzen_masked_pan', $this->maskPan($response));
+            $customerData->setCustomAttribute('scellius_masked_pan', $this->maskPan($response));
 
             try {
                 $customer->updateData($customerData);
 
                 $customerResource = $this->customerResourceFactory->create();
-                $customerResource->saveAttribute($customer, 'payzen_identifier');
-                $customerResource->saveAttribute($customer, 'payzen_masked_pan');
+                $customerResource->saveAttribute($customer, 'scellius_identifier');
+                $customerResource->saveAttribute($customer, 'scellius_masked_pan');
 
                 $this->dataHelper->log("Identifier for customer #{$customer->getId()} successfully saved to customer entity.");
             } catch (\Exception $e) {
@@ -692,7 +692,7 @@ class Payment
 
     public function saveSepaIdentifier(
         \Magento\Sales\Model\Order $order,
-        \Lyranetwork\Payzen\Model\Api\Form\Response $response
+        \Lyranetwork\Scellius\Model\Api\Form\Response $response
     ) {
         if (! $order->getCustomerId()) {
             return;
@@ -710,17 +710,17 @@ class Payment
             $this->dataHelper->log("Identifier for customer #{$customer->getId()} successfully created" .
                 ' or updated on payment gateway. Let us save it to customer entity.');
 
-            $customerData->setCustomAttribute('payzen_sepa_identifier', $response->get('identifier'));
+            $customerData->setCustomAttribute('scellius_sepa_identifier', $response->get('identifier'));
 
             // Mask IBAN and save it to customer entity.
-            $customerData->setCustomAttribute('payzen_sepa_iban_bic', $this->maskPan($response));
+            $customerData->setCustomAttribute('scellius_sepa_iban_bic', $this->maskPan($response));
 
             try {
                 $customer->updateData($customerData);
 
                 $customerResource = $this->customerResourceFactory->create();
-                $customerResource->saveAttribute($customer, 'payzen_sepa_identifier');
-                $customerResource->saveAttribute($customer, 'payzen_sepa_iban_bic');
+                $customerResource->saveAttribute($customer, 'scellius_sepa_identifier');
+                $customerResource->saveAttribute($customer, 'scellius_sepa_iban_bic');
 
                 $this->dataHelper->log("Identifier for customer #{$customer->getId()} successfully saved to customer entity.");
             } catch (\Exception $e) {
@@ -761,7 +761,7 @@ class Payment
                 $requestData = ['paymentMethodToken' => $identifier];
 
                 // Perform REST request to cancel identifier.
-                $client = new \Lyranetwork\Payzen\Model\Api\Rest\Api(
+                $client = new \Lyranetwork\Scellius\Model\Api\Rest\Api(
                     $this->dataHelper->getCommonConfigData('rest_url'),
                     $this->dataHelper->getCommonConfigData('site_id'),
                     $this->restHelper->getPrivateKey()
@@ -894,11 +894,11 @@ class Payment
      * Cancel order.
      *
      * @param \Magento\Sales\Model\Order $order
-     * @param \Lyranetwork\Payzen\Model\Api\Form\Response $response
+     * @param \Lyranetwork\Scellius\Model\Api\Form\Response $response
      */
     public function cancelOrder(
         \Magento\Sales\Model\Order $order,
-        \Lyranetwork\Payzen\Model\Api\Form\Response $response
+        \Lyranetwork\Scellius\Model\Api\Form\Response $response
     ) {
         $this->dataHelper->log("Canceling order #{$order->getIncrementId()}.");
 
@@ -926,11 +926,11 @@ class Payment
      * Un-cancel order.
      *
      * @param \Magento\Sales\Model\Order $order
-     * @param \Lyranetwork\Payzen\Model\Api\Form\Response $response
+     * @param \Lyranetwork\Scellius\Model\Api\Form\Response $response
      */
     public function unCancelOrder(
         \Magento\Sales\Model\Order $order,
-        \Lyranetwork\Payzen\Model\Api\Form\Response $response
+        \Lyranetwork\Scellius\Model\Api\Form\Response $response
     ) {
         $order = $this->orderManagement->place($order);
 
@@ -1023,14 +1023,14 @@ class Payment
     /**
      * Convert gateway transaction status to magento transaction type.
      *
-     * @param string $payzenType
+     * @param string $scelliusType
      * @return string
      */
-    public function convertTransactionType($payzenType)
+    public function convertTransactionType($scelliusType)
     {
         $type = false;
 
-        switch ($payzenType) {
+        switch ($scelliusType) {
             case 'UNDER_VERIFICATION':
             case 'INITIAL':
             case 'WAITING_AUTHORISATION_TO_VALIDATE':

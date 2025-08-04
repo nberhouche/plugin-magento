@@ -1,18 +1,18 @@
 {
-	"name" : "lyranetwork/module-payzen",
-	"description" : "PayZen payment platform integration for Magento 2",
+	"name" : "lyranetwork/module-lyranetwork-magento",
+	"description" : "Scellius payment platform integration for Magento 2",
 	"require" : {
 		"php" : "~7|~8"
 	},
 	"type" : "magento2-module",
-	"version" : "2.11.3",
+	"version" : "2.11.4",
 	"license" : "OSL-3.0",
 	"autoload" : {
 		"files" : [
 			"registration.php"
 		],
 		"psr-4" : {
-			"Lyranetwork\\Payzen\\" : ""
+			"Lyranetwork\\Scellius\\" : ""
 		}
 	}
 }

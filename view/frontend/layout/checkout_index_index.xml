@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -12,12 +12,12 @@
 
 <page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
-        <css src="Lyranetwork_Payzen::css/payzen.css" />
+        <css src="Lyranetwork_Scellius::css/scellius.css" />
     </head>
 
     <body>
         <referenceContainer name="head.additional">
-            <block class="Lyranetwork\Payzen\Block\Payment\Rest\Head" name="payzen_rest_head" template="Lyranetwork_Payzen::payment/rest/head.phtml" />
+            <block class="Lyranetwork\Scellius\Block\Payment\Rest\Head" name="scellius_rest_head" template="Lyranetwork_Scellius::payment/rest/head.phtml" />
         </referenceContainer>
 
         <referenceBlock name="checkout.root">
@@ -36,37 +36,37 @@
                                                         <item name="renders" xsi:type="array">
                                                             <!-- Merge payment method renders here. -->
                                                             <item name="children" xsi:type="array">
-                                                                <item name="payzen-payments" xsi:type="array">
-                                                                    <item name="component" xsi:type="string">Lyranetwork_Payzen/js/view/payment/payzen-payments</item>
+                                                                <item name="scellius-payments" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Lyranetwork_Scellius/js/view/payment/scellius-payments</item>
                                                                     <item name="methods" xsi:type="array">
-                                                                        <item name="payzen_standard" xsi:type="array">
+                                                                        <item name="scellius_standard" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_multi" xsi:type="array">
+                                                                        <item name="scellius_multi" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_gift" xsi:type="array">
+                                                                        <item name="scellius_gift" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_choozeo" xsi:type="array">
+                                                                        <item name="scellius_choozeo" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_oney" xsi:type="array">
+                                                                        <item name="scellius_oney" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_fullcb" xsi:type="array">
+                                                                        <item name="scellius_fullcb" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_sepa" xsi:type="array">
+                                                                        <item name="scellius_sepa" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_paypal" xsi:type="array">
+                                                                        <item name="scellius_paypal" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_franfinance" xsi:type="array">
+                                                                        <item name="scellius_franfinance" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_other" xsi:type="array">
+                                                                        <item name="scellius_other" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
                                                                     </item>

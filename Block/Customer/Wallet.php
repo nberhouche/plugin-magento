@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Customer;
+namespace Lyranetwork\Scellius\Block\Customer;
 
 class Wallet extends \Magento\Vault\Block\Customer\CreditCards
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
@@ -27,21 +27,21 @@ class Wallet extends \Magento\Vault\Block\Customer\CreditCards
      * @param \Magento\Framework\View\Element\Template\Context $context
      * @param \Magento\Vault\Model\CustomerTokenManagement $customerTokenManagement,
      * @param \Magento\Customer\Model\Session $customerSession
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
      * @param array $data
      */
     public function __construct(
         \Magento\Framework\View\Element\Template\Context $context,
         \Magento\Vault\Model\CustomerTokenManagement $customerTokenManagement,
         \Magento\Customer\Model\Session $customerSession,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
         array $data = []
     ) {
         $this->customerSession = $customerSession;
         $this->dataHelper = $dataHelper;
         parent::__construct($context, $customerTokenManagement);
 
-        $this->method = $this->dataHelper->getMethodInstance(\Lyranetwork\Payzen\Helper\Data::METHOD_STANDARD);
+        $this->method = $this->dataHelper->getMethodInstance(\Lyranetwork\Scellius\Helper\Data::METHOD_STANDARD);
     }
 
     /**
@@ -60,12 +60,12 @@ class Wallet extends \Magento\Vault\Block\Customer\CreditCards
         }
 
         $aliasIds = [
-            'payzen_identifier' => 'payzen_masked_pan',
-            'payzen_sepa_identifier' => 'payzen_sepa_iban_bic'
+            'scellius_identifier' => 'scellius_masked_pan',
+            'scellius_sepa_identifier' => 'scellius_sepa_iban_bic'
         ];
 
         if ($identifier) {
-            $identifierToUnset = ($identifier == 'payzen_identifier') ? 'payzen_sepa_identifier' : 'payzen_identifier';
+            $identifierToUnset = ($identifier == 'scellius_identifier') ? 'scellius_sepa_identifier' : 'scellius_identifier';
             unset($aliasIds[$identifierToUnset]);
         }
 

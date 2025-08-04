@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -11,5 +11,5 @@
 -->
 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
-    <template id="payzen_support_email_template" label="Payzen Support Email" file="payzen_support_email.html" type="html" module="Lyranetwork_Payzen" area="adminhtml" />
+    <template id="scellius_support_email_template" label="Scellius Support Email" file="scellius_support_email.html" type="html" module="Lyranetwork_Scellius" area="adminhtml" />
 </config>

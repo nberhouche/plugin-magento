@@ -1,7 +1,7 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -9,7 +9,7 @@
  */
 ?>
 
-<form id="payzen_payment_form" action="<?php echo $block->escapeUrl($block->getFormAction()); ?>" method="POST">
+<form id="scellius_payment_form" action="<?php echo $block->escapeUrl($block->getFormAction()); ?>" method="POST">
     <?php
     $fields = $block->getFormFields();
 
@@ -25,9 +25,9 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
-        document.getElementById("payzen_payment_form").submit(function() {
-            document.getElementById("payzen_payment_form_btn").prop('disabled', true);
+        document.getElementById("scellius_payment_form").submit(function() {
+            document.getElementById("scellius_payment_form_btn").prop('disabled', true);
         });
-        document.getElementById("payzen_payment_form").submit();
+        document.getElementById("scellius_payment_form").submit();
     });
 </script>

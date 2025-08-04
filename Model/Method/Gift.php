@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\Method;
+namespace Lyranetwork\Scellius\Model\Method;
 
-class Gift extends Payzen
+class Gift extends Scellius
 {
-    protected $_code = \Lyranetwork\Payzen\Helper\Data::METHOD_GIFT;
-    protected $_formBlockType = \Lyranetwork\Payzen\Block\Payment\Form\Gift::class;
+    protected $_code = \Lyranetwork\Scellius\Helper\Data::METHOD_GIFT;
+    protected $_formBlockType = \Lyranetwork\Scellius\Block\Payment\Form\Gift::class;
 
     protected $_canRefund = false;
     protected $_canRefundInvoicePartial = false;
@@ -22,7 +22,7 @@ class Gift extends Payzen
         $info = $this->getInfoInstance();
 
         // Override payment_cards.
-        $this->payzenRequest->set('payment_cards', $info->getCcType());
+        $this->scelliusRequest->set('payment_cards', $info->getCcType());
     }
 
     /**
@@ -37,8 +37,8 @@ class Gift extends Payzen
 
         $info = $this->getInfoInstance();
 
-        $payzenData = $this->extractPaymentData($data);
-        $info->setCcType($payzenData->getData('payzen_gift_cc_type'));
+        $scelliusData = $this->extractPaymentData($data);
+        $info->setCcType($scelliusData->getData('scellius_gift_cc_type'));
 
         return $this;
     }

@@ -1,15 +1,15 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Helper;
+namespace Lyranetwork\Scellius\Helper;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
+use Lyranetwork\Scellius\Model\Api\Form\Api as ScelliusApi;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Filesystem\DirectoryList;
@@ -17,17 +17,17 @@ use Magento\Sales\Api\Data\TransactionInterface;
 
 class Data extends \Magento\Framework\App\Helper\AbstractHelper
 {
-    const METHOD_STANDARD = 'payzen_standard';
-    const METHOD_MULTI = 'payzen_multi';
-    const METHOD_CHOOZEO = 'payzen_choozeo';
-    const METHOD_SEPA = 'payzen_sepa';
-    const METHOD_GIFT = 'payzen_gift';
-    const METHOD_ONEY = 'payzen_oney';
-    const METHOD_PAYPAL = 'payzen_paypal';
-    const METHOD_FULLCB = 'payzen_fullcb';
-    const METHOD_FRANFINANCE = 'payzen_franfinance';
-    const METHOD_OTHER = 'payzen_other';
-    const LAST_REAL_ID = 'payzen_last_real_id';
+    const METHOD_STANDARD = 'scellius_standard';
+    const METHOD_MULTI = 'scellius_multi';
+    const METHOD_CHOOZEO = 'scellius_choozeo';
+    const METHOD_SEPA = 'scellius_sepa';
+    const METHOD_GIFT = 'scellius_gift';
+    const METHOD_ONEY = 'scellius_oney';
+    const METHOD_PAYPAL = 'scellius_paypal';
+    const METHOD_FULLCB = 'scellius_fullcb';
+    const METHOD_FRANFINANCE = 'scellius_franfinance';
+    const METHOD_OTHER = 'scellius_other';
+    const LAST_REAL_ID = 'scellius_last_real_id';
 
     const MODE_FORM = 1;
     const MODE_LOCAL_TYPE = 2;
@@ -79,7 +79,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     protected $filesystem;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\Logger\Payzen
+     * @var \Lyranetwork\Scellius\Model\Logger\Scellius
      */
     protected $logger;
 
@@ -144,12 +144,12 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     protected $transactionRepository;
 
     /**
-     * @param \Lyranetwork\Payzen\Helper\Context $context
+     * @param \Lyranetwork\Scellius\Helper\Context $context
      * @param \Magento\Store\Model\StoreManagerInterface $storeManager
      * @param \Magento\Framework\App\MaintenanceMode $maintenanceMode
      * @param \Magento\Config\Model\ResourceModel\Config $resourceConfig
      * @param \Magento\Framework\Filesystem $filesystem
-     * @param \Lyranetwork\Payzen\Model\Logger\Payzen
+     * @param \Lyranetwork\Scellius\Model\Logger\Scellius
      * @param \Magento\Framework\App\State $appState
      * @param \Magento\Framework\HTTP\PhpEnvironment\RemoteAddress $remoteAddress
      * @param \Magento\Framework\Filesystem\Io\File $file
@@ -164,12 +164,12 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      * @param \Magento\Sales\Model\Order\Payment\Transaction\Repository $transactionRepository
      */
     public function __construct(
-        \Lyranetwork\Payzen\Helper\Context $context,
+        \Lyranetwork\Scellius\Helper\Context $context,
         \Magento\Store\Model\StoreManagerInterface $storeManager,
         \Magento\Framework\App\MaintenanceMode $maintenanceMode,
         \Magento\Config\Model\ResourceModel\Config $resourceConfig,
         \Magento\Framework\Filesystem $filesystem,
-        \Lyranetwork\Payzen\Model\Logger\Payzen $logger,
+        \Lyranetwork\Scellius\Model\Logger\Scellius $logger,
         \Magento\Framework\App\State $appState,
         \Magento\Framework\HTTP\PhpEnvironment\RemoteAddress $remoteAddress,
         \Magento\Framework\Filesystem\Io\File $file,
@@ -235,7 +235,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
             $scope = ScopeInterface::SCOPE_STORE;
         }
 
-        $value = $this->scopeConfig->getValue('payzen/general/' . $field, $scope, $storeId);
+        $value = $this->scopeConfig->getValue('scellius/general/' . $field, $scope, $storeId);
         return is_string($value) ? trim($value) : $value;
     }
 
@@ -265,12 +265,12 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
             $params['_scope'] = $storeId;
         }
 
-        return $this->_getUrl('payzen/payment/response', $params);
+        return $this->_getUrl('scellius/payment/response', $params);
     }
 
     public function getRestReturnUrl()
     {
-        return $this->_getUrl('payzen/payment_rest/response', ['_secure' => true]);
+        return $this->_getUrl('scellius/payment_rest/response', ['_secure' => true]);
     }
 
     /**
@@ -371,7 +371,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function isUploadFileImageExists($fileName)
     {
-        $filePath = $this->filesystem->getDirectoryRead(DirectoryList::MEDIA)->getAbsolutePath('payzen/images/' . $fileName);
+        $filePath = $this->filesystem->getDirectoryRead(DirectoryList::MEDIA)->getAbsolutePath('scellius/images/' . $fileName);
         return $this->fileExists($filePath);
     }
 
@@ -406,7 +406,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getGroupTitle($path)
     {
-        // $path is as payment_[lang]/payzen/payzen_[group]/payzen_[sub_group]
+        // $path is as payment_[lang]/scellius/scellius_[group]/scellius_[sub_group]
         $parts = explode('/', $path);
         $parentPath = 'payment/' . $parts[1] . '/' . $parts[2]; // We need the second level group.
 
@@ -422,8 +422,8 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         foreach ($options as $option) {
             $this->resourceConfig->saveConfig(
-                'payment/payzen_multi_' . $option['count'] . 'x/model',
-                \Lyranetwork\Payzen\Model\Method\Multix::class,
+                'payment/scellius_multi_' . $option['count'] . 'x/model',
+                \Lyranetwork\Scellius\Model\Method\Multix::class,
                 ScopeConfigInterface::SCOPE_TYPE_DEFAULT,
                 0
             );
@@ -442,7 +442,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
 
         $select = $connection->select()
             ->from($this->resourceConfig->getMainTable())
-            ->where('path LIKE ?', 'payment/payzen\_multi\_%x/model');
+            ->where('path LIKE ?', 'payment/scellius\_multi\_%x/model');
 
         return $connection->fetchAll($select);
     }
@@ -456,8 +456,8 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         foreach ($options as $option) {
             $this->resourceConfig->saveConfig(
-                'payment/payzen_other_' . $option['means'] . '/model',
-                \Lyranetwork\Payzen\Model\Method\Other::class,
+                'payment/scellius_other_' . $option['means'] . '/model',
+                \Lyranetwork\Scellius\Model\Method\Other::class,
                 ScopeConfigInterface::SCOPE_TYPE_DEFAULT,
                 0
             );
@@ -476,7 +476,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
 
         $select = $connection->select()
             ->from($this->resourceConfig->getMainTable())
-            ->where('path LIKE ?', 'payment/payzen\_other\_%/model');
+            ->where('path LIKE ?', 'payment/scellius\_other\_%/model');
 
         return $connection->fetchAll($select);
     }
@@ -536,7 +536,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         $ipAddress = "[IP = {$this->getIpAddress()}]";
 
         $log = '';
-        $log .= 'payzen ' . $version;
+        $log .= 'scellius ' . $version;
         $log .= ' - ' . $currentMethod;
         $log .= ' : ' . $message;
         $log .= ' ' . $ipAddress;
@@ -594,7 +594,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
 
         if ($this->isUploadFileImageExists('cc/' . $name)) {
             return $this->storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA) .
-                'payzen/images/cc/' . $name;
+                'scellius/images/cc/' . $name;
         } else {
             return $this->getCommonConfigData('logo_url') . $name;
         }
@@ -610,13 +610,13 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         if ($this->isUploadFileImageExists($name)) {
             return $this->storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA) .
-                'payzen/images/' . $name;
+                'scellius/images/' . $name;
         } else {
             // Default logo from the installed plugin.
-            $asset = $this->assetRepo->createAsset('Lyranetwork_Payzen::images/' . $name);
+            $asset = $this->assetRepo->createAsset('Lyranetwork_Scellius::images/' . $name);
 
             if ($this->isPublishFileImageExists($asset->getRelativeSourceFilePath())) {
-                return $this->getViewFileUrl('Lyranetwork_Payzen::images/' . $name);
+                return $this->getViewFileUrl('Lyranetwork_Scellius::images/' . $name);
             }
         }
 
@@ -642,8 +642,8 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
 
     public function isOneClickActive()
     {
-        $standardMethod = $this->getMethodInstance(\Lyranetwork\Payzen\Helper\Data::METHOD_STANDARD);
-        $sepaMethod = $this->getMethodInstance(\Lyranetwork\Payzen\Helper\Data::METHOD_SEPA);
+        $standardMethod = $this->getMethodInstance(\Lyranetwork\Scellius\Helper\Data::METHOD_STANDARD);
+        $sepaMethod = $this->getMethodInstance(\Lyranetwork\Scellius\Helper\Data::METHOD_SEPA);
 
         return ($standardMethod->isAvailable() && $standardMethod->isOneClickActive()) ||
             ($sepaMethod->isAvailable() && $sepaMethod->isOneClickActive());
@@ -701,7 +701,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
             $scope = ScopeInterface::SCOPE_STORE;
         }
 
-        $value = $this->scopeConfig->getValue('payment/payzen_standard/card_info_mode', $scope, $storeId);
+        $value = $this->scopeConfig->getValue('payment/scellius_standard/card_info_mode', $scope, $storeId);
         return $this->convertCardDataEntryMode($value);
     }
 
@@ -712,7 +712,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         // Will return the Magento version.
         $cmsVersion = $this->productMetadata->getVersion();
 
-        return $cmsParam . '/' . $cmsVersion . '/' . PayzenApi::shortPhpVersion();
+        return $cmsParam . '/' . $cmsVersion . '/' . ScelliusApi::shortPhpVersion();
     }
 
     public function formatCpfCpnj($cpf_cnpj)

@@ -1,52 +1,52 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Processor;
+namespace Lyranetwork\Scellius\Controller\Processor;
 
-use Lyranetwork\Payzen\Helper\Payment;
-use Lyranetwork\Payzen\Model\ResponseException;
+use Lyranetwork\Scellius\Helper\Payment;
+use Lyranetwork\Scellius\Model\ResponseException;
 
 class ResponseProcessor
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Payment
+     * @var \Lyranetwork\Scellius\Helper\Payment
      */
     protected $paymentHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory
+     * @var \Lyranetwork\Scellius\Model\Api\Form\ResponseFactory
      */
-    protected $payzenResponseFactory;
+    protected $scelliusResponseFactory;
 
     /**
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
-     * @param \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Scellius\Model\Api\Form\ResponseFactory $scelliusResponseFactory
      */
     public function __construct(
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper,
-        \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
+        \Lyranetwork\Scellius\Helper\Payment $paymentHelper,
+        \Lyranetwork\Scellius\Model\Api\Form\ResponseFactory $scelliusResponseFactory
     ) {
         $this->dataHelper = $dataHelper;
         $this->paymentHelper = $paymentHelper;
-        $this->payzenResponseFactory = $payzenResponseFactory;
+        $this->scelliusResponseFactory = $scelliusResponseFactory;
     }
 
     public function execute(
         \Magento\Sales\Model\Order $order,
-        \Lyranetwork\Payzen\Model\Api\Form\Response $response
+        \Lyranetwork\Scellius\Model\Api\Form\Response $response
     ) {
         $this->dataHelper->log("Request authenticated for order #{$order->getIncrementId()}.");
 
@@ -91,8 +91,8 @@ class ResponseProcessor
                 'complete', // Virtual orders.
                 'payment_review', // Pending payments.
                 'fraud', // Fraud status is taken as successful because it's just a suspicion.
-                'payzen_to_validate', // Payment will be OK after manual validation.
-                'payzen_pending_transfer' // For SEPA payments.
+                'scellius_to_validate', // Payment will be OK after manual validation.
+                'scellius_pending_transfer' // For SEPA payments.
             ];
 
             if ($order->isCanceled() && $response->isAcceptedPayment() && $response->getExtInfo('update_order')) {
@@ -138,7 +138,7 @@ class ResponseProcessor
         $storeId = $order->getStore()->getId();
 
         // Load response API.
-        $response = $this->payzenResponseFactory->create(
+        $response = $this->scelliusResponseFactory->create(
             [
                 'params' => $params,
                 'ctx_mode' => $this->dataHelper->getCommonConfigData('ctx_mode', $storeId),
@@ -150,9 +150,9 @@ class ResponseProcessor
 
         if (! $response->isAuthentified()) {
             // Authentification failed.
-            $msg = "{$this->dataHelper->getIpAddress()} tries to access payzen/payment/response page without valid signature with parameters: " . json_encode($params);
+            $msg = "{$this->dataHelper->getIpAddress()} tries to access scellius/payment/response page without valid signature with parameters: " . json_encode($params);
             $msg .= "\n";
-            $msg .= 'Signature algorithm selected in module settings must be the same as one selected in PayZen Back Office.';
+            $msg .= 'Signature algorithm selected in module settings must be the same as one selected in Scellius Back Office.';
 
             throw new ResponseException($msg);
         }
@@ -184,8 +184,8 @@ class ResponseProcessor
         return $this->dataHelper;
     }
 
-    public function getPayzenResponseFactory()
+    public function getScelliusResponseFactory()
     {
-        return $this->payzenResponseFactory;
+        return $this->scelliusResponseFactory;
     }
 }

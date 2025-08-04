@@ -1,7 +1,7 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -13,12 +13,12 @@
     <tbody>
         <tr>
             <td style="vertical-align: middle; padding-right: 0;">
-                <img src="<?php echo $block->escapeUrl($block->getViewFileUrl('Lyranetwork_Payzen::images/loading.gif')); ?>">
+                <img src="<?php echo $block->escapeUrl($block->getViewFileUrl('Lyranetwork_Scellius::images/loading.gif')); ?>">
             </td>
             <td style="vertical-align: middle; padding-left: 0;">
                 <span style="font-weight: bold;">
                 <?php
-                echo $block->escapeHtml(__('Please wait a moment. This page will transfer your data to PayZen payment gateway in a few seconds.'));
+                echo $block->escapeHtml(__('Please wait a moment. This page will transfer your data to Scellius payment gateway in a few seconds.'));
                 ?>
                 </span><br />
                 <span><?php echo $block->escapeHtml(__('If nothing happens in 10 seconds, click the button below.')); ?></span>
@@ -28,7 +28,7 @@
 </table>
 
 <div class="actions">
-    <button class="action primary redirect" title="<?php echo $block->escapeHtml(__('Send')); ?>" type="submit" id="payzen_payment_form_btn">
+    <button class="action primary redirect" title="<?php echo $block->escapeHtml(__('Send')); ?>" type="submit" id="scellius_payment_form_btn">
         <span><?php echo $block->escapeHtml(__('Send')); ?></span>
     </button>
 </div>

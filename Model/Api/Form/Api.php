@@ -7,7 +7,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\Payzen\Model\Api\Form;
+namespace Lyranetwork\Scellius\Model\Api\Form;
 
 /**
  * Utility class for managing parameters checking, internationalization, signature building and more.
@@ -98,21 +98,18 @@ class Api
     /**
      * Return the list of currencies recognized by the payment gateway.
      *
-     * @return array[int][Lyranetwork\Payzen\Model\Api\Form\Currency]
+     * @return array[int][Lyranetwork\Scellius\Model\Api\Form\Currency]
      */
     public static function getSupportedCurrencies()
     {
         $currencies = array(
-            array('ARS', '032', 2), array('AUD', '036', 2), array('BRL', '986', 2), array('CAD', '124', 2),
-            array('CHF', '756', 2), array('CNY', '156', 2), array('COP', '170', 2), array('CZK', '203', 2),
-            array('DKK', '208', 2), array('EUR', '978', 2), array('GBP', '826', 2), array('HKD', '344', 2),
-            array('HUF', '348', 2), array('IDR', '360', 0), array('INR', '356', 2), array('JPY', '392', 0),
-            array('KHR', '116', 0), array('KRW', '410', 0), array('KWD', '414', 3), array('MAD', '504', 2),
-            array('MXN', '484', 2), array('MYR', '458', 2), array('NOK', '578', 2), array('NZD', '554', 2),
-            array('PEN', '604', 2), array('PHP', '608', 2), array('PLN', '985', 2), array('RUB', '643', 2),
-            array('SEK', '752', 2), array('SGD', '702', 2), array('THB', '764', 2), array('TND', '788', 3),
-            array('TRY', '949', 2), array('TWD', '901', 2), array('USD', '840', 2), array('XOF', '952', 0),
-            array('XPF', '953', 0), array('ZAR', '710', 2)
+            array('AUD', '036', 2), array('BRL', '986', 2), array('CAD', '124', 2), array('CHF', '756', 2),
+            array('CZK', '203', 2), array('DKK', '208', 2), array('EUR', '978', 2), array('GBP', '826', 2),
+            array('HKD', '344', 2), array('IDR', '360', 0), array('INR', '356', 2), array('JPY', '392', 0),
+            array('KRW', '410', 0), array('KWD', '414', 3), array('MXN', '484', 2), array('MYR', '458', 2),
+            array('NOK', '578', 2), array('PLN', '985', 2), array('RON', '946', 2), array('RUB', '643', 2),
+            array('SEK', '752', 2), array('SGD', '702', 2), array('THB', '764', 2), array('TRY', '949', 2),
+            array('TWD', '901', 2), array('USD', '840', 2), array('XOF', '952', 0)
         );
 
         $supported_currencies = array();
@@ -128,14 +125,14 @@ class Api
      * Return a currency from its 3-letters ISO code.
      *
      * @param string $alpha3
-     * @return \Lyranetwork\Payzen\Model\Api\Form\Currency|null
+     * @return \Lyranetwork\Scellius\Model\Api\Form\Currency|null
      */
     public static function findCurrencyByAlphaCode($alpha3)
     {
         $list = self::getSupportedCurrencies();
         foreach ($list as $currency) {
             /**
-             * @var \Lyranetwork\Payzen\Model\Api\Form\Currency $currency
+             * @var \Lyranetwork\Scellius\Model\Api\Form\Currency $currency
              */
             if ($currency->getAlpha3() === $alpha3) {
                 return $currency;
@@ -149,14 +146,14 @@ class Api
      * Returns a currency form its numeric ISO code.
      *
      * @param int $numeric
-     * @return \Lyranetwork\Payzen\Model\Api\Form\Currency|null
+     * @return \Lyranetwork\Scellius\Model\Api\Form\Currency|null
      */
     public static function findCurrencyByNumCode($numeric)
     {
         $list = self::getSupportedCurrencies();
         foreach ($list as $currency) {
             /**
-             * @var \Lyranetwork\Payzen\Model\Api\Form\Currency $currency
+             * @var \Lyranetwork\Scellius\Model\Api\Form\Currency $currency
              */
             if ($currency->getNum() == $numeric) {
                 return $currency;
@@ -170,14 +167,14 @@ class Api
      * Return a currency from its 3-letters or numeric ISO code.
      *
      * @param string $code
-     * @return \Lyranetwork\Payzen\Model\Api\Form\Currency|null
+     * @return \Lyranetwork\Scellius\Model\Api\Form\Currency|null
      */
     public static function findCurrency($code)
     {
         $list = self::getSupportedCurrencies();
         foreach ($list as $currency) {
             /**
-             * @var \Lyranetwork\Payzen\Model\Api\Form\Currency $currency
+             * @var \Lyranetwork\Scellius\Model\Api\Form\Currency $currency
              */
             if ($currency->getNum() === $code || $currency->getAlpha3() === $code) {
                 return $currency;
@@ -211,49 +208,32 @@ class Api
             'VISA' => 'Visa', 'VISA_ELECTRON' => 'Visa Electron', 'VPAY' => 'V PAY', 'AMEX' => 'American Express',
             'ACCORD_STORE' => 'Cartes Enseignes Partenaires', 'ACCORD_STORE_SB' => 'Cartes Enseignes Partenaires (sandbox)',
             'ALINEA' => 'Carte myalinea', 'ALINEA_CDX' => 'Carte Cadeau Alinéa', 'ALINEA_CDX_SB' => 'Carte Cadeau Alinéa (sandbox)',
-            'ALINEA_SB' => 'Carte myalinea (sandbox)', 'ALIPAY' => 'Alipay', 'ALLOBEBE_CDX' => 'Carte Cadeau Allobébé',
+            'ALINEA_SB' => 'Carte myalinea (sandbox)', 'ALLOBEBE_CDX' => 'Carte Cadeau Allobébé',
             'ALLOBEBE_CDX_SB' => 'Carte Cadeau Allobébé (sandbox)', 'ALMA' => 'Alma en 1 fois', 'ALMA_10X' => 'Alma en 10 fois',
-            'ALMA_12X' => 'Alma en 12 fois', 'ALMA_2X' => 'Alma en 2 fois', 'ALMA_3X' => 'Alma en 3 fois',
-            'ALMA_4X' => 'Alma en 4 fois', 'APETIZ' => 'Apetiz', 'APPLE_PAY' => 'Apple Pay',
-            'AUCHAN' => 'Carte Auchan', 'AUCHAN_SB' => 'Carte Auchan (sandbox)', 'AURORE-MULTI' => 'Cpay Aurore',
-            'BANCONTACT' => 'Bancontact Mistercash', 'BIZUM' => 'Bizum', 'BIZZBEE_CDX' => 'Carte Cadeau Bizzbee',
-            'BIZZBEE_CDX_SB' => 'Carte Cadeau Bizzbee (sandbox)', 'BOULANGER' => 'Carte b+',
-            'BOULANGER_SB' => 'Carte b+ (sandbox)', 'BRICE_CDX' => 'Carte Cadeau Brice', 'BRICE_CDX_SB' => 'Carte Cadeau Brice (sandbox)',
-            'BUT' => 'But', 'CABAL' => 'Cabal', 'CARNET' => 'Carnet', 'CASINO' => 'Banque Casino', 'CA_DO_CARTE' => 'CA DO Carte',
-            'CDGP' => 'Carte Privilège', 'CDISCOUNT' => 'CDiscount', 'CHQ_DEJ' => 'Chèque Déjeuner', 'COF3XCB' => 'Cofinoga 3 fois CB',
-            'COF3XCB_SB' => 'Cofinoga 3 fois CB Sandbox', 'COFIDIS_3X_BE' => 'Cofidis en 3 fois', 'COFIDIS_3X_FR' => 'Cofidis en 3 fois',
-            'COFIDIS_4X_ES' => 'Cofidis en 4 vencimientos', 'COFIDIS_4X_FR' => 'Cofidis en 4 fois', 'COFIDIS_DFPAY_FR' => 'Cofidis Pay Later',
-            'COFIDIS_LOAN_BE' => 'Cofidis en 6-12-18 fois', 'COFIDIS_LOAN_CB' => 'Cofidis en 5-12 fois',
-            'COFIDIS_LOAN_ES' => 'Cofidis en 6-12-24 vencimientos', 'COFIDIS_LOAN_FR' => 'Amortissable', 'COFIDIS_LOAN_IT' => 'Cofidis Pagodil',
-            'COFIDIS_PAY_FR' => 'Cofidis Pay', 'COFINOGA' => 'Cofinoga', 'COM_BARRY_CDX' => 'Carte Cadeau Comtesse du Barry',
-            'COM_BARRY_CDX_SB' => 'Carte Cadeau Comtesse du Barry (sandbox)', 'CONECS' => 'Conecs', 'CONFORAMA' => 'Conforama',
-            'CORA' => 'Cora', 'CORA_BLANCHE' => 'Cora blanche', 'CORA_PREM' => 'Cora Visa Premier', 'CORA_VISA' => 'Cora Visa',
-            'CVCO' => 'Chèque-Vacances Connect', 'DINERS' => 'Diners', 'DISCOVER' => 'Discover', 'ECCARD' => 'EC Card',
-            'EDENRED' => 'Ticket Restaurant', 'EDENRED_CC' => 'Ticket Cheque Consommation', 'EDENRED_EC' => 'Ticket EcoCheque',
-            'EDENRED_SC' => 'Ticket Sport & Culture', 'EDENRED_TC' => 'Ticket Compliments', 'EDENRED_TR' => 'Ticket Restaurant', 'ELO' => 'Elo',
-            'ELV' => 'ELV', 'FLOA_10X' => 'Floa en 10 fois', 'FLOA_3X' => 'Floa en 3 fois', 'FLOA_4X' => 'Floa en 4 fois', 'FLOA_PAYLATER' => 'Floa Pay Later',
-            'FRANFINANCE_3X' => 'Paiement en 3 fois', 'FRANFINANCE_4X' => 'Paiement en 4 fois', 'FULLCB3X' => 'Paiement en 3 fois CB',
-            'FULLCB4X' => 'Paiement en 4 fois CB', 'GEMO_CDX' => 'Carte Cadeau Gémo', 'GEMO_CDX_SB' => 'Carte Cadeau Gémo (sandbox)',
-            'GIROPAY' => 'Giropay', 'GOOGLEPAY' => 'Google Pay', 'HIPER' => 'Hiper', 'HIPERCARD' => 'Hipercard', 'IDEAL' => 'iDEAL',
-            'ILLICADO' => 'Carte Illicado', 'ILLICADO_SB' => 'Carte Illicado (sandbox)', 'IP_WIRE' => 'Virement SEPA',
-            'IP_WIRE_INST' => 'Virement SEPA Instantané', 'JCB' => 'JCB', 'JOUECLUB_CDX' => 'Carte Cadeau Joué Club',
-            'JOUECLUB_CDX_SB' => 'Carte Cadeau Joué Club (sandbox)', 'JULES_CDX' => 'Carte Cadeau Jules',
-            'JULES_CDX_SB' => 'Carte Cadeau Jules (sandbox)', 'KADEOS_CULTURE' => 'Carte Kadéos Culture',
-            'KADEOS_GIFT' => 'Carte Kadéos Zénith', 'KLARNA' => 'Klarna', 'LECLERC' => 'Carte Reglo',
-            'LEROY-MERLIN' => 'Carte Maison Financement', 'LEROY-MERLIN_SB' => 'Carte Maison Financement (sandbox)',
-            'MASTERPASS' => 'MasterPass', 'MC_CORDOBESA' => 'Mastercard Cordobesa', 'MULTIBANCO' => 'Multibanco', 'MYBANK' => 'MyBank',
-            'NARANJA' => 'Naranja', 'NORAUTO' => 'Carte Norauto option Financement', 'NORAUTO_SB' => 'Carte Norauto option Financement (sandbox)',
-            'ONEY' => 'Paiement en 3 ou 4 fois par CB', 'ONEY_10X_12X' => 'Paiement en 10 ou 12 fois Oney',
-            'ONEY_3X_4X' => 'Paiement en 3 ou 4 fois Oney', 'ONEY_ENSEIGNE' => 'Cartes enseignes Oney', 'ONEY_PAYLATER' => 'Pay Later Oney',
-            'ONEY_SANDBOX' => 'Paiement en 3 ou 4 fois par CB (sandbox)', 'PASS_BEAU_CDX' => 'Carte Cadeau Passion Beauté',
-            'PASS_BEAU_CDX_SB' => 'Carte Cadeau Passion Beauté (sandbox)', 'PAYBOX' => 'Paybox', 'PAYDIREKT' => 'Paydirekt', 'PAYPAL' => 'PayPal',
-            'PAYPAL_BNPL' => 'PayPal Pay Later', 'PAYPAL_BNPL_SB' => 'PayPal Pay Later Sandbox',
+            'ALMA_12X' => 'Alma en 12 fois', 'ALMA_2X' => 'Alma en 2 fois', 'ALMA_3X' => 'Alma en 3 fois', 'ALMA_4X' => 'Alma en 4 fois',
+            'APETIZ' => 'Apetiz', 'APPLE_PAY' => 'Apple Pay', 'AUCHAN' => 'Carte Auchan', 'AUCHAN_SB' => 'Carte Auchan (sandbox)', 'AURORE-MULTI' => 'Cpay Aurore',
+            'BANCONTACT' => 'Bancontact Mistercash', 'BIZZBEE_CDX' => 'Carte Cadeau Bizzbee', 'BIZZBEE_CDX_SB' => 'Carte Cadeau Bizzbee (sandbox)',
+            'BOULANGER' => 'Carte b+', 'BOULANGER_SB' => 'Carte b+ (sandbox)', 'BRICE_CDX' => 'Carte Cadeau Brice',
+            'BRICE_CDX_SB' => 'Carte Cadeau Brice (sandbox)', 'BUT' => 'But', 'CA_DO_CARTE' => 'CA DO Carte', 'CHQ_DEJ' => 'Chèque Déjeuner',
+            'COM_BARRY_CDX' => 'Carte Cadeau Comtesse du Barry', 'COM_BARRY_CDX_SB' => 'Carte Cadeau Comtesse du Barry (sandbox)',
+            'CONECS' => 'Conecs', 'CONFORAMA' => 'Conforama', 'CORA' => 'Cora', 'CORA_BLANCHE' => 'Cora blanche',
+            'CORA_PREM' => 'Cora Visa Premier', 'CORA_VISA' => 'Cora Visa', 'CVCO' => 'Chèque-Vacances Connect',
+            'DINERS' => 'Diners', 'DISCOVER' => 'Discover', 'EDENRED' => 'Ticket Restaurant', 'FRANFINANCE_3X' => 'Paiement en 3 fois',
+            'FRANFINANCE_4X' => 'Paiement en 4 fois', 'FULLCB3X' => 'Paiement en 3 fois CB', 'FULLCB4X' => 'Paiement en 4 fois CB',
+            'GIROPAY' => 'Giropay', 'GOOGLEPAY' => 'Google Pay', 'IDEAL' => 'iDEAL', 'ILLICADO' => 'Carte Illicado',
+            'ILLICADO_SB' => 'Carte Illicado (sandbox)', 'IP_WIRE' => 'Virement SEPA', 'IP_WIRE_INST' => 'Virement SEPA Instantané',
+            'JCB' => 'JCB', 'JOUECLUB_CDX' => 'Carte Cadeau Joué Club',
+            'JOUECLUB_CDX_SB' => 'Carte Cadeau Joué Club (sandbox)', 'JULES_CDX' => 'Carte Cadeau Jules', 'JULES_CDX_SB' => 'Carte Cadeau Jules (sandbox)',
+            'KADEOS_CULTURE' => 'Carte Kadéos Culture', 'KADEOS_GIFT' => 'Carte Kadéos Zénith', 'LECLERC' => 'Carte Reglo', 'LEROY-MERLIN' => 'Carte Maison Financement',
+            'LEROY-MERLIN_SB' => 'Carte Maison Financement (sandbox)', 'NORAUTO' => 'Carte Norauto option Financement',
+            'NORAUTO_SB' => 'Carte Norauto option Financement (sandbox)', 'ONEY' => 'Paiement en 3 ou 4 fois par CB',
+            'ONEY_10X_12X' => 'Paiement en 10 ou 12 fois Oney', 'ONEY_3X_4X' => 'Paiement en 3 ou 4 fois Oney',
+            'ONEY_ENSEIGNE' => 'Cartes enseignes Oney', 'ONEY_PAYLATER' => 'Pay Later Oney',
+            'PASS_BEAU_CDX' => 'Carte Cadeau Passion Beauté', 'PASS_BEAU_CDX_SB' => 'Carte Cadeau Passion Beauté (sandbox)',
+            'PAYPAL' => 'PayPal', 'PAYPAL_BNPL' => 'PayPal Pay Later', 'PAYPAL_BNPL_SB' => 'PayPal Pay Later Sandbox',
             'PAYPAL_SB' => 'PayPal Sandbox', 'PICWIC' => 'Carte Picwic', 'PICWIC_SB' => 'Carte Picwic (sandbox)',
-            'POSTFINANCE' => 'PostFinance Card', 'POSTFINANCE_EFIN' => 'PostFinance E-Finance', 'PRESTO' => 'Presto',
-            'PRZELEWY24' => 'Przelewy24', 'S-MONEY' => 'S-money', 'SAMSUNG_PAY' => 'Samsung Pay', 'SCT' => 'Virement SEPA', 'SDD' => 'Prélèvement SEPA',
-            'SODEXO' => 'Pass Restaurant', 'SOFICARTE' => 'Soficarte', 'SOFORT_BANKING' => 'Sofort', 'SOROCRED' => 'Sorocred',
-            'SYGMA' => 'Sygma', 'TRUFFAUT_CDX' => 'Carte Cadeau Truffaut', 'VILLAVERDE' => 'Carte Cadeau VillaVerde',
-            'VILLAVERDE_SB' => 'Carte Cadeau VillaVerde (sandbox)', 'WECHAT' => 'WeChat Pay'
+            'S-MONEY' => 'S-money', 'SCT' => 'Virement SEPA', 'SDD' => 'Prélèvement SEPA', 'SODEXO' => 'Pass Restaurant',
+            'VILLAVERDE' => 'Carte Cadeau VillaVerde', 'VILLAVERDE_SB' => 'Carte Cadeau VillaVerde (sandbox)'
         );
     }
 
@@ -449,9 +429,8 @@ class Api
     public static function getOnlineDocUri()
     {
         return array(
-            'fr' => 'https://payzen.io/fr-FR/plugins/',
-            'en' => 'https://payzen.io/en-EN/plugins/',
-            'es' => 'https://payzen.io/es-ES/plugins/'
+            'fr' => 'https://scelliuspaiement.labanquepostale.fr/doc/fr-FR/plugins/',
+            'en' => 'https://scelliuspaiement.labanquepostale.fr/doc/en-EN/plugins/'
         );
     }
 }

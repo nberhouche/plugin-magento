@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\FieldArray;
+namespace Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\FieldArray;
 
 /**
  * Backend system config array field renderer.
@@ -24,7 +24,7 @@ abstract class ConfigFieldArray extends \Magento\Config\Block\System\Config\Form
     protected function _construct()
     {
         if ($this->staticTable) {
-            $this->_template = 'Lyranetwork_Payzen::system/config/form/field/static_array.phtml';
+            $this->_template = 'Lyranetwork_Scellius::system/config/form/field/static_array.phtml';
         }
 
         $this->_addAfter = false;
@@ -42,7 +42,7 @@ abstract class ConfigFieldArray extends \Magento\Config\Block\System\Config\Form
     {
         if (! isset($this->$columnName) || ! $this->$columnName) {
             $this->$columnName = $this->getLayout()->createBlock(
-                \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Renderer\ColumnLabel::class,
+                \Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\Renderer\ColumnLabel::class,
                 '',
                 [
                     'data' => [
@@ -64,7 +64,7 @@ abstract class ConfigFieldArray extends \Magento\Config\Block\System\Config\Form
     {
         if (! isset($this->$columnName) || ! $this->$columnName) {
             $this->$columnName = $this->getLayout()->createBlock(
-                \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Renderer\ColumnList::class,
+                \Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\Renderer\ColumnList::class,
                 '',
                 [
                     'data' => [
@@ -87,7 +87,7 @@ abstract class ConfigFieldArray extends \Magento\Config\Block\System\Config\Form
     {
         if (! isset($this->$columnName) || ! $this->$columnName) {
             $this->$columnName = $this->getLayout()->createBlock(
-                \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Renderer\ColumnUploadButton::class,
+                \Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\Renderer\ColumnUploadButton::class,
                 '',
                 [
                     'data' => [
@@ -109,7 +109,7 @@ abstract class ConfigFieldArray extends \Magento\Config\Block\System\Config\Form
     {
         if (! isset($this->$columnName) || ! $this->$columnName) {
             $this->$columnName = $this->getLayout()->createBlock(
-                \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Renderer\ColumnMultiselect::class,
+                \Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\Renderer\ColumnMultiselect::class,
                 '',
                 [
                     'data' => [

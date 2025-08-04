@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Adminhtml\System\Config;
+namespace Lyranetwork\Scellius\Controller\Adminhtml\System\Config;
 
 /**
  * Admin configuraion controller.
@@ -50,8 +50,8 @@ class Reset extends \Magento\Backend\App\AbstractAction
 
         // Get config_data table name & execute delete query.
         $where = [];
-        $where[] = $connection->quoteInto('path REGEXP ?', '^payment/payzen_[a-z0-9]+/[a-z0-9_]+$');
-        $where[] = $connection->quoteInto('path REGEXP ?', '^payzen/general/[a-z0-9_]+$');
+        $where[] = $connection->quoteInto('path REGEXP ?', '^payment/scellius_[a-z0-9]+/[a-z0-9_]+$');
+        $where[] = $connection->quoteInto('path REGEXP ?', '^scellius/general/[a-z0-9_]+$');
 
         $connection->delete($this->resourceConfig->getMainTable(), implode(' OR ', $where));
 
@@ -59,7 +59,7 @@ class Reset extends \Magento\Backend\App\AbstractAction
         $this->cache->clean();
 
         $this->messageManager->addSuccessMessage(
-            __('The configuration of the PayZen module has been successfully reset.')
+            __('The configuration of the Scellius module has been successfully reset.')
         );
 
         // Redirect to payment config editor.

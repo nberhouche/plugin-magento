@@ -1,15 +1,15 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model;
+namespace Lyranetwork\Scellius\Model;
 
-class StandardConfigProvider extends \Lyranetwork\Payzen\Model\PayzenConfigProvider
+class StandardConfigProvider extends \Lyranetwork\Scellius\Model\ScelliusConfigProvider
 {
     /**
      * @var string|boolean
@@ -19,19 +19,19 @@ class StandardConfigProvider extends \Lyranetwork\Payzen\Model\PayzenConfigProvi
     /**
      * @param \Magento\Store\Model\StoreManagerInterface $storeManager
      * @param \Magento\Framework\UrlInterface $urlBuilder
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
      * @param string $methodCode
      */
     public function __construct(
         \Magento\Store\Model\StoreManagerInterface $storeManager,
         \Magento\Framework\UrlInterface $urlBuilder,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper
+        \Lyranetwork\Scellius\Helper\Data $dataHelper
     ) {
         parent::__construct(
             $storeManager,
             $urlBuilder,
             $dataHelper,
-            \Lyranetwork\Payzen\Helper\Data::METHOD_STANDARD
+            \Lyranetwork\Scellius\Helper\Data::METHOD_STANDARD
         );
     }
 
@@ -46,8 +46,8 @@ class StandardConfigProvider extends \Lyranetwork\Payzen\Model\PayzenConfigProvi
 
         $customer = $this->method->getCurrentCustomer();
         $maskedPan = '';
-        if ($customer && $customer->getCustomAttribute('payzen_masked_pan')) {
-            $maskedPan = $customer->getCustomAttribute('payzen_masked_pan')->getValue();
+        if ($customer && $customer->getCustomAttribute('scellius_masked_pan')) {
+            $maskedPan = $customer->getCustomAttribute('scellius_masked_pan')->getValue();
         }
 
         $config['payment'][$this->method->getCode()]['maskedPan'] = $this->renderMaskedPan($maskedPan);
@@ -62,7 +62,7 @@ class StandardConfigProvider extends \Lyranetwork\Payzen\Model\PayzenConfigProvi
                 $isTest = $this->dataHelper->getCommonConfigData('ctx_mode') == 'TEST';
                 $quote = $this->dataHelper->getCheckoutQuote();
 
-                if ($isTest && ($msg = $quote->getPayment()->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::REST_ERROR_MESSAGE))) {
+                if ($isTest && ($msg = $quote->getPayment()->getAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::REST_ERROR_MESSAGE))) {
                     $errorMessage = $msg . __(' Please consult the documentation for more details.');
                 } else {
                     $errorMessage = __('Something went wrong while processing your payment request. Please try again later.');

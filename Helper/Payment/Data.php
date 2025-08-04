@@ -1,20 +1,20 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Helper\Payment;
+namespace Lyranetwork\Scellius\Helper\Payment;
 
 use Magento\Framework\View\LayoutFactory;
 
 class Data extends \Magento\Payment\Helper\Data
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
@@ -27,7 +27,7 @@ class Data extends \Magento\Payment\Helper\Data
      * @param \Magento\Store\Model\App\Emulation $appEmulation
      * @param \Magento\Payment\Model\Config $paymentConfig
      * @param \Magento\Framework\App\Config\Initial $initialConfig
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
      */
     public function __construct(
         \Magento\Framework\App\Helper\Context $context,
@@ -36,7 +36,7 @@ class Data extends \Magento\Payment\Helper\Data
         \Magento\Store\Model\App\Emulation $appEmulation,
         \Magento\Payment\Model\Config $paymentConfig,
         \Magento\Framework\App\Config\Initial $initialConfig,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper
+        \Lyranetwork\Scellius\Helper\Data $dataHelper
     ) {
         parent::__construct(
             $context,
@@ -59,33 +59,33 @@ class Data extends \Magento\Payment\Helper\Data
     {
         $methods = parent::getPaymentMethods();
 
-        $payzenMultiTitle = $methods['payzen_multi']['title']; // Get multi payment general title.
-        unset($methods['payzen_multi']);
+        $scelliusMultiTitle = $methods['scellius_multi']['title']; // Get multi payment general title.
+        unset($methods['scellius_multi']);
 
         // Add multiple payment virtual methods to the list.
         foreach ($this->dataHelper->getMultiPaymentModelConfig() as $config) {
             $code = substr($config['path'], strlen('payment/'), - strlen('/model'));
-            $count = substr($code, strlen('payzen_multi_'));
+            $count = substr($code, strlen('scellius_multi_'));
 
             $methods[$code] = [
                 'model' => $config['value'],
-                'title' => "$payzenMultiTitle ($count)",
-                'group' => 'payzen'
+                'title' => "$scelliusMultiTitle ($count)",
+                'group' => 'scellius'
             ];
         }
 
-        $payzenOtherTitle = $methods['payzen_other']['title']; // Get other payment means general title.
-        unset($methods['payzen_other']);
+        $scelliusOtherTitle = $methods['scellius_other']['title']; // Get other payment means general title.
+        unset($methods['scellius_other']);
 
         // Add other payment virtual methods to the list.
         foreach ($this->dataHelper->getOtherPaymentModelConfig() as $config) {
             $code = substr($config['path'], strlen('payment/'), - strlen('/model'));
-            $means = substr($code, strlen('payzen_other_'));
+            $means = substr($code, strlen('scellius_other_'));
 
             $methods[$code] = [
                 'model' => $config['value'],
-                'title' => $payzenOtherTitle . " ($means)",
-                'group' => 'payzen'
+                'title' => $scelliusOtherTitle . " ($means)",
+                'group' => 'scellius'
             ];
         }
 
@@ -94,8 +94,8 @@ class Data extends \Magento\Payment\Helper\Data
 
     public function getMethodInstance($code)
     {
-        if (($code != null) && (strpos($code, 'payzen_other_') === 0)) {
-            return parent::getMethodInstance('payzen_other');
+        if (($code != null) && (strpos($code, 'scellius_other_') === 0)) {
+            return parent::getMethodInstance('scellius_other');
         }
 
         return parent::getMethodInstance($code);

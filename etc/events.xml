@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -12,11 +12,11 @@
 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
     <event name="sales_quote_payment_save_before">
-        <observer name="payzen_update_quote_multi_payment" instance="Lyranetwork\Payzen\Observer\UpdateMultiPaymentObserver" />
-        <observer name="payzen_update_quote_other_payment" instance="Lyranetwork\Payzen\Observer\UpdateOtherPaymentObserver" />
+        <observer name="scellius_update_quote_multi_payment" instance="Lyranetwork\Scellius\Observer\UpdateMultiPaymentObserver" />
+        <observer name="scellius_update_quote_other_payment" instance="Lyranetwork\Scellius\Observer\UpdateOtherPaymentObserver" />
     </event>
     <event name="sales_order_payment_save_before">
-        <observer name="payzen_update_order_multi_payment" instance="Lyranetwork\Payzen\Observer\UpdateMultiPaymentObserver" />
-        <observer name="payzen_update_order_other_payment" instance="Lyranetwork\Payzen\Observer\UpdateOtherPaymentObserver" />
+        <observer name="scellius_update_order_multi_payment" instance="Lyranetwork\Scellius\Observer\UpdateMultiPaymentObserver" />
+        <observer name="scellius_update_order_other_payment" instance="Lyranetwork\Scellius\Observer\UpdateOtherPaymentObserver" />
     </event>
 </config>

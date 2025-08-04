@@ -1,19 +1,19 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\Method;
-Use  Lyranetwork\Payzen\Helper\Checkout;
+namespace Lyranetwork\Scellius\Model\Method;
+Use  Lyranetwork\Scellius\Helper\Checkout;
 
-class Oney extends Payzen
+class Oney extends Scellius
 {
-    protected $_code = \Lyranetwork\Payzen\Helper\Data::METHOD_ONEY;
-    protected $_formBlockType = \Lyranetwork\Payzen\Block\Payment\Form\Oney::class;
+    protected $_code = \Lyranetwork\Scellius\Helper\Data::METHOD_ONEY;
+    protected $_formBlockType = \Lyranetwork\Scellius\Block\Payment\Form\Oney::class;
 
     protected $_canUseInternal = false;
 
@@ -23,7 +23,7 @@ class Oney extends Payzen
     protected $currencies = ['EUR'];
 
     /**
-     * @var \Lyranetwork\Payzen\Model\System\Config\Source\OneyAvailableCountry
+     * @var \Lyranetwork\Scellius\Model\System\Config\Source\OneyAvailableCountry
      */
     protected $oneyCountries;
 
@@ -36,22 +36,22 @@ class Oney extends Payzen
      * @param \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig
      * @param \Magento\Payment\Model\Method\Logger $logger
      * @param \Magento\Framework\Locale\ResolverInterface $localeResolver
-     * @param \Lyranetwork\Payzen\Model\Api\Form\Request $payzenRequest
-     * @param \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory
+     * @param \Lyranetwork\Scellius\Model\Api\Form\Request $scelliusRequest
+     * @param \Lyranetwork\Scellius\Model\Api\Form\ResponseFactory $scelliusResponseFactory
      * @param \Magento\Sales\Model\Order\Payment\Transaction $transaction
      * @param \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction $transactionResource
      * @param \Magento\Framework\UrlInterface $urlBuilder
      * @param \Magento\Framework\App\Response\Http $redirect
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
-     * @param \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper
-     * @param \Lyranetwork\Payzen\Helper\Rest $restHelper
-     * @param \Lyranetwork\Payzen\Helper\Refund $refundHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Scellius\Helper\Checkout $checkoutHelper
+     * @param \Lyranetwork\Scellius\Helper\Rest $restHelper
+     * @param \Lyranetwork\Scellius\Helper\Refund $refundHelper
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
      * @param \Magento\Framework\Module\Dir\Reader $dirReader
      * @param \Magento\Framework\DataObject\Factory $dataObjectFactory
      * @param \Magento\Backend\Model\Auth\Session $authSession
-     * @param \Lyranetwork\Payzen\Model\System\Config\Source\SepaAvailableCountry $sepaCountries
+     * @param \Lyranetwork\Scellius\Model\System\Config\Source\SepaAvailableCountry $sepaCountries
      * @param \Magento\Framework\Model\ResourceModel\AbstractResource $resource
      * @param \Magento\Framework\Data\Collection\AbstractDb $resourceCollection
      * @param array $data
@@ -65,22 +65,22 @@ class Oney extends Payzen
         \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
         \Magento\Payment\Model\Method\Logger $logger,
         \Magento\Framework\Locale\ResolverInterface $localeResolver,
-        \Lyranetwork\Payzen\Model\Api\Form\RequestFactory $payzenRequestFactory,
-        \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory,
+        \Lyranetwork\Scellius\Model\Api\Form\RequestFactory $scelliusRequestFactory,
+        \Lyranetwork\Scellius\Model\Api\Form\ResponseFactory $scelliusResponseFactory,
         \Magento\Sales\Model\Order\Payment\Transaction $transaction,
         \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction $transactionResource,
         \Magento\Framework\UrlInterface $urlBuilder,
         \Magento\Framework\App\Response\Http $redirect,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper,
-        \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper,
-        \Lyranetwork\Payzen\Helper\Rest $restHelper,
-        \Lyranetwork\Payzen\Helper\Refund $refundHelper,
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
+        \Lyranetwork\Scellius\Helper\Payment $paymentHelper,
+        \Lyranetwork\Scellius\Helper\Checkout $checkoutHelper,
+        \Lyranetwork\Scellius\Helper\Rest $restHelper,
+        \Lyranetwork\Scellius\Helper\Refund $refundHelper,
         \Magento\Framework\Message\ManagerInterface $messageManager,
         \Magento\Framework\Module\Dir\Reader $dirReader,
         \Magento\Framework\DataObject\Factory $dataObjectFactory,
         \Magento\Backend\Model\Auth\Session $authSession,
-        \Lyranetwork\Payzen\Model\System\Config\Source\OneyAvailableCountry $oneyCountries,
+        \Lyranetwork\Scellius\Model\System\Config\Source\OneyAvailableCountry $oneyCountries,
         \Magento\Framework\Model\ResourceModel\AbstractResource $resource = null,
         \Magento\Framework\Data\Collection\AbstractDb $resourceCollection = null,
         array $data = []
@@ -96,8 +96,8 @@ class Oney extends Payzen
             $scopeConfig,
             $logger,
             $localeResolver,
-            $payzenRequestFactory,
-            $payzenResponseFactory,
+            $scelliusRequestFactory,
+            $scelliusResponseFactory,
             $transaction,
             $transactionResource,
             $urlBuilder,
@@ -122,11 +122,11 @@ class Oney extends Payzen
         $info = $this->getInfoInstance();
 
         // Get Oney payment option.
-        $option = @unserialize($info->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::ONEY_OPTION));
+        $option = @unserialize($info->getAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::ONEY_OPTION));
 
         // Override with Oney option payment mean.
-        $this->payzenRequest->set('payment_cards', $option['card_type']);
-        $this->payzenRequest->set('payment_option_code', $option['code']);
+        $this->scelliusRequest->set('payment_cards', $option['card_type']);
+        $this->scelliusRequest->set('payment_option_code', $option['code']);
     }
 
     /**
@@ -141,11 +141,11 @@ class Oney extends Payzen
 
         $info = $this->getInfoInstance();
 
-        $payzenData = $this->extractPaymentData($data);
+        $scelliusData = $this->extractPaymentData($data);
 
         // Load option informations.
-        $option = $this->getOption($payzenData->getData('payzen_oney_option'));
-        $info->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::ONEY_OPTION, serialize($option));
+        $option = $this->getOption($scelliusData->getData('scellius_oney_option'));
+        $info->setAdditionalInformation(\Lyranetwork\Scellius\Helper\Payment::ONEY_OPTION, serialize($option));
 
         return $this;
     }
@@ -250,7 +250,7 @@ class Oney extends Payzen
         }
 
         if (! $quote->isVirtual() && $quote->getShippingAddress()->getShippingMethod()) {
-            $shippingMethod = $this->checkoutHelper->toPayzenCarrier($quote->getShippingAddress()->getShippingMethod());
+            $shippingMethod = $this->checkoutHelper->toScelliusCarrier($quote->getShippingAddress()->getShippingMethod());
             if (! $shippingMethod) {
                 // Selected shipping method is not mapped in configuration panel.
                 $this->dataHelper->log('Shipping method "' . $quote->getShippingAddress()->getShippingMethod() . '" is not correctly mapped in module configuration panel. Module is not displayed.', \Psr\Log\LogLevel::WARNING);

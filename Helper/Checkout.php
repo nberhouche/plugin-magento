@@ -1,15 +1,15 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Helper;
+namespace Lyranetwork\Scellius\Helper;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
+use Lyranetwork\Scellius\Model\Api\Form\Api as ScelliusApi;
 use Magento\Framework\Exception\NoSuchEntityException;
 
 class Checkout
@@ -46,7 +46,7 @@ class Checkout
     protected $storeManager;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
@@ -71,7 +71,7 @@ class Checkout
      * @param \Magento\Catalog\Model\CategoryRepository $categoryRepository
      * @param \Magento\Eav\Model\Config $eavConfig
      * @param \Magento\Store\Model\StoreManagerInterface $storeManager
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
      * @param \Magento\Shipping\Model\Config $shippingConfig
      * @param \Magento\Framework\Stdlib\CookieManagerInterface $cookieManager
      * @param \Magento\Framework\Stdlib\Cookie\CookieMetadataFactory $cookieMetadataFactory
@@ -82,7 +82,7 @@ class Checkout
         \Magento\Catalog\Model\CategoryRepository $categoryRepository,
         \Magento\Eav\Model\Config $eavConfig,
         \Magento\Store\Model\StoreManagerInterface $storeManager,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
         \Magento\Shipping\Model\Config $shippingConfig,
         \Magento\Framework\Stdlib\CookieManagerInterface $cookieManager,
         \Magento\Framework\Stdlib\Cookie\CookieMetadataFactory $cookieMetadataFactory
@@ -116,7 +116,7 @@ class Checkout
                 // A customer ID doesn't match gateway rules.
                 $msg = '';
                 $msg .= __(
-                    'Customer ID &laquo; %1 &raquo; does not match PayZen specifications.',
+                    'Customer ID &laquo; %1 &raquo; does not match Scellius specifications.',
                     $customer->getId()
                 )->render() . ' ';
                 $msg .= __('This field must agree to the regular expression %1.', self::CUST_ID_REGEX)->render();
@@ -159,7 +159,7 @@ class Checkout
             // The potential next order id doesn't match gateway rules.
             $msg = '';
             $msg .= __(
-                'The next order ID  &laquo; %1 &raquo; does not match PayZen specifications.',
+                'The next order ID  &laquo; %1 &raquo; does not match Scellius specifications.',
                 $orderId
             )->render() . ' ';
             $msg .= __('This field must agree to the regular expression %1.', self::ORDER_ID_REGEX)->render();
@@ -187,7 +187,7 @@ class Checkout
                 // Product id doesn't match gateway rules.
                 $msg = '';
                 $msg .= __(
-                    'Product reference &laquo; %1 &raquo; does not match PayZen specifications.',
+                    'Product reference &laquo; %1 &raquo; does not match Scellius specifications.',
                     $product->getId()
                 )->render() . ' ';
                 $msg .= __('This field must agree to the regular expression %1.', self::PRODUCT_REF_REGEX)->render();
@@ -204,7 +204,7 @@ class Checkout
         $this->checkProducts($scope, $scopeId);
     }
 
-    public function toPayzenCarrier($methodCode)
+    public function toScelliusCarrier($methodCode)
     {
         $shippingMapping = $this->dataHelper->unserialize($this->dataHelper->getCommonConfigData('ship_options'));
 
@@ -219,7 +219,7 @@ class Checkout
         return null;
     }
 
-    public function toPayzenCategory($categoryIds)
+    public function toScelliusCategory($categoryIds)
     {
         // Commmon category if any.
         $commonCategory = $this->dataHelper->getCommonConfigData('common_category');
@@ -232,7 +232,7 @@ class Checkout
         if (is_array($categoryMapping) && ! empty($categoryMapping) && is_array($categoryIds) && ! empty($categoryIds)) {
             foreach ($categoryMapping as $category) {
                 if (in_array($category['code'], $categoryIds)) {
-                    return $category['payzen_category'];
+                    return $category['scellius_category'];
                 }
             }
         }
@@ -240,12 +240,12 @@ class Checkout
         return null;
     }
 
-    public function setCartData($order, &$payzenRequest)
+    public function setCartData($order, &$scelliusRequest)
     {
         $notAllowed = '#[^A-Z0-9ÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜÇ ]#ui';
 
         // Used currency.
-        $currency = PayzenApi::findCurrencyByNumCode($payzenRequest->get('currency'));
+        $currency = ScelliusApi::findCurrencyByNumCode($scelliusRequest->get('currency'));
         $isDisplayCurrency = ($this->dataHelper->getCommonConfigData('online_transactions_currency') == '1') ? true : false;
 
         $subtotal = 0;
@@ -282,52 +282,52 @@ class Checkout
                 $priceInCents = $isDisplayCurrency ? $currency->convertAmountToInteger($item->getPrice()) : $currency->convertAmountToInteger($item->getBasePrice());
                 $qty = (int) $item->getQtyOrdered();
 
-                $payzenRequest->addProduct(
+                $scelliusRequest->addProduct(
                     preg_replace($notAllowed, ' ', $label),
                     $priceInCents,
                     $qty,
                     $item->getProductId(),
-                    $this->toPayzenCategory($categoryIds)
+                    $this->toScelliusCategory($categoryIds)
                 );
 
                 $subtotal += $priceInCents * $qty;
             }
         }
 
-        $payzenRequest->set('insurance_amount', 0); // By default, shipping insurance amount is not available in Magento.
+        $scelliusRequest->set('insurance_amount', 0); // By default, shipping insurance amount is not available in Magento.
         $shippingAmount = $isDisplayCurrency ? $order->getShippingAmount() : $order->getBaseShippingAmount();
-        $payzenRequest->set('shipping_amount', $currency->convertAmountToInteger($shippingAmount));
+        $scelliusRequest->set('shipping_amount', $currency->convertAmountToInteger($shippingAmount));
 
         // Recalculate tax_amount to avoid rounding problems.
-        $taxAmount = $payzenRequest->get('amount') - $subtotal - $payzenRequest->get('shipping_amount') -
-             $payzenRequest->get('insurance_amount');
+        $taxAmount = $scelliusRequest->get('amount') - $subtotal - $scelliusRequest->get('shipping_amount') -
+             $scelliusRequest->get('insurance_amount');
         if ($taxAmount <= 0) { // When order is discounted.
             $taxAmount = $isDisplayCurrency ? $currency->convertAmountToInteger($order->getTaxAmount()) : $currency->convertAmountToInteger($order->getBaseTaxAmount());
         }
 
-        $payzenRequest->set('tax_amount', $taxAmount);
+        $scelliusRequest->set('tax_amount', $taxAmount);
 
         // VAT amount for colombian payment means.
-        $payzenRequest->set('totalamount_vat', $taxAmount);
+        $scelliusRequest->set('totalamount_vat', $taxAmount);
     }
 
-    public function setAdditionalShippingData($order, &$payzenRequest)
+    public function setAdditionalShippingData($order, &$scelliusRequest)
     {
         // By default, Magento customers are private.
-        $payzenRequest->set('cust_status', 'PRIVATE');
-        $payzenRequest->set('ship_to_status', 'PRIVATE');
+        $scelliusRequest->set('cust_status', 'PRIVATE');
+        $scelliusRequest->set('ship_to_status', 'PRIVATE');
 
         // If this is Oney.
         $oneyMeans = ['ONEY_3X_4X', 'ONEY_10X_12X', 'ONEY_PAYLATER'];
-        $useOney = in_array($payzenRequest->get('payment_cards'), $oneyMeans);
+        $useOney = in_array($scelliusRequest->get('payment_cards'), $oneyMeans);
 
         $notAllowedCharsRegex = '#[^A-Z0-9ÁÀÂÄÉÈÊËÍÌÎÏÓÒÔÖÚÙÛÜÇ -]#ui';
 
         if ($order->getIsVirtual() || ! $order->getShippingMethod()) { // There is no shipping method.
-            $payzenRequest->set('ship_to_type', 'ETICKET');
-            $payzenRequest->set('ship_to_speed', 'EXPRESS');
+            $scelliusRequest->set('ship_to_type', 'ETICKET');
+            $scelliusRequest->set('ship_to_speed', 'EXPRESS');
         } else {
-            $shippingMethod = $this->toPayzenCarrier($order->getShippingMethod());
+            $shippingMethod = $this->toScelliusCarrier($order->getShippingMethod());
 
             if (! $shippingMethod) {
                 $this->dataHelper->log(
@@ -363,8 +363,8 @@ class Checkout
                     $address = $order->getShippingAddress()->getStreetLine(1);
                     $address .= $order->getShippingAddress()->getStreetLine(2) ? ' ' . $order->getShippingAddress()->getStreetLine(2) : '';
 
-                    $payzenRequest->set('ship_to_street', $address);
-                    $payzenRequest->set('ship_to_street2', $name);
+                    $scelliusRequest->set('ship_to_street', $address);
+                    $scelliusRequest->set('ship_to_street2', $name);
 
                     if (empty($name)) {
                         $name = substr($order->getShippingDescription(), 0, 55);
@@ -376,7 +376,7 @@ class Checkout
                     $name .= ' ' . $order->getShippingAddress()->getCity();
 
                     // Delete not allowed chars.
-                    $payzenRequest->set('ship_to_delivery_company_name', preg_replace($notAllowedCharsRegex, ' ', $name));
+                    $scelliusRequest->set('ship_to_delivery_company_name', preg_replace($notAllowedCharsRegex, ' ', $name));
 
                     break;
 
@@ -385,28 +385,28 @@ class Checkout
                         $address = $order->getShippingAddress()->getStreetLine(1);
                         $address .= $order->getShippingAddress()->getStreetLine(2) ? ' ' . $order->getShippingAddress()->getStreetLine(2) : '';
 
-                        $payzenRequest->set('ship_to_street', $address);
-                        $payzenRequest->set('ship_to_street2', null); // Not sent to FacilyPay Oney.
+                        $scelliusRequest->set('ship_to_street', $address);
+                        $scelliusRequest->set('ship_to_street2', null); // Not sent to FacilyPay Oney.
                     }
 
-                    $payzenRequest->set('ship_to_delivery_company_name', preg_replace($notAllowedCharsRegex, ' ', $carrierName));
+                    $scelliusRequest->set('ship_to_delivery_company_name', preg_replace($notAllowedCharsRegex, ' ', $carrierName));
 
                     break;
             }
 
-            $payzenRequest->set('ship_to_type', empty($shippingMethod['type']) ? null : $shippingMethod['type']);
-            $payzenRequest->set('ship_to_speed', empty($shippingMethod['speed']) ? null : $shippingMethod['speed']);
+            $scelliusRequest->set('ship_to_type', empty($shippingMethod['type']) ? null : $shippingMethod['type']);
+            $scelliusRequest->set('ship_to_speed', empty($shippingMethod['speed']) ? null : $shippingMethod['speed']);
 
             if ($shippingMethod['speed'] === 'PRIORITY') {
-                $payzenRequest->set('ship_to_delay', empty($shippingMethod['delay']) ? null : $shippingMethod['delay']);
+                $scelliusRequest->set('ship_to_delay', empty($shippingMethod['delay']) ? null : $shippingMethod['delay']);
             }
 
             if ($useOney) { // Modify address to be sent to Oney.
                 // TODO update parameters sent to Oney.
-                $payzenRequest->set('cust_country', 'FR'); // Send FR even address is in DOM-TOM unless form is rejected.
+                $scelliusRequest->set('cust_country', 'FR'); // Send FR even address is in DOM-TOM unless form is rejected.
 
-                $payzenRequest->set('ship_to_state', null); // Not sent to Oney.
-                $payzenRequest->set('ship_to_country', 'FR'); // Send FR even address is in DOM-TOM unless form is rejected.
+                $scelliusRequest->set('ship_to_state', null); // Not sent to Oney.
+                $scelliusRequest->set('ship_to_country', 'FR'); // Send FR even address is in DOM-TOM unless form is rejected.
             }
         }
     }
@@ -490,7 +490,7 @@ class Checkout
             ->setPath('/');
 
         $this->cookieManager->setPublicCookie(
-            'payzen_oney_error',
+            'scellius_oney_error',
             $translated,
             $metadata
         );
@@ -498,12 +498,12 @@ class Checkout
 
     public function clearErrorMsg()
     {
-        if ($this->cookieManager->getCookie('payzen_oney_error')) {
+        if ($this->cookieManager->getCookie('scellius_oney_error')) {
             $metadata = $this->cookieMetadataFactory->createPublicCookieMetadata()
                 ->setPath('/');
 
             $this->cookieManager->setPublicCookie(
-                'payzen_oney_error',
+                'scellius_oney_error',
                 null,
                 $metadata
             );

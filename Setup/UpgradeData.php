@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Setup;
+namespace Lyranetwork\Scellius\Setup;
 
 use Magento\Framework\Setup\UpgradeDataInterface;
 use Magento\Framework\Setup\ModuleContextInterface;
@@ -42,7 +42,7 @@ class UpgradeData implements UpgradeDataInterface
             $customerSetup = $this->customerSetupFactory->create(['setup' => $setup]);
             $customerSetup->updateAttribute(
                 Customer::ENTITY,
-                'payzen_identifier',
+                'scellius_identifier',
                 [
                     'is_visible' => 1,
                     'is_system' => 0
@@ -54,11 +54,11 @@ class UpgradeData implements UpgradeDataInterface
              */
             $customerSetup->addAttribute(
                 Customer::ENTITY,
-                'payzen_masked_pan',
+                'scellius_masked_pan',
                 [
                     'type' => 'varchar',
                     'input' => 'text',
-                    'label' => 'PayZen masked PAN',
+                    'label' => 'Scellius masked PAN',
 
                     'global' => 1,
                     'visible' => 1,
@@ -82,14 +82,14 @@ class UpgradeData implements UpgradeDataInterface
             // Pending status for SEPA payment.
             $select = $connection->select()
                 ->from($setup->getTable('sales_order_status'), 'COUNT(*)')
-                ->where('status = ?', 'payzen_pending_transfer');
+                ->where('status = ?', 'scellius_pending_transfer');
             $count = (int) $connection->fetchOne($select);
 
             if ($count === 0) {
                 $connection->insert(
                     $setup->getTable('sales_order_status'),
                     [
-                        'status' => 'payzen_pending_transfer',
+                        'status' => 'scellius_pending_transfer',
                         'label' => 'Pending funds transfer'
                     ]
                 );
@@ -97,7 +97,7 @@ class UpgradeData implements UpgradeDataInterface
                 $connection->insert(
                     $setup->getTable('sales_order_status_state'),
                     [
-                        'status' => 'payzen_pending_transfer',
+                        'status' => 'scellius_pending_transfer',
                         'state' => 'processing',
                         'is_default' => 0
                     ]
@@ -109,11 +109,11 @@ class UpgradeData implements UpgradeDataInterface
             $customerSetup = $this->customerSetupFactory->create(['setup' => $setup]);
             $customerSetup->addAttribute(
                 Customer::ENTITY,
-                'payzen_sepa_identifier',
+                'scellius_sepa_identifier',
                 [
                     'type' => 'varchar',
                     'input' => 'text',
-                    'label' => 'PayZen SEPA identifier',
+                    'label' => 'Scellius SEPA identifier',
 
                     'global' => 1,
                     'visible' => 1,
@@ -131,11 +131,11 @@ class UpgradeData implements UpgradeDataInterface
 
             $customerSetup->addAttribute(
                 Customer::ENTITY,
-                'payzen_sepa_iban_bic',
+                'scellius_sepa_iban_bic',
                 [
                     'type' => 'varchar',
                     'input' => 'text',
-                    'label' => 'PayZen SEPA IBAN/BIC',
+                    'label' => 'Scellius SEPA IBAN/BIC',
 
                     'global' => 1,
                     'visible' => 1,

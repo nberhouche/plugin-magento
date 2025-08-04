@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Processor;
+namespace Lyranetwork\Scellius\Controller\Processor;
 
 class RedirectProcessor
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
@@ -22,11 +22,11 @@ class RedirectProcessor
     protected $coreRegistry;
 
     /**
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
      * @param \Magento\Framework\Registry $coreRegistry
      */
     public function __construct(
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
         \Magento\Framework\Registry $coreRegistry
     ) {
         $this->dataHelper = $dataHelper;
@@ -36,18 +36,18 @@ class RedirectProcessor
     public function execute(\Magento\Sales\Model\Order $order)
     {
         // Add history comment and save it.
-        $order->addStatusHistoryComment(__('Client sent to PayZen gateway.'), false)
+        $order->addStatusHistoryComment(__('Client sent to Scellius gateway.'), false)
             ->setIsCustomerNotified(false)
             ->save();
 
         $method = $order->getPayment()->getMethodInstance();
         $this->coreRegistry->register(
-            \Lyranetwork\Payzen\Block\Constants::PARAMS_REGISTRY_KEY,
+            \Lyranetwork\Scellius\Block\Constants::PARAMS_REGISTRY_KEY,
             $method->getFormFields($order)
         );
 
         $this->coreRegistry->register(
-            \Lyranetwork\Payzen\Block\Constants::URL_REGISTRY_KEY,
+            \Lyranetwork\Scellius\Block\Constants::URL_REGISTRY_KEY,
             $method->getGatewayUrl()
         );
 

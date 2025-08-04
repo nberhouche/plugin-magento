@@ -1,27 +1,27 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Processor;
+namespace Lyranetwork\Scellius\Controller\Processor;
 
-use \Lyranetwork\Payzen\Helper\Payment;
-use \Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
-use \Lyranetwork\Payzen\Model\ResponseException;
+use \Lyranetwork\Scellius\Helper\Payment;
+use \Lyranetwork\Scellius\Model\Api\Form\Api as ScelliusApi;
+use \Lyranetwork\Scellius\Model\ResponseException;
 
 class CheckProcessor
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Payment
+     * @var \Lyranetwork\Scellius\Helper\Payment
      */
     protected $paymentHelper;
 
@@ -36,9 +36,9 @@ class CheckProcessor
     protected $emulation;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory
+     * @var \Lyranetwork\Scellius\Model\Api\Form\ResponseFactory
      */
-    protected $payzenResponseFactory;
+    protected $scelliusResponseFactory;
 
 
     /**
@@ -54,18 +54,18 @@ class CheckProcessor
     /**
      * @param \Magento\Store\Model\StoreManagerInterface $storeManager
      * @param \Magento\Store\Model\App\Emulation $emulation
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param  \Lyranetwork\Payzen\Helper\Payment $paymentHelper
-     * @param \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
+     * @param  \Lyranetwork\Scellius\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Scellius\Model\Api\Form\ResponseFactory $scelliusResponseFactory
      * @param \Magento\Sales\Model\Order\CreditmemoFactory $creditmemoFactory
      * @param \Magento\Sales\Model\Service\CreditmemoService $creditmemoService
      */
     public function __construct(
         \Magento\Store\Model\StoreManagerInterface $storeManager,
         \Magento\Store\Model\App\Emulation $emulation,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-         \Lyranetwork\Payzen\Helper\Payment $paymentHelper,
-        \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory,
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
+         \Lyranetwork\Scellius\Helper\Payment $paymentHelper,
+        \Lyranetwork\Scellius\Model\Api\Form\ResponseFactory $scelliusResponseFactory,
         \Magento\Sales\Model\Order\CreditmemoFactory $creditmemoFactory,
         \Magento\Sales\Model\Service\CreditmemoService $creditmemoService
     ) {
@@ -73,22 +73,22 @@ class CheckProcessor
         $this->emulation = $emulation;
         $this->dataHelper = $dataHelper;
         $this->paymentHelper = $paymentHelper;
-        $this->payzenResponseFactory = $payzenResponseFactory;
+        $this->scelliusResponseFactory = $scelliusResponseFactory;
         $this->creditmemoFactory = $creditmemoFactory;
         $this->creditmemoService = $creditmemoService;
     }
 
     public function execute(
         \Magento\Sales\Model\Order $order,
-        \Lyranetwork\Payzen\Model\Api\Form\Response $response
+        \Lyranetwork\Scellius\Model\Api\Form\Response $response
     ) {
         $this->dataHelper->log("Request authenticated for order #{$order->getIncrementId()}.");
 
         $reviewStatuses = [
             'payment_review',
-            'payzen_to_validate',
+            'scellius_to_validate',
             'fraud',
-            'payzen_pending_transfer'
+            'scellius_pending_transfer'
         ];
 
         if ($order->getStatus() === 'pending_payment' || in_array($order->getStatus(), $reviewStatuses)) {
@@ -112,7 +112,7 @@ class CheckProcessor
                 }
             } else {
                 if ($response->getTransStatus() === 'ABANDONED') {
-                    $orderTransId = $order->getPayment()->getAdditionalInformation("payzen_last_trans_id");
+                    $orderTransId = $order->getPayment()->getAdditionalInformation("scellius_last_trans_id");
 
                     if ($orderTransId && ($orderTransId !== $response->get('trans_id'))) {
                         $this->dataHelper->log("Abandoned payment IPN ignored for order #{$order->getIncrementId()}. Another payment session was initiated with transaction ID #{$response->get('trans_id')}.");
@@ -155,7 +155,7 @@ class CheckProcessor
 
                 if ($response->get('operation_type') === 'CREDIT') {
                     // Save paid amount.
-                    $currency = PayzenApi::findCurrencyByNumCode($response->get('currency'));
+                    $currency = ScelliusApi::findCurrencyByNumCode($response->get('currency'));
                     $amount = round(
                         $currency->convertAmountToFloat($response->get('amount')),
                         $currency->getDecimals()
@@ -197,7 +197,7 @@ class CheckProcessor
 
                     if ($response->get('effective_currency') &&
                         ($response->get('currency') !== $response->get('effective_currency'))) {
-                        $effectiveCurrency = PayzenApi::findCurrencyByNumCode($response->get('effective_currency'));
+                        $effectiveCurrency = ScelliusApi::findCurrencyByNumCode($response->get('effective_currency'));
 
                         $effectiveAmount = round(
                             $effectiveCurrency->convertAmountToFloat($response->get('effective_amount')),
@@ -265,7 +265,7 @@ class CheckProcessor
         $this->emulation->startEnvironmentEmulation($storeId);
 
         // Load API response.
-        $response = $this->payzenResponseFactory->create(
+        $response = $this->scelliusResponseFactory->create(
             [
                 'params' => $params,
                 'ctx_mode' => $this->dataHelper->getCommonConfigData('ctx_mode', $storeId),
@@ -278,12 +278,12 @@ class CheckProcessor
         if (! $response->isAuthentified()) {
             // Authentification failed.
             $this->dataHelper->log(
-                "{$this->dataHelper->getIpAddress()} tries to access payzen/payment/check page without valid signature with parameters: " . json_encode($params),
+                "{$this->dataHelper->getIpAddress()} tries to access scellius/payment/check page without valid signature with parameters: " . json_encode($params),
                 \Psr\Log\LogLevel::ERROR
             );
 
             $this->dataHelper->log(
-                'Signature algorithm selected in module settings must be the same as one selected in PayZen Back Office.',
+                'Signature algorithm selected in module settings must be the same as one selected in Scellius Back Office.',
                 \Psr\Log\LogLevel::ERROR
             );
 
@@ -325,8 +325,8 @@ class CheckProcessor
         return $this->storeManager;
     }
 
-    public function getPayzenResponseFactory()
+    public function getScelliusResponseFactory()
     {
-        return $this->payzenResponseFactory;
+        return $this->scelliusResponseFactory;
     }
 }

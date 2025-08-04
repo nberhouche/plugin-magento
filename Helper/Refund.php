@@ -2,32 +2,32 @@
 
 /**
  * Copyright © Lyra Network and contributors.
- * This file is part of PayZen plugin for WooCommerce. See COPYING.md for license details.
+ * This file is part of Scellius plugin for WooCommerce. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @author    Geoffrey Crofte, Alsacréations (https://www.alsacreations.fr/)
  * @copyright Lyra Network and contributors
  * @license   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License (GPL v2)
  */
-namespace Lyranetwork\Payzen\Helper;
+namespace Lyranetwork\Scellius\Helper;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
-use Lyranetwork\Payzen\Model\Api\Refund\WsException as WsException;
+use Lyranetwork\Scellius\Model\Api\Form\Api as ScelliusApi;
+use Lyranetwork\Scellius\Model\Api\Refund\WsException as WsException;
 
-class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
+class Refund implements \Lyranetwork\Scellius\Model\Api\Refund\Processor
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Payment
+     * @var \Lyranetwork\Scellius\Helper\Payment
      */
     protected $paymentHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Rest
+     * @var \Lyranetwork\Scellius\Helper\Rest
      */
     protected $restHelper;
 
@@ -47,16 +47,16 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
     protected $collectionFactory;
 
     /**
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
-     * @param \Lyranetwork\Payzen\Helper\Rest $restHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Scellius\Helper\Rest $restHelper
      * @param \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction\CollectionFactory $collectionFactory
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
      */
     public function __construct(
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper,
-        \Lyranetwork\Payzen\Helper\Rest $restHelper,
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
+        \Lyranetwork\Scellius\Helper\Payment $paymentHelper,
+        \Lyranetwork\Scellius\Helper\Rest $restHelper,
         \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction\CollectionFactory $collectionFactory,
         \Magento\Framework\Message\ManagerInterface $messageManager
     ) {
@@ -81,7 +81,7 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
     {
         if ($errorCode === 'PSP_100') {
             // Merchant has not subscribed to REST WS option, let Magento refund payment offline.
-            $notice = __('You are not authorized to do this action online. Please, do not forget to update payment in PayZen Back Office.');
+            $notice = __('You are not authorized to do this action online. Please, do not forget to update payment in Scellius Back Office.');
             $this->messageManager->addWarningMessage($notice);
         } else {
             $this->messageManager->addWarningMessage($message);
@@ -102,7 +102,7 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
         } elseif ($operationType == 'cancel') { // Cancellation.
             $order->cancel();
         } elseif ($operationType == 'frac_update') { // Split payment.
-            $currency = PayzenApi::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
+            $currency = ScelliusApi::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
 
             $transRefundAmount = 0;
             $transRefundedAmount = 0;
@@ -149,16 +149,16 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
                             $this->createRefundTransaction($this->payment, $transactionInfo);
                         } else {
                             // The amount of refund requested doesn't correspond to any refund transaction in merchant BO.
-                            throw new \Exception(__('The requested refund amount does not correspond to any refund transaction in the PayZen Back Office.'));
+                            throw new \Exception(__('The requested refund amount does not correspond to any refund transaction in the Scellius Back Office.'));
                         }
                     }
                 } else {
                     // All transactions are created in Magento, it's just the order info that is not up to date, the merchant should do an offline refund just like a normal refund.
-                    throw new \Exception(__('Refund of split payment is already done in PayZen Back Office. Please, consider making an offline refund in Magento.'));
+                    throw new \Exception(__('Refund of split payment is already done in Scellius Back Office. Please, consider making an offline refund in Magento.'));
                 }
             } else {
                 // Order already up to date, it's a new request of refund.
-                throw new \Exception(sprintf(__('Refund of split payment is not supported. Please, consider making necessary changes in %1$s Back Office.'), 'PayZen'));
+                throw new \Exception(sprintf(__('Refund of split payment is not supported. Please, consider making necessary changes in %1$s Back Office.'), 'Scellius'));
             }
         }
     }
@@ -196,14 +196,14 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
         }
 
         // Save paid amount.
-        $currency = PayzenApi::findCurrencyByNumCode($response['vads_currency']);
+        $currency = ScelliusApi::findCurrencyByNumCode($response['vads_currency']);
         $amount = round($currency->convertAmountToFloat($response['vads_amount']), $currency->getDecimals());
 
         $amountDetail = $amount . ' ' . $currency->getAlpha3();
 
         if (isset($response['vads_effective_currency']) &&
             ($response['vads_currency'] !== $response['vads_effective_currency'])) {
-            $effectiveCurrency = PayzenApi::findCurrencyByNumCode($response['vads_effective_currency']);
+            $effectiveCurrency = ScelliusApi::findCurrencyByNumCode($response['vads_effective_currency']);
 
             $effectiveAmount = round(
                 $effectiveCurrency->convertAmountToFloat($response['vads_effective_amount']),

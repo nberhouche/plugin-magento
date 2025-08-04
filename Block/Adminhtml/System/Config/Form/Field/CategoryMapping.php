@@ -1,23 +1,23 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field;
+namespace Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field;
 
 /**
  * Custom renderer for the category mapping field.
  */
-class CategoryMapping extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
+class CategoryMapping extends \Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
 {
     /**
-     * @var \Lyranetwork\Payzen\Model\System\Config\Source\CategoryFactory
+     * @var \Lyranetwork\Scellius\Model\System\Config\Source\CategoryFactory
      */
-    protected $payzenCategoryFactory;
+    protected $scelliusCategoryFactory;
 
     /**
      * @var \Magento\Catalog\Model\CategoryFactory
@@ -31,17 +31,17 @@ class CategoryMapping extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\
 
     /**
      * @param \Magento\Backend\Block\Template\Context $context
-     * @param \Lyranetwork\Payzen\Model\System\Config\Source\CategoryFactory $payzenCategoryFactory
+     * @param \Lyranetwork\Scellius\Model\System\Config\Source\CategoryFactory $scelliusCategoryFactory
      * @param \Magento\Catalog\Model\CategoryFactory $categoryFactory
      * @param array $data
      */
     public function __construct(
         \Magento\Backend\Block\Template\Context $context,
-        \Lyranetwork\Payzen\Model\System\Config\Source\CategoryFactory $payzenCategoryFactory,
+        \Lyranetwork\Scellius\Model\System\Config\Source\CategoryFactory $scelliusCategoryFactory,
         \Magento\Catalog\Model\CategoryFactory $categoryFactory,
         array $data = []
     ) {
-        $this->payzenCategoryFactory = $payzenCategoryFactory;
+        $this->scelliusCategoryFactory = $scelliusCategoryFactory;
         $this->categoryFactory = $categoryFactory;
 
         parent::__construct($context, $data);
@@ -64,16 +64,16 @@ class CategoryMapping extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\
         );
 
         $options = [];
-        foreach ($this->payzenCategoryFactory->create()->toOptionArray(true) as $option) {
+        foreach ($this->scelliusCategoryFactory->create()->toOptionArray(true) as $option) {
             $options[$option['value']] = $option['label'];
         }
 
         $this->addColumn(
-            'payzen_category',
+            'scellius_category',
             [
-                'label' => __('PayZen category'),
+                'label' => __('Scellius category'),
                 'style' => 'width: 200px;',
-                'renderer' => $this->getListRenderer('_payzenCategory', $options)
+                'renderer' => $this->getListRenderer('_scelliusCategory', $options)
             ]
         );
 
@@ -111,7 +111,7 @@ class CategoryMapping extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\
                 $value[uniqid('_' . $code . '_')] = [
                     'code' => $code,
                     'magento_category' => $name,
-                    'payzen_category' => 'FOOD_AND_GROCERY',
+                    'scellius_category' => 'FOOD_AND_GROCERY',
                     'mark' => true
                 ];
             }

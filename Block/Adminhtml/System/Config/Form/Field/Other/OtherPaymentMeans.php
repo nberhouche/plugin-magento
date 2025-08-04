@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Other;
+namespace Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\Other;
 
 /**
  * Custom renderer for the other payment options field.
  */
-class OtherPaymentMeans extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
+class OtherPaymentMeans extends \Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
 {
     /**
      * @var \Magento\Directory\Model\ResourceModel\Country\CollectionFactory
@@ -25,27 +25,27 @@ class OtherPaymentMeans extends \Lyranetwork\Payzen\Block\Adminhtml\System\Confi
     protected $_translate;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\System\Config\Source\ValidationMode
+     * @var \Lyranetwork\Scellius\Model\System\Config\Source\ValidationMode
      */
     protected $_validationModes;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\Method\Other
+     * @var \Lyranetwork\Scellius\Model\Method\Other
      */
     protected $method;
 
     /**
      * @param \Magento\Backend\Block\Template\Context $context
      * @param \Magento\Directory\Model\ResourceModel\Country\CollectionFactory $countryCollectionFactory
-     * @param \Lyranetwork\Payzen\Model\System\Config\Source\ValidationMode $validationModes
+     * @param \Lyranetwork\Scellius\Model\System\Config\Source\ValidationMode $validationModes
      * @param array $data
      */
     public function __construct(
         \Magento\Backend\Block\Template\Context $context,
         \Magento\Directory\Model\ResourceModel\Country\CollectionFactory $countryCollectionFactory,
         \Magento\Framework\Locale\TranslatedLists $translate,
-        \Lyranetwork\Payzen\Model\System\Config\Source\ValidationMode $validationModes,
-        \Lyranetwork\Payzen\Model\Method\Other $method,
+        \Lyranetwork\Scellius\Model\System\Config\Source\ValidationMode $validationModes,
+        \Lyranetwork\Scellius\Model\Method\Other $method,
         array $data = []
     ) {
         $this->_countryCollectionFactory = $countryCollectionFactory;
@@ -149,7 +149,7 @@ class OtherPaymentMeans extends \Lyranetwork\Payzen\Block\Adminhtml\System\Confi
                 require([
                     "prototype"
                 ], function () {
-                    const selectCardModeInfo = "select[id*=\'standard_payzen_advanced_options_card_info_mode\']";
+                    const selectCardModeInfo = "select[id*=\'standard_scellius_advanced_options_card_info_mode\']";
 
                     function getDelayElt(name) {
                         var delayName = name.replace("[embedded_mode]", "[capture_delay]");
@@ -169,11 +169,11 @@ class OtherPaymentMeans extends \Lyranetwork\Payzen\Block\Adminhtml\System\Confi
                     function initFieldsAndObserver() {
                         var cardInfo = $$(selectCardModeInfo)[0].value;
                         if (cardInfo >= 5) {
-                            $$("span#payzen_integrated_mode_desc")[0].show();
-                            $$("table[id*=\'payzen_payment_options_other_payment_means\'")[0].children[0].children[0].children[8].show();
+                            $$("span#scellius_integrated_mode_desc")[0].show();
+                            $$("table[id*=\'scellius_payment_options_other_payment_means\'")[0].children[0].children[0].children[8].show();
                         } else {
-                            $$("table[id*=\'payzen_payment_options_other_payment_means\'")[0].children[0].children[0].children[8].hide();
-                            $$("span#payzen_integrated_mode_desc")[0].hide();
+                            $$("table[id*=\'scellius_payment_options_other_payment_means\'")[0].children[0].children[0].children[8].hide();
+                            $$("span#scellius_integrated_mode_desc")[0].hide();
                         }
 
                         $$("select.embedded_mode").each(function(elt) {
@@ -212,11 +212,11 @@ class OtherPaymentMeans extends \Lyranetwork\Payzen\Block\Adminhtml\System\Confi
                         var cardInfo = $$(selectCardModeInfo)[0].value;
 
                         if (cardInfo >= 5) {
-                            $$("span#payzen_integrated_mode_desc")[0].show();
-                            $$("table[id*=\'payzen_payment_options_other_payment_means\'")[0].children[0].children[0].children[8].show();
+                            $$("span#scellius_integrated_mode_desc")[0].show();
+                            $$("table[id*=\'scellius_payment_options_other_payment_means\'")[0].children[0].children[0].children[8].show();
                         } else {
-                            $$("table[id*=\'payzen_payment_options_other_payment_means\'")[0].children[0].children[0].children[8].hide();
-                            $$("span#payzen_integrated_mode_desc")[0].hide();
+                            $$("table[id*=\'scellius_payment_options_other_payment_means\'")[0].children[0].children[0].children[8].hide();
+                            $$("span#scellius_integrated_mode_desc")[0].hide();
                         }
 
                         $$("select.embedded_mode").each(function(elt) {

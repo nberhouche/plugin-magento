@@ -1,28 +1,28 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Helper;
+namespace Lyranetwork\Scellius\Helper;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
+use Lyranetwork\Scellius\Model\Api\Form\Api as ScelliusApi;
 
 class Rest
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
      */
     public function __construct(
-        \Lyranetwork\Payzen\Helper\Data $dataHelper
+        \Lyranetwork\Scellius\Helper\Data $dataHelper
     ) {
         $this->dataHelper = $dataHelper;
     }
@@ -73,7 +73,7 @@ class Rest
         }
 
         $response['vads_amount'] = $this->getProperty($transaction, 'amount');
-        $response['vads_currency'] = PayzenApi::getCurrencyNumCode($this->getProperty($transaction, 'currency'));
+        $response['vads_currency'] = ScelliusApi::getCurrencyNumCode($this->getProperty($transaction, 'currency'));
 
         if ($paymentToken = $this->getProperty($transaction, 'paymentMethodToken')) {
             $response['vads_identifier'] = $paymentToken;
@@ -95,7 +95,7 @@ class Rest
 
             // Workarround to adapt to REST API behavior.
             $effectiveAmount = $this->getProperty($transactionDetails, 'effectiveAmount');
-            $effectiveCurrency = PayzenApi::getCurrencyNumCode($this->getProperty($transactionDetails, 'effectiveCurrency'));
+            $effectiveCurrency = ScelliusApi::getCurrencyNumCode($this->getProperty($transactionDetails, 'effectiveCurrency'));
 
             if ($effectiveAmount && $effectiveCurrency) {
                 // Invert only if there is currency conversion.
@@ -187,7 +187,7 @@ class Rest
                     ' (' . $answer['detailedErrorCode'] . ').' : '');
             }
             $this->dataHelper->log('Hash algorithm is not supported: ' . print_r($answer, true), \Psr\Log\LogLevel::ERROR);
-            throw new \Lyranetwork\Payzen\Model\RestException($msg, $answer['errorCode']);
+            throw new \Lyranetwork\Scellius\Model\RestException($msg, $answer['errorCode']);
         } elseif (! empty($expectedStatuses) && ! in_array($answer['detailedStatus'], $expectedStatuses)) {
             throw new \UnexpectedValueException(
                 "Unexpected transaction status returned ({$answer['detailedStatus']})."
@@ -262,7 +262,7 @@ class Rest
             ];
 
             // Perform REST request to check identifier.
-            $client = new \Lyranetwork\Payzen\Model\Api\Rest\Api(
+            $client = new \Lyranetwork\Scellius\Model\Api\Rest\Api(
                 $this->dataHelper->getCommonConfigData('rest_url'),
                 $this->dataHelper->getCommonConfigData('site_id'),
                 $this->getPrivateKey()

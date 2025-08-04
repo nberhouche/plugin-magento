@@ -1,21 +1,21 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field;
+namespace Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field;
 
 /**
  * Custom renderer for the Shipping options field.
  */
-class ShipOptions extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
+class ShipOptions extends \Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Checkout
+     * @var \Lyranetwork\Scellius\Helper\Checkout
      */
     protected $checkoutHelper;
 
@@ -31,13 +31,13 @@ class ShipOptions extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form
 
     /**
      * @param \Magento\Backend\Block\Template\Context $context
-     * @param \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper
+     * @param \Lyranetwork\Scellius\Helper\Checkout $checkoutHelper
      * @param \Magento\Shipping\Model\Config $shippingConfig
      * @param array $data
      */
     public function __construct(
         \Magento\Backend\Block\Template\Context $context,
-        \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper,
+        \Lyranetwork\Scellius\Helper\Checkout $checkoutHelper,
         \Magento\Shipping\Model\Config $shippingConfig,
         array $data = []
     ) {
@@ -68,7 +68,7 @@ class ShipOptions extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form
             [
                 'label' => __('Type'),
                 'style' => 'width: 130px;',
-                'class' => 'payzen_list_type',
+                'class' => 'scellius_list_type',
                 'renderer' => $this->getListRenderer(
                     '_type',
                     [
@@ -86,7 +86,7 @@ class ShipOptions extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form
             [
                 'label' => __('Rapidity'),
                 'style' => 'width: 75px;',
-                'class' => 'payzen_list_speed',
+                'class' => 'scellius_list_speed',
                 'renderer' => $this->getListRenderer(
                     '_speed',
                     [
@@ -103,7 +103,7 @@ class ShipOptions extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form
             [
                 'label' => __('Delay'),
                 'style' => 'width: 75px;',
-                'class' => 'payzen_list_delay',
+                'class' => 'scellius_list_delay',
                 'renderer' => $this->getListRenderer(
                     '_delay',
                     [
@@ -224,7 +224,7 @@ class ShipOptions extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form
                     "prototype"
                 ], function () {
                     // Enable delay select for rows with speed equals PRIORITY.
-                    $$("select.payzen_list_delay").each(function(elt) {
+                    $$("select.scellius_list_delay").each(function(elt) {
                         var speedName = elt.name.replace("[delay]", "[speed]");
 
                         // Select by name returns one element.
@@ -237,7 +237,7 @@ class ShipOptions extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form
                         }
                     });
 
-                    $$("select.payzen_list_speed").invoke("observe", "change", function() {
+                    $$("select.scellius_list_speed").invoke("observe", "change", function() {
                         var delayName = this.name.replace("[speed]", "[delay]");
 
                         // Select by name returns one element.

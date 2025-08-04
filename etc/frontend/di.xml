@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -14,16 +14,16 @@
     <type name="Magento\Payment\Model\CcGenericConfigProvider">
         <arguments>
             <argument name="methodCodes" xsi:type="array">
-                <item name="payzen_standard" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_STANDARD</item>
-                <item name="payzen_multi" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_MULTI</item>
-                <item name="payzen_gift" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_GIFT</item>
-                <item name="payzen_choozeo" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_CHOOZEO</item>
-                <item name="payzen_oney" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_ONEY</item>
-                <item name="payzen_fullcb" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_FULLCB</item>
-                <item name="payzen_sepa" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_SEPA</item>
-                <item name="payzen_paypal" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_PAYPAL</item>
-                <item name="payzen_franfinance" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_FRANFINANCE</item>
-                <item name="payzen_other" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_OTHER</item>
+                <item name="scellius_standard" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_STANDARD</item>
+                <item name="scellius_multi" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_MULTI</item>
+                <item name="scellius_gift" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_GIFT</item>
+                <item name="scellius_choozeo" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_CHOOZEO</item>
+                <item name="scellius_oney" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_ONEY</item>
+                <item name="scellius_fullcb" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_FULLCB</item>
+                <item name="scellius_sepa" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_SEPA</item>
+                <item name="scellius_paypal" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_PAYPAL</item>
+                <item name="scellius_franfinance" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_FRANFINANCE</item>
+                <item name="scellius_other" xsi:type="const">Lyranetwork\Scellius\Helper\Data::METHOD_OTHER</item>
             </argument>
         </arguments>
     </type>
@@ -31,16 +31,16 @@
     <type name="Magento\Checkout\Model\CompositeConfigProvider">
         <arguments>
             <argument name="configProviders" xsi:type="array">
-                <item name="payzen_standard_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\StandardConfigProvider</item>
-                <item name="payzen_multi_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\MultiConfigProvider</item>
-                <item name="payzen_gift_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\GiftConfigProvider</item>
-                <item name="payzen_choozeo_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\ChoozeoConfigProvider</item>
-                <item name="payzen_oney_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\OneyConfigProvider</item>
-                <item name="payzen_fullcb_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\FullcbConfigProvider</item>
-                <item name="payzen_sepa_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\SepaConfigProvider</item>
-                <item name="payzen_paypal_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\PaypalConfigProvider</item>
-                <item name="payzen_franfinance_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\FranfinanceConfigProvider</item>
-                <item name="payzen_other_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\OtherConfigProvider</item>
+                <item name="scellius_standard_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\StandardConfigProvider</item>
+                <item name="scellius_multi_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\MultiConfigProvider</item>
+                <item name="scellius_gift_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\GiftConfigProvider</item>
+                <item name="scellius_choozeo_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\ChoozeoConfigProvider</item>
+                <item name="scellius_oney_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\OneyConfigProvider</item>
+                <item name="scellius_fullcb_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\FullcbConfigProvider</item>
+                <item name="scellius_sepa_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\SepaConfigProvider</item>
+                <item name="scellius_paypal_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\PaypalConfigProvider</item>
+                <item name="scellius_franfinance_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\FranfinanceConfigProvider</item>
+                <item name="scellius_other_config_provider" xsi:type="object">Lyranetwork\Scellius\Model\OtherConfigProvider</item>
             </argument>
         </arguments>
     </type>

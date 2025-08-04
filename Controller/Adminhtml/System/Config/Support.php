@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Adminhtml\System\Config;
+namespace Lyranetwork\Scellius\Controller\Adminhtml\System\Config;
 
 use Magento\Framework\DataObject;
 use Magento\Framework\Mail\Template\TransportBuilder;
@@ -15,7 +15,7 @@ use Magento\Framework\Mail\Template\TransportBuilder;
 class Support extends \Magento\Backend\App\AbstractAction
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
@@ -36,14 +36,14 @@ class Support extends \Magento\Backend\App\AbstractAction
 
     /**
      * @param \Magento\Backend\App\Action\Context $context
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
      * @param \Magento\Framework\Controller\Result\JsonFactory $resultJsonFactory
      * @param TransportBuilder $transportBuilder
      * @param \Magento\User\Model\UserFactory $userFactory
      */
     public function __construct(
         \Magento\Backend\App\Action\Context $context,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
         \Magento\Framework\Controller\Result\JsonFactory $resultJsonFactory,
         TransportBuilder $transportBuilder,
         \Magento\User\Model\UserFactory $userFactory
@@ -63,7 +63,7 @@ class Support extends \Magento\Backend\App\AbstractAction
 
         $params = $this->getRequest()->getPost();
 
-        if (isset($params['submitter']) && $params['submitter'] === 'payzen_send_support') {
+        if (isset($params['submitter']) && $params['submitter'] === 'scellius_send_support') {
             if (isset($params['sender']) && isset($params['subject']) && isset($params['message'])) {
                 $sender = $params['sender'];
                 $recipient = $this->dataHelper->getCommonConfigData('support_email');
@@ -94,7 +94,7 @@ class Support extends \Magento\Backend\App\AbstractAction
     public function sendSupportEmail(string $subject, string $content, string $fromEmail, string $fromName, string $toEmail)
     {
         $transport = $this->transportBuilder
-            ->setTemplateIdentifier('payzen_support_email_template')
+            ->setTemplateIdentifier('scellius_support_email_template')
             ->setTemplateOptions([
                     'area' => \Magento\Backend\App\Area\FrontNameResolver::AREA_CODE,
                     'store' => \Magento\Store\Model\Store::DEFAULT_STORE_ID,

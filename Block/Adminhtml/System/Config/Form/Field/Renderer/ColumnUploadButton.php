@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Renderer;
+namespace Lyranetwork\Scellius\Block\Adminhtml\System\Config\Form\Field\Renderer;
 
 use Magento\Framework\UrlInterface;
 
@@ -58,7 +58,7 @@ class ColumnUploadButton extends \Magento\Framework\View\Element\AbstractBlock
         $html .= '/>';
 
         $image = '<% if (typeof logo != "undefined" && logo) { %><%- logo %><% } else { %><%- code.toLowerCase() %>.png<% } %>';
-        $src = $store->getBaseUrl(UrlInterface::URL_TYPE_MEDIA) . "payzen/images/cc/$image?" . time();
+        $src = $store->getBaseUrl(UrlInterface::URL_TYPE_MEDIA) . "scellius/images/cc/$image?" . time();
         $html .= '<img style="margin-left: 10px; vertical-align: middle; height: 18px;" alt="<%- code %>" src="' . $src . '" title="<%- name %>" >';
 
         $html .= '</div>';

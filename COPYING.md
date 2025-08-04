@@ -1,6 +1,6 @@
 Copyright © 2016-2025 Lyra Network.
 
-PayZen plugin for Magento 2 is licensed under the
+Scellius plugin for Magento 2 is licensed under the
 Open Software License version 3.0 that is bundled with
 this package in the file LICENSE.txt. It is also
 available through the world-wide-web at this URL:

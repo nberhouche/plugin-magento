@@ -1,22 +1,22 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Payment\Rest;
+namespace Lyranetwork\Scellius\Controller\Payment\Rest;
 
-use \Lyranetwork\Payzen\Helper\Payment;
-use Lyranetwork\Payzen\Model\ResponseException;
+use \Lyranetwork\Scellius\Helper\Payment;
+use Lyranetwork\Scellius\Model\ResponseException;
 use Magento\Framework\DataObject;
 
-class Check extends \Lyranetwork\Payzen\Controller\Payment\Check
+class Check extends \Lyranetwork\Scellius\Controller\Payment\Check
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
@@ -36,12 +36,12 @@ class Check extends \Lyranetwork\Payzen\Controller\Payment\Check
     protected $quoteRepository;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory
+     * @var \Lyranetwork\Scellius\Model\Api\Form\ResponseFactory
      */
-    protected $payzenResponseFactory;
+    protected $scelliusResponseFactory;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Rest
+     * @var \Lyranetwork\Scellius\Helper\Rest
      */
     protected $restHelper;
 
@@ -52,18 +52,18 @@ class Check extends \Lyranetwork\Payzen\Controller\Payment\Check
 
     /**
      * @param \Magento\Framework\App\Action\Context $context
-     * @param \Lyranetwork\Payzen\Controller\Processor\CheckProcessor $checkProcessor
+     * @param \Lyranetwork\Scellius\Controller\Processor\CheckProcessor $checkProcessor
      * @param \Magento\Framework\Controller\Result\RawFactory $rawResultFactory
-     * @param \Lyranetwork\Payzen\Helper\Rest $restHelper
+     * @param \Lyranetwork\Scellius\Helper\Rest $restHelper
      * @param \Magento\Quote\Api\CartManagementInterface $quoteManagement
      * @param \Magento\Quote\Api\CartRepositoryInterface $quoteRepository
      * @param \Magento\Checkout\Model\Type\Onepage $onepage
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
-        \Lyranetwork\Payzen\Controller\Processor\CheckProcessor $checkProcessor,
+        \Lyranetwork\Scellius\Controller\Processor\CheckProcessor $checkProcessor,
         \Magento\Framework\Controller\Result\RawFactory $rawResultFactory,
-        \Lyranetwork\Payzen\Helper\Rest $restHelper,
+        \Lyranetwork\Scellius\Helper\Rest $restHelper,
         \Magento\Quote\Api\CartManagementInterface $quoteManagement,
         \Magento\Quote\Api\CartRepositoryInterface $quoteRepository,
         \Magento\Checkout\Model\Type\Onepage $onepage
@@ -74,7 +74,7 @@ class Check extends \Lyranetwork\Payzen\Controller\Payment\Check
         $this->onepage = $onepage;
         $this->dataHelper = $checkProcessor->getDataHelper();
         $this->storeManager = $checkProcessor->getStoreManager();
-        $this->payzenResponseFactory = $checkProcessor->getPayzenResponseFactory();
+        $this->scelliusResponseFactory = $checkProcessor->getScelliusResponseFactory();
 
         parent::__construct($context, $checkProcessor, $rawResultFactory);
     }
@@ -98,7 +98,7 @@ class Check extends \Lyranetwork\Payzen\Controller\Payment\Check
         $data = $this->restHelper->convertRestResult($answer);
 
         // Convert REST result to standard form response.
-        $response = $this->payzenResponseFactory->create(
+        $response = $this->scelliusResponseFactory->create(
             [
                 'params' => $data,
                 'ctx_mode' => null,
@@ -190,7 +190,7 @@ class Check extends \Lyranetwork\Payzen\Controller\Payment\Check
         if (! $this->restHelper->checkResponseHash($params, $this->restHelper->getPrivateKey($storeId))) {
             // Authentication failed.
             $this->dataHelper->log(
-                "{$this->dataHelper->getIpAddress()} tries to access payzen/payment_rest/response page without valid signature with parameters: " . json_encode($params),
+                "{$this->dataHelper->getIpAddress()} tries to access scellius/payment_rest/response page without valid signature with parameters: " . json_encode($params),
                 \Psr\Log\LogLevel::ERROR
             );
 

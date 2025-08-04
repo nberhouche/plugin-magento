@@ -1,7 +1,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -27,12 +27,12 @@
                 <input type="radio"
                        class="radio"
                        data-bind="attr: {id: $parent.getCode() + '_cc_type_' + card.value,
-                                         checked: (card.value == $parent.payzenCcType()),
+                                         checked: (card.value == $parent.scelliusCcType()),
                                          name: 'payment[' + $parent.getCode() + '_cc_type]'
                                         },
                                   value: card.value,
                                   visible: $parent.getAvailableCcTypes().length > 1,
-                                  click: function() { $parent.payzenCcType(card.value); return true; }">
+                                  click: function() { $parent.scelliusCcType(card.value); return true; }">
 
                 <label data-bind="attr: {for: $parent.getCode() + '_cc_type_' + card.value}">
                     <!--ko if: card.icon -->

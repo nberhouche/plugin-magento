@@ -1,7 +1,7 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -25,14 +25,14 @@
                     <input type="hidden"
                            id="option_<?php echo $block->escapeHtml($key); ?>"
                            value="<?php echo $block->escapeHtml($key); ?>"
-                           name="payment[payzen_fullcb_option]" />
+                           name="payment[scellius_fullcb_option]" />
                 <?php } else { ?>
                     <input class="radio"
                            type="radio"
                            <?php if ($first) { ?> checked="checked"<?php } ?>
                            id="option_<?php echo $block->escapeHtml($key); ?>"
                            value="<?php echo $block->escapeHtml($key); ?>"
-                           name="payment[payzen_fullcb_option]" />
+                           name="payment[scellius_fullcb_option]" />
                 <?php
                     $first = false;
                 }

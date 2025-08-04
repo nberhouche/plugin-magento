@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Setup;
+namespace Lyranetwork\Scellius\Setup;
 
 use Magento\Framework\Setup\InstallDataInterface;
 use Magento\Framework\Setup\ModuleContextInterface;
@@ -48,11 +48,11 @@ class InstallData implements InstallDataInterface
 
         $customerSetup->addAttribute(
             Customer::ENTITY,
-            'payzen_identifier',
+            'scellius_identifier',
             [
                 'type' => 'varchar',
                 'input' => 'text',
-                'label' => 'PayZen identifier',
+                'label' => 'Scellius identifier',
 
                 'global' => 1,
                 'visible' => 0,
@@ -74,14 +74,14 @@ class InstallData implements InstallDataInterface
 
         $select = $connection->select()
             ->from($setup->getTable('sales_order_status'), 'COUNT(*)')
-            ->where('status = ?', 'payzen_to_validate');
+            ->where('status = ?', 'scellius_to_validate');
         $count = (int) $connection->fetchOne($select);
 
         if ($count === 0) {
             $connection->insert(
                 $setup->getTable('sales_order_status'),
                 [
-                    'status' => 'payzen_to_validate',
+                    'status' => 'scellius_to_validate',
                     'label' => 'To validate payment'
                 ]
             );
@@ -89,7 +89,7 @@ class InstallData implements InstallDataInterface
             $connection->insert(
                 $setup->getTable('sales_order_status_state'),
                 [
-                    'status' => 'payzen_to_validate',
+                    'status' => 'scellius_to_validate',
                     'state' => 'payment_review',
                     'is_default' => 0
                 ]
@@ -99,7 +99,7 @@ class InstallData implements InstallDataInterface
         /**
          * Empty log file.
          */
-        $logFileName = BP . '/var/log/payzen.log';
+        $logFileName = BP . '/var/log/scellius.log';
         if (file_exists($logFileName)) {
             $f = fopen($logFileName, 'w'); // Just for emptying module log file.
             fclose($f);

@@ -1,35 +1,35 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Adminhtml\Payment;
+namespace Lyranetwork\Scellius\Controller\Adminhtml\Payment;
 
-use Lyranetwork\Payzen\Helper\Payment;
+use Lyranetwork\Scellius\Helper\Payment;
 
 class Response extends \Magento\Backend\App\Action
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Controller\Processor\ResponseProcessor
+     * @var \Lyranetwork\Scellius\Controller\Processor\ResponseProcessor
      */
     protected $responseProcessor;
 
     /**
      * @param \Magento\Backend\App\Action\Context $context
-     * @param \Lyranetwork\Payzen\Controller\Processor\ResponseProcessor $responseProcessor
+     * @param \Lyranetwork\Scellius\Controller\Processor\ResponseProcessor $responseProcessor
      */
     public function __construct(
         \Magento\Backend\App\Action\Context $context,
-        \Lyranetwork\Payzen\Controller\Processor\ResponseProcessor $responseProcessor,
+        \Lyranetwork\Scellius\Controller\Processor\ResponseProcessor $responseProcessor,
         \Magento\User\Model\User $user,
         \Magento\Backend\Model\Auth\Session $authSession
     ) {
@@ -60,7 +60,7 @@ class Response extends \Magento\Backend\App\Action
             $result = $this->responseProcessor->execute($order, $response);
 
             return $this->redirectResponse($order, $result['case'], $result['warn']);
-        } catch (\Lyranetwork\Payzen\Model\ResponseException $e) {
+        } catch (\Lyranetwork\Scellius\Model\ResponseException $e) {
             $this->dataHelper->log($e->getMessage(), \Psr\Log\LogLevel::ERROR);
             return $this->redirectError($order);
         }
@@ -107,7 +107,7 @@ class Response extends \Magento\Backend\App\Action
 
         $storeId = $order->getStore()->getId();
         if ($this->dataHelper->getCommonConfigData('ctx_mode', $storeId) === 'TEST') {
-            $features = \Lyranetwork\Payzen\Helper\Data::$pluginFeatures;
+            $features = \Lyranetwork\Scellius\Helper\Data::$pluginFeatures;
             if ($features['prodfaq']) {
                 // Display going to production message.
                 $message = __('GOING INTO PRODUCTION: You want to know how to put your shop into production mode, please read chapters &laquo; Proceeding to test phase &raquo; and &laquo; Shifting the shop to production mode &raquo; in the documentation of the module.');
@@ -120,7 +120,7 @@ class Response extends \Magento\Backend\App\Action
                 if ($this->dataHelper->isMaintenanceMode()) {
                     $message = __('The shop is in maintenance mode.The automatic notification cannot work.');
                 } else {
-                    $message = __('The automatic validation has not worked. Have you correctly set up the notification URL in your PayZen Back Office?');
+                    $message = __('The automatic validation has not worked. Have you correctly set up the notification URL in your Scellius Back Office?');
                     $message .= '&nbsp;';
                     $message .= __('For understanding the problem, please read the documentation of the module:&nbsp;&nbsp;&nbsp;- Chapter &laquo; To read carefully before going further &raquo;&nbsp;&nbsp;&nbsp;- Chapter &laquo; Notification URL settings &raquo;');
                 }

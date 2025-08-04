@@ -1,22 +1,22 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Observer;
+namespace Lyranetwork\Scellius\Observer;
 
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\Event\Observer;
-use Lyranetwork\Payzen\Block\Constants;
+use Lyranetwork\Scellius\Block\Constants;
 
 class BackendPaymentRedirectObserver implements ObserverInterface
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
@@ -36,13 +36,13 @@ class BackendPaymentRedirectObserver implements ObserverInterface
     protected $coreRegistry;
 
     /**
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
      * @param \Magento\Framework\UrlInterface $urlBuilder
      * @param \Magento\Framework\App\Request\Http $request
      * @param \Magento\Framework\Registry $coreRegistry
      */
     public function __construct(
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
+        \Lyranetwork\Scellius\Helper\Data $dataHelper,
         \Magento\Framework\UrlInterface $urlBuilder,
         \Magento\Framework\App\Request\Http $request,
         \Magento\Framework\Registry $coreRegistry
@@ -73,7 +73,7 @@ class BackendPaymentRedirectObserver implements ObserverInterface
         }
 
         $method = $order->getPayment()->getMethodInstance();
-        if ($method instanceof \Lyranetwork\Payzen\Model\Method\Payzen) {
+        if ($method instanceof \Lyranetwork\Scellius\Model\Method\Scellius) {
             $flag = false;
             if ($data = $this->request->getPost('order')) {
                 $flag = isset($data['send_confirmation']) ? (bool) $data['send_confirmation'] : false;
@@ -88,7 +88,7 @@ class BackendPaymentRedirectObserver implements ObserverInterface
             }
 
             $redirectUrl = $this->urlBuilder->getUrl(
-                'payzen/payment/redirect',
+                'scellius/payment/redirect',
                 [
                     'order_id' => $order->getId(),
                     '_secure' => true

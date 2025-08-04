@@ -1,22 +1,22 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Observer;
+namespace Lyranetwork\Scellius\Observer;
 
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\Event\Observer;
-use Lyranetwork\Payzen\Block\Constants;
+use Lyranetwork\Scellius\Block\Constants;
 
 class BackendPaymentPerformRedirectObserver implements ObserverInterface
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
@@ -26,10 +26,10 @@ class BackendPaymentPerformRedirectObserver implements ObserverInterface
     protected $coreRegistry;
 
     /**
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Scellius\Helper\Data $dataHelper
      * @param \Magento\Framework\Registry $coreRegistry
      */
-    public function __construct(\Lyranetwork\Payzen\Helper\Data $dataHelper, \Magento\Framework\Registry $coreRegistry)
+    public function __construct(\Lyranetwork\Scellius\Helper\Data $dataHelper, \Magento\Framework\Registry $coreRegistry)
     {
         $this->dataHelper = $dataHelper;
         $this->coreRegistry = $coreRegistry;

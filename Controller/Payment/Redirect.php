@@ -1,25 +1,25 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Payment;
+namespace Lyranetwork\Scellius\Controller\Payment;
 
-use Lyranetwork\Payzen\Model\OrderException;
+use Lyranetwork\Scellius\Model\OrderException;
 
 class Redirect extends \Magento\Framework\App\Action\Action
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Scellius\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Controller\Processor\RedirectProcessor
+     * @var \Lyranetwork\Scellius\Controller\Processor\RedirectProcessor
      */
     protected $redirectProcessor;
 
@@ -29,21 +29,21 @@ class Redirect extends \Magento\Framework\App\Action\Action
     protected $resultPageFactory;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Payment
+     * @var \Lyranetwork\Scellius\Helper\Payment
      */
     protected $paymentHelper;
 
     /**
      * @param \Magento\Framework\App\Action\Context $context
-     * @param \Lyranetwork\Payzen\Controller\Processor\RedirectProcessor $redirectProcessor
+     * @param \Lyranetwork\Scellius\Controller\Processor\RedirectProcessor $redirectProcessor
      * @param \Magento\Framework\View\Result\PageFactory $resultPageFactory
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Scellius\Helper\Payment $paymentHelper
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
-        \Lyranetwork\Payzen\Controller\Processor\RedirectProcessor $redirectProcessor,
+        \Lyranetwork\Scellius\Controller\Processor\RedirectProcessor $redirectProcessor,
         \Magento\Framework\View\Result\PageFactory $resultPageFactory,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper
+        \Lyranetwork\Scellius\Helper\Payment $paymentHelper
     ) {
         $this->redirectProcessor = $redirectProcessor;
         $this->resultPageFactory = $resultPageFactory;
@@ -69,7 +69,7 @@ class Redirect extends \Magento\Framework\App\Action\Action
             $this->redirectProcessor->execute($order);
 
             return $this->forward();
-        } catch (\Lyranetwork\Payzen\Model\OrderException $e) {
+        } catch (\Lyranetwork\Scellius\Model\OrderException $e) {
             return $this->back($e->getMessage());
         }
     }
@@ -130,7 +130,7 @@ class Redirect extends \Magento\Framework\App\Action\Action
     private function forward()
     {
         $resultPage = $this->resultPageFactory->create();
-        $resultPage->addHandle('payzen_payment_form_redirect');
+        $resultPage->addHandle('scellius_payment_form_redirect');
         $resultPage->getConfig()->getTitle()->set(__('Payment gateway redirection'));
 
         return $resultPage;

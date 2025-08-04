@@ -1,6 +1,6 @@
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Scellius plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -10,7 +10,7 @@
 var config = {
     map: {
         '*': {
-            'prototype': 'Lyranetwork_Payzen/js/legacy-build.min'
+            'prototype': 'Lyranetwork_Scellius/js/legacy-build.min'
         }
     }
 };
