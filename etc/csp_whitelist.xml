@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @author    eBusiness Atlantique
@@ -16,52 +16,52 @@
     <policies>
         <policy id="script-src">
             <values>
-                <value id="payzen_rest_api" type="host">https://api.payzen.eu/api-payment/</value>
-                <value id="payzen_rest_static_ressources" type="host">https://static.payzen.eu/static/</value>
+                <value id="sogecommerce_rest_api" type="host">https://api-sogecommerce.societegenerale.eu/api-payment/</value>
+                <value id="sogecommerce_rest_static_ressources" type="host">https://api-sogecommerce.societegenerale.eu/static/</value>
             </values>
         </policy>
         <policy id="img-src">
             <values>
-                <value id="payzen_logo_url" type="host">https://secure.payzen.eu/static/latest/images/type-carte/</value>
-                <value id="payzen_rest_static_ressources" type="host">https://static.payzen.eu/static/</value>
-                <value id="payzen_gateway" type="host">https://secure.payzen.eu/vads-payment/</value>
+                <value id="sogecommerce_logo_url" type="host">https://sogecommerce.societegenerale.eu/static/latest/images/type-carte/</value>
+                <value id="sogecommerce_rest_static_ressources" type="host">https://api-sogecommerce.societegenerale.eu/static/</value>
+                <value id="sogecommerce_gateway" type="host">https://sogecommerce.societegenerale.eu/vads-payment/</value>
                 <value id="data_image" type="host">data:</value>
             </values>
         </policy>
         <policy id="style-src">
             <values>
-                <value id="payzen_rest_static_ressources" type="host">https://static.payzen.eu/static/</value>
+                <value id="sogecommerce_rest_static_ressources" type="host">https://api-sogecommerce.societegenerale.eu/static/</value>
             </values>
         </policy>
         <policy id="font-src">
             <values>
-                <value id="payzen_rest_static_ressources" type="host">https://static.payzen.eu/static/</value>
+                <value id="sogecommerce_rest_static_ressources" type="host">https://api-sogecommerce.societegenerale.eu/static/</value>
             </values>
         </policy>
         <policy id="connect-src">
             <values>
-                <value id="payzen_gateway" type="host">https://secure.payzen.eu/vads-payment/</value>
-                <value id="payzen_rest_api" type="host">https://api.payzen.eu/api-payment/</value>
+                <value id="sogecommerce_gateway" type="host">https://sogecommerce.societegenerale.eu/vads-payment/</value>
+                <value id="sogecommerce_rest_api" type="host">https://api-sogecommerce.societegenerale.eu/api-payment/</value>
             </values>
         </policy>
         <policy id="frame-src">
             <values>
-                <value id="payzen_gateway" type="host">https://secure.payzen.eu/vads-payment/</value>
-                <value id="payzen_rest_static_ressources" type="host">https://static.payzen.eu/static/</value>
+                <value id="sogecommerce_gateway" type="host">https://sogecommerce.societegenerale.eu/vads-payment/</value>
+                <value id="sogecommerce_rest_static_ressources" type="host">https://api-sogecommerce.societegenerale.eu/static/</value>
             </values>
         </policy>
         <policy id="form-action">
             <values>
-                <value id="payzen_gateway" type="host">https://secure.payzen.eu/vads-payment/</value>
-                <value id="payzen_rest_api" type="host">https://api.payzen.eu/api-payment/</value>
-                <value id="payzen_rest_static_ressources" type="host">https://static.payzen.eu/static/</value>
+                <value id="sogecommerce_gateway" type="host">https://sogecommerce.societegenerale.eu/vads-payment/</value>
+                <value id="sogecommerce_rest_api" type="host">https://api-sogecommerce.societegenerale.eu/api-payment/</value>
+                <value id="sogecommerce_rest_static_ressources" type="host">https://api-sogecommerce.societegenerale.eu/static/</value>
             </values>
         </policy>
         <policy id="default-src">
             <values>
-                <value id="payzen_gateway" type="host">https://secure.payzen.eu/vads-payment/</value>
-                <value id="payzen_rest_api" type="host">https://api.payzen.eu/api-payment/</value>
-                <value id="payzen_rest_static_ressources" type="host">https://static.payzen.eu/static/</value>
+                <value id="sogecommerce_gateway" type="host">https://sogecommerce.societegenerale.eu/vads-payment/</value>
+                <value id="sogecommerce_rest_api" type="host">https://api-sogecommerce.societegenerale.eu/api-payment/</value>
+                <value id="sogecommerce_rest_static_ressources" type="host">https://api-sogecommerce.societegenerale.eu/static/</value>
             </values>
         </policy>
     </policies>

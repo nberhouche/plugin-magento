@@ -1,7 +1,7 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -12,7 +12,7 @@
  * Custom renderer for the multi select field.
  */
 
-namespace Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Renderer;
+namespace Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field\Renderer;
 
 class ColumnMultiselect extends \Magento\Framework\View\Element\AbstractBlock
 {

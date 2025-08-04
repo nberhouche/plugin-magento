@@ -1,22 +1,22 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Payment;
+namespace Lyranetwork\Sogecommerce\Block\Payment;
 
-use Lyranetwork\Payzen\Model\Api\Form\Response as PayzenResponse;
+use Lyranetwork\Sogecommerce\Model\Api\Form\Response as SogecommerceResponse;
 
 class Info extends \Magento\Payment\Block\Info
 {
     /**
      * @var string
      */
-    protected $_template = 'Lyranetwork_Payzen::payment/info.phtml';
+    protected $_template = 'Lyranetwork_Sogecommerce::payment/info.phtml';
 
     /**
      * @var \Magento\Framework\Locale\ResolverInterface
@@ -29,7 +29,7 @@ class Info extends \Magento\Payment\Block\Info
     protected $trsCollectionFactory;
 
     /**
-     * @var \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\ContactSupport
+     * @var \Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field\ContactSupport
      */
     protected $supportBlock;
 
@@ -37,14 +37,14 @@ class Info extends \Magento\Payment\Block\Info
      * @param \Magento\Framework\View\Element\Template\Context $context
      * @param \Magento\Framework\Locale\ResolverInterface $localeResolver
      * @param \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction\CollectionFactory $trsCollectionFactory
-     * @param \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\ContactSupport $supportBlock
+     * @param \Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field\ContactSupport $supportBlock
      * @param array $data
      */
     public function __construct(
         \Magento\Framework\View\Element\Template\Context $context,
         \Magento\Framework\Locale\ResolverInterface $localeResolver,
         \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction\CollectionFactory $trsCollectionFactory,
-        \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\ContactSupport $supportBlock,
+        \Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field\ContactSupport $supportBlock,
         array $data = []
     ) {
         $this->localeResolver = $localeResolver;
@@ -57,7 +57,7 @@ class Info extends \Magento\Payment\Block\Info
     public function getResultDescHtml()
     {
         $allResults = @unserialize(
-            $this->getInfo()->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::ALL_RESULTS)
+            $this->getInfo()->getAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::ALL_RESULTS)
         );
 
         if (! is_array($allResults) || empty($allResults)) {
@@ -73,7 +73,7 @@ class Info extends \Magento\Payment\Block\Info
 
             $labels = [];
 
-            $restError = $this->getInfo()->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::REST_ERROR_MESSAGE);
+            $restError = $this->getInfo()->getAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::REST_ERROR_MESSAGE);
             if ($restError) {
                 $labels[] = $restError;
                 unset($keys[0]);
@@ -87,7 +87,7 @@ class Info extends \Magento\Payment\Block\Info
                 }
 
                 if (($key === 'result') && ((int)$allResults[$key] === 30)) { // Append form error if any.
-                    $label .= ' ' . PayzenResponse::extraMessage($allResults['extra_result']);
+                    $label .= ' ' . SogecommerceResponse::extraMessage($allResults['extra_result']);
                 }
 
                 $labels[] = $label;
@@ -105,7 +105,7 @@ class Info extends \Magento\Payment\Block\Info
         $html .= '<b>' . __('Means of payment') . ': </b>' . $payment->getCcType();
 
         if ($backend) {
-            $userChoice = $payment->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::BRAND_USER_CHOICE);
+            $userChoice = $payment->getAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::BRAND_USER_CHOICE);
             if ($userChoice === true) {
                 $html .= ' ' . __('(card brand chosen by buyer)');
             } elseif ($userChoice === false) {
@@ -136,7 +136,7 @@ class Info extends \Magento\Payment\Block\Info
         $collection->addPaymentIdFilter($this->getInfo());
         $collection->load();
 
-        $userChoice = $this->getInfo()->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::BRAND_USER_CHOICE);
+        $userChoice = $this->getInfo()->getAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::BRAND_USER_CHOICE);
 
         $html = '';
 
@@ -180,7 +180,7 @@ class Info extends \Magento\Payment\Block\Info
     public function translate($code, $type, $appendCode = false)
     {
         $lang = strtolower(substr($this->localeResolver->getLocale(), 0, 2));
-        return PayzenResponse::translate($code, $type, $lang, $appendCode);
+        return SogecommerceResponse::translate($code, $type, $lang, $appendCode);
     }
 
     public function getStoreInfo($order)

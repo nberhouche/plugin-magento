@@ -1,6 +1,6 @@
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -10,7 +10,7 @@
 var config = {
     map: {
         '*': {
-            'contactSupportComponent': 'Lyranetwork_Payzen/js/support'
+            'contactSupportComponent': 'Lyranetwork_Sogecommerce/js/support'
         }
     }
 };

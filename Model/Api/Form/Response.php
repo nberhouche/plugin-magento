@@ -7,7 +7,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\Payzen\Model\Api\Form;
+namespace Lyranetwork\Sogecommerce\Model\Api\Form;
 
 /**
  * Class representing the result of a transaction (sent by the IPN URL or by the client return).
@@ -30,7 +30,7 @@ class Response
     /**
      * Certificate used to check the signature.
      *
-     * @see Lyranetwork\Payzen\Model\Api\Form\Api::sign
+     * @see Lyranetwork\Sogecommerce\Model\Api\Form\Api::sign
      * @var string
      */
     private $certificate;
@@ -38,7 +38,7 @@ class Response
     /**
      * Algorithm used to check the signature.
      *
-     * @see Lyranetwork\Payzen\Model\Api\Form\Api::sign
+     * @see Lyranetwork\Sogecommerce\Model\Api\Form\Api::sign
      * @var string
      */
     private $algo = Api::ALGO_SHA1;

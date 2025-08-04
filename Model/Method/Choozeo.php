@@ -1,20 +1,20 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\Method;
+namespace Lyranetwork\Sogecommerce\Model\Method;
 
-use Lyranetwork\Payzen\Model\System\Config\Source\ChoozeoCountry;
+use Lyranetwork\Sogecommerce\Model\System\Config\Source\ChoozeoCountry;
 
-class Choozeo extends Payzen
+class Choozeo extends Sogecommerce
 {
-    protected $_code = \Lyranetwork\Payzen\Helper\Data::METHOD_CHOOZEO;
-    protected $_formBlockType = \Lyranetwork\Payzen\Block\Payment\Form\Choozeo::class;
+    protected $_code = \Lyranetwork\Sogecommerce\Helper\Data::METHOD_CHOOZEO;
+    protected $_formBlockType = \Lyranetwork\Sogecommerce\Block\Payment\Form\Choozeo::class;
 
     protected $_canUseInternal = false;
 
@@ -23,13 +23,13 @@ class Choozeo extends Payzen
     protected function setExtraFields($order)
     {
         // Override some form data.
-        $this->payzenRequest->set('validation_mode', '0');
-        $this->payzenRequest->set('cust_status', 'PRIVATE');
-        $this->payzenRequest->set('cust_country', 'FR');
+        $this->sogecommerceRequest->set('validation_mode', '0');
+        $this->sogecommerceRequest->set('cust_status', 'PRIVATE');
+        $this->sogecommerceRequest->set('cust_country', 'FR');
 
         // Override with selected Choozeo payment card.
         $info = $this->getInfoInstance();
-        $this->payzenRequest->set('payment_cards', $info->getCcType());
+        $this->sogecommerceRequest->set('payment_cards', $info->getCcType());
     }
 
     /**
@@ -44,11 +44,11 @@ class Choozeo extends Payzen
 
         $info = $this->getInfoInstance();
 
-        $payzenData = $this->extractPaymentData($data);
+        $sogecommerceData = $this->extractPaymentData($data);
 
         // Load option informations.
-        $option = $payzenData->getData('payzen_choozeo_option');
-        $info->setCcType($option)->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::CHOOZEO_OPTION, $option);
+        $option = $sogecommerceData->getData('sogecommerce_choozeo_option');
+        $info->setCcType($option)->setAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::CHOOZEO_OPTION, $option);
 
         return $this;
     }

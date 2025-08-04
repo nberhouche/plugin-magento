@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -12,40 +12,40 @@
 
 <payment xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Payment:etc/payment.xsd">
     <groups>
-        <group id="payzen">
-            <label><![CDATA[PayZen]]></label>
+        <group id="sogecommerce">
+            <label><![CDATA[Sogecommerce]]></label>
         </group>
     </groups>
 
     <methods>
-        <method name="payzen_standard">
+        <method name="sogecommerce_standard">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
-        <method name="payzen_multi">
+        <method name="sogecommerce_multi">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
-        <method name="payzen_gift">
+        <method name="sogecommerce_gift">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
-        <method name="payzen_choozeo">
+        <method name="sogecommerce_choozeo">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
-        <method name="payzen_oney">
+        <method name="sogecommerce_oney">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
-        <method name="payzen_fullcb">
+        <method name="sogecommerce_fullcb">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
-        <method name="payzen_sepa">
+        <method name="sogecommerce_sepa">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
-        <method name="payzen_paypal">
+        <method name="sogecommerce_paypal">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
-        <method name="payzen_franfinance">
+        <method name="sogecommerce_franfinance">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
-        <method name="payzen_other">
+        <method name="sogecommerce_other">
             <allow_multiple_address>0</allow_multiple_address>
         </method>
     </methods>

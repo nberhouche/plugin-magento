@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -14,16 +14,16 @@
     <update handle="customer_account" />
 
     <head>
-        <css src="Lyranetwork_Payzen::css/payzen.css" />
+        <css src="Lyranetwork_Sogecommerce::css/sogecommerce.css" />
     </head>
 
     <body>
         <referenceContainer name="head.additional">
-            <block class="Lyranetwork\Payzen\Block\Payment\Rest\Head" name="payzen_rest_head" template="Lyranetwork_Payzen::payment/rest/head.phtml" />
+            <block class="Lyranetwork\Sogecommerce\Block\Payment\Rest\Head" name="sogecommerce_rest_head" template="Lyranetwork_Sogecommerce::payment/rest/head.phtml" />
         </referenceContainer>
 
         <referenceContainer name="content">
-            <block class="Lyranetwork\Payzen\Block\Customer\Wallet" name="payzen_wallet_renderer" cacheable="false" template="Lyranetwork_Payzen::customer/payment_means.phtml" />
+            <block class="Lyranetwork\Sogecommerce\Block\Customer\Wallet" name="sogecommerce_wallet_renderer" cacheable="false" template="Lyranetwork_Sogecommerce::customer/payment_means.phtml" />
         </referenceContainer>
     </body>
 </page>

@@ -1,7 +1,7 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -12,18 +12,18 @@ $hasVaultTokens = ! empty($block->getPaymentTokens());
 $accountToken = $block->getAccountToken();
 
 if ($accountToken):
-    echo $block->setTemplate('Lyranetwork_Payzen::customer/rest.phtml')->toHtml();
+    echo $block->setTemplate('Lyranetwork_Sogecommerce::customer/rest.phtml')->toHtml();
 ?>
   <script>
-      function payzenManageWalletDisplay() {
-           $('div.kr-methods-list-options-item.kr-cards').addClass('payzen-hide-wallet-elements');
-           $('div.kr-smart-form-list-section-name--other').addClass('payzen-hide-wallet-elements');
-           $('div.kr-smart-form-list-section-name').addClass('payzen-hide-wallet-elements');
-           $('div.kr-smart-form-list-section-name').first().removeClass('payzen-hide-wallet-elements');
+      function sogecommerceManageWalletDisplay() {
+           $('div.kr-methods-list-options-item.kr-cards').addClass('sogecommerce-hide-wallet-elements');
+           $('div.kr-smart-form-list-section-name--other').addClass('sogecommerce-hide-wallet-elements');
+           $('div.kr-smart-form-list-section-name').addClass('sogecommerce-hide-wallet-elements');
+           $('div.kr-smart-form-list-section-name').first().removeClass('sogecommerce-hide-wallet-elements');
 
            $('.kr-methods-list-options--wallet').each(function() {
                if (! $(this).hasClass('kr-methods-list-options--extra')) {
-                   $(this).addClass('payzen-hide-wallet-elements');
+                   $(this).addClass('sogecommerce-hide-wallet-elements');
                 }
            });
        }
@@ -46,7 +46,7 @@ if ($accountToken):
                function(v) {
                    KR = v.KR;
                    KR.onFocus(function(e) {
-                       $('#payzen_rest_form .kr-form-error').html('');
+                       $('#sogecommerce_rest_form .kr-form-error').html('');
                    });
                }
            );
@@ -59,11 +59,11 @@ if ($accountToken):
            KR.wallet.onPaymentTokenDeleted(function(callback) {
                jQuery.ajax({
                    method: "POST",
-                   url: "<?php echo $block->escapeUrl($block->getUrl('payzen/customer/cancel')); ?>",
+                   url: "<?php echo $block->escapeUrl($block->getUrl('sogecommerce/customer/cancel')); ?>",
                    data: {
                        'alias': callback.token,
-                       'alias_attr': 'payzen_identifier',
-                       'pm_attr' : 'payzen_masked_pan'
+                       'alias_attr': 'sogecommerce_identifier',
+                       'pm_attr' : 'sogecommerce_masked_pan'
                    },
                    success: function() {
                        console.log("Card token deleted successfully.");
@@ -73,7 +73,7 @@ if ($accountToken):
 
           <?php if ($block->hideWalletElements()): ?>
             KR.onLoaded(() => {
-               payzenManageWalletDisplay();
+               sogecommerceManageWalletDisplay();
             })
           <?php endif; ?>
       });
@@ -87,8 +87,8 @@ if ($accountToken):
       ], function($) {
         $(function() {
           <?php if ($hasVaultTokens): ?>
-             $('#my-orders-table').append($('#payzenstd-identifier'));
-             $('#payzen-means-list').parent().remove();
+             $('#my-orders-table').append($('#sogecommercestd-identifier'));
+             $('#sogecommerce-means-list').parent().remove();
           <?php else: ?>
               $('.message.info.empty').remove();
           <?php endif; ?>
@@ -98,13 +98,13 @@ if ($accountToken):
   <?php endif ?>
 
   <?php
-  $means = $block->getStoredPaymentMeans('payzen_identifier');
+  $means = $block->getStoredPaymentMeans('sogecommerce_identifier');
 
   if (! empty($means)):
       $card = reset($means);
   ?>
       <div class="table-wrapper my-credit-cards">
-          <table class="data table table-credit-cards" id="payzen-means-list">
+          <table class="data table table-credit-cards" id="sogecommerce-means-list">
               <caption class="table-caption"><?= $block->escapeHtml(__('Stored Payment Methods')) ?></caption>
               <thead>
                   <tr>
@@ -115,7 +115,7 @@ if ($accountToken):
                   </tr>
               </thead>
               <tbody>
-                  <tr id="payzenstd-identifier">
+                  <tr id="sogecommercestd-identifier">
                       <td class="col card-number"><?php echo $block->escapeHtml($card['number']); ?></td>
                       <td class="col card-expire"><?php echo $block->escapeHtml($card['expiry']); ?></td>
                     <?php if ($img = $block->getCcTypeImageSrc($card['brand'])): ?>
@@ -129,7 +129,7 @@ if ($accountToken):
                     <?php endif ?>
                       <td class="col actions">
                           <form class="form"
-                                  action="<?php echo $block->escapeUrl($block->getUrl('payzen/customer/cancel')); ?>"
+                                  action="<?php echo $block->escapeUrl($block->getUrl('sogecommerce/customer/cancel')); ?>"
                                   method="post">
                             <?php echo $block->getBlockHtml('formkey'); ?>
                               <input name="alias_attr" value="<?php echo $block->escapeHtml($card['alias']); ?>" type="hidden">
@@ -137,9 +137,9 @@ if ($accountToken):
                               <button type="submit"
                                       class="action delete"
                                       data-mage-init='{
-                                          "Lyranetwork_Payzen/js/customer/delete-widget": {
+                                          "Lyranetwork_Sogecommerce/js/customer/delete-widget": {
                                               "type": "popup",
-                                              "modalClass": "payzen-confirm-delete",
+                                              "modalClass": "sogecommerce-confirm-delete",
                                               "toggleEvent": "click",
                                                "title": "<?php echo $block->escapeHtml(sprintf(__('Delete %s'), $card['number'])); ?>",
                                                "content": "<?php echo $block->escapeHtml(__('Are you sure you want to delete your saved means of payment? This action is not reversible!')); ?>"
@@ -157,7 +157,7 @@ if ($accountToken):
 <?php endif ?>
 
 <?php
-$means = $block->getStoredPaymentMeans('payzen_sepa_identifier');
+$means = $block->getStoredPaymentMeans('sogecommerce_sepa_identifier');
 
 if (! empty($means)):
     $card = reset($means);
@@ -186,7 +186,7 @@ if (! empty($means)):
                     <td class="col card-number"><?php echo $block->escapeHtml($card['number']); ?></td>
                     <td class="col actions">
                         <form class="form"
-                                action="<?php echo $block->escapeUrl($block->getUrl('payzen/customer/cancel')); ?>"
+                                action="<?php echo $block->escapeUrl($block->getUrl('sogecommerce/customer/cancel')); ?>"
                                 method="post">
                            <?php echo $block->getBlockHtml('formkey'); ?>
                             <input name="alias_attr" value="<?php echo $block->escapeHtml($card['alias']); ?>" type="hidden">
@@ -194,9 +194,9 @@ if (! empty($means)):
                             <button type="submit"
                                     class="action delete"
                                     data-mage-init='{
-                                        "Lyranetwork_Payzen/js/customer/delete-widget": {
+                                        "Lyranetwork_Sogecommerce/js/customer/delete-widget": {
                                             "type": "popup",
-                                            "modalClass": "payzen-confirm-delete",
+                                            "modalClass": "sogecommerce-confirm-delete",
                                             "toggleEvent": "click",
                                             "title": "<?php echo $block->escapeHtml(sprintf(__('Delete %s'), $card['number'])); ?>",
                                             "content": "<?php echo $block->escapeHtml(__('Are you sure you want to delete your saved means of payment? This action is not reversible!')); ?>"

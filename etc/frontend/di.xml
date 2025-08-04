@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -14,16 +14,16 @@
     <type name="Magento\Payment\Model\CcGenericConfigProvider">
         <arguments>
             <argument name="methodCodes" xsi:type="array">
-                <item name="payzen_standard" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_STANDARD</item>
-                <item name="payzen_multi" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_MULTI</item>
-                <item name="payzen_gift" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_GIFT</item>
-                <item name="payzen_choozeo" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_CHOOZEO</item>
-                <item name="payzen_oney" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_ONEY</item>
-                <item name="payzen_fullcb" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_FULLCB</item>
-                <item name="payzen_sepa" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_SEPA</item>
-                <item name="payzen_paypal" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_PAYPAL</item>
-                <item name="payzen_franfinance" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_FRANFINANCE</item>
-                <item name="payzen_other" xsi:type="const">Lyranetwork\Payzen\Helper\Data::METHOD_OTHER</item>
+                <item name="sogecommerce_standard" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_STANDARD</item>
+                <item name="sogecommerce_multi" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_MULTI</item>
+                <item name="sogecommerce_gift" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_GIFT</item>
+                <item name="sogecommerce_choozeo" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_CHOOZEO</item>
+                <item name="sogecommerce_oney" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_ONEY</item>
+                <item name="sogecommerce_fullcb" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_FULLCB</item>
+                <item name="sogecommerce_sepa" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_SEPA</item>
+                <item name="sogecommerce_paypal" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_PAYPAL</item>
+                <item name="sogecommerce_franfinance" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_FRANFINANCE</item>
+                <item name="sogecommerce_other" xsi:type="const">Lyranetwork\Sogecommerce\Helper\Data::METHOD_OTHER</item>
             </argument>
         </arguments>
     </type>
@@ -31,16 +31,16 @@
     <type name="Magento\Checkout\Model\CompositeConfigProvider">
         <arguments>
             <argument name="configProviders" xsi:type="array">
-                <item name="payzen_standard_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\StandardConfigProvider</item>
-                <item name="payzen_multi_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\MultiConfigProvider</item>
-                <item name="payzen_gift_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\GiftConfigProvider</item>
-                <item name="payzen_choozeo_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\ChoozeoConfigProvider</item>
-                <item name="payzen_oney_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\OneyConfigProvider</item>
-                <item name="payzen_fullcb_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\FullcbConfigProvider</item>
-                <item name="payzen_sepa_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\SepaConfigProvider</item>
-                <item name="payzen_paypal_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\PaypalConfigProvider</item>
-                <item name="payzen_franfinance_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\FranfinanceConfigProvider</item>
-                <item name="payzen_other_config_provider" xsi:type="object">Lyranetwork\Payzen\Model\OtherConfigProvider</item>
+                <item name="sogecommerce_standard_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\StandardConfigProvider</item>
+                <item name="sogecommerce_multi_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\MultiConfigProvider</item>
+                <item name="sogecommerce_gift_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\GiftConfigProvider</item>
+                <item name="sogecommerce_choozeo_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\ChoozeoConfigProvider</item>
+                <item name="sogecommerce_oney_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\OneyConfigProvider</item>
+                <item name="sogecommerce_fullcb_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\FullcbConfigProvider</item>
+                <item name="sogecommerce_sepa_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\SepaConfigProvider</item>
+                <item name="sogecommerce_paypal_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\PaypalConfigProvider</item>
+                <item name="sogecommerce_franfinance_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\FranfinanceConfigProvider</item>
+                <item name="sogecommerce_other_config_provider" xsi:type="object">Lyranetwork\Sogecommerce\Model\OtherConfigProvider</item>
             </argument>
         </arguments>
     </type>

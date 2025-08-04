@@ -1,20 +1,20 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Helper\Payment;
+namespace Lyranetwork\Sogecommerce\Helper\Payment;
 
 use Magento\Framework\View\LayoutFactory;
 
 class Data extends \Magento\Payment\Helper\Data
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Sogecommerce\Helper\Data
      */
     protected $dataHelper;
 
@@ -27,7 +27,7 @@ class Data extends \Magento\Payment\Helper\Data
      * @param \Magento\Store\Model\App\Emulation $appEmulation
      * @param \Magento\Payment\Model\Config $paymentConfig
      * @param \Magento\Framework\App\Config\Initial $initialConfig
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
      */
     public function __construct(
         \Magento\Framework\App\Helper\Context $context,
@@ -36,7 +36,7 @@ class Data extends \Magento\Payment\Helper\Data
         \Magento\Store\Model\App\Emulation $appEmulation,
         \Magento\Payment\Model\Config $paymentConfig,
         \Magento\Framework\App\Config\Initial $initialConfig,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
     ) {
         parent::__construct(
             $context,
@@ -59,33 +59,33 @@ class Data extends \Magento\Payment\Helper\Data
     {
         $methods = parent::getPaymentMethods();
 
-        $payzenMultiTitle = $methods['payzen_multi']['title']; // Get multi payment general title.
-        unset($methods['payzen_multi']);
+        $sogecommerceMultiTitle = $methods['sogecommerce_multi']['title']; // Get multi payment general title.
+        unset($methods['sogecommerce_multi']);
 
         // Add multiple payment virtual methods to the list.
         foreach ($this->dataHelper->getMultiPaymentModelConfig() as $config) {
             $code = substr($config['path'], strlen('payment/'), - strlen('/model'));
-            $count = substr($code, strlen('payzen_multi_'));
+            $count = substr($code, strlen('sogecommerce_multi_'));
 
             $methods[$code] = [
                 'model' => $config['value'],
-                'title' => "$payzenMultiTitle ($count)",
-                'group' => 'payzen'
+                'title' => "$sogecommerceMultiTitle ($count)",
+                'group' => 'sogecommerce'
             ];
         }
 
-        $payzenOtherTitle = $methods['payzen_other']['title']; // Get other payment means general title.
-        unset($methods['payzen_other']);
+        $sogecommerceOtherTitle = $methods['sogecommerce_other']['title']; // Get other payment means general title.
+        unset($methods['sogecommerce_other']);
 
         // Add other payment virtual methods to the list.
         foreach ($this->dataHelper->getOtherPaymentModelConfig() as $config) {
             $code = substr($config['path'], strlen('payment/'), - strlen('/model'));
-            $means = substr($code, strlen('payzen_other_'));
+            $means = substr($code, strlen('sogecommerce_other_'));
 
             $methods[$code] = [
                 'model' => $config['value'],
-                'title' => $payzenOtherTitle . " ($means)",
-                'group' => 'payzen'
+                'title' => $sogecommerceOtherTitle . " ($means)",
+                'group' => 'sogecommerce'
             ];
         }
 
@@ -94,8 +94,8 @@ class Data extends \Magento\Payment\Helper\Data
 
     public function getMethodInstance($code)
     {
-        if (($code != null) && (strpos($code, 'payzen_other_') === 0)) {
-            return parent::getMethodInstance('payzen_other');
+        if (($code != null) && (strpos($code, 'sogecommerce_other_') === 0)) {
+            return parent::getMethodInstance('sogecommerce_other');
         }
 
         return parent::getMethodInstance($code);

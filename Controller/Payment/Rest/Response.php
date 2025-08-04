@@ -1,26 +1,26 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Payment\Rest;
+namespace Lyranetwork\Sogecommerce\Controller\Payment\Rest;
 
-use Lyranetwork\Payzen\Model\ResponseException;
+use Lyranetwork\Sogecommerce\Model\ResponseException;
 use Magento\Framework\DataObject;
 
-class Response extends \Lyranetwork\Payzen\Controller\Payment\Response
+class Response extends \Lyranetwork\Sogecommerce\Controller\Payment\Response
 {
     /**
-     * @var \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory
+     * @var \Lyranetwork\Sogecommerce\Model\Api\Form\ResponseFactory
      */
-    protected $payzenResponseFactory;
+    protected $sogecommerceResponseFactory;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Rest
+     * @var \Lyranetwork\Sogecommerce\Helper\Rest
      */
     protected $restHelper;
 
@@ -35,34 +35,34 @@ class Response extends \Lyranetwork\Payzen\Controller\Payment\Response
     protected $onepage;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Payment
+     * @var \Lyranetwork\Sogecommerce\Helper\Payment
      */
     protected $paymentHelper;
 
     /**
      * @param \Magento\Framework\App\Action\Context $context
      * @param \Magento\Quote\Api\CartRepositoryInterface $quoteRepository
-     * @param \Lyranetwork\Payzen\Controller\Processor\ResponseProcessor $responseProcessor
-     * @param \Lyranetwork\Payzen\Controller\Result\RedirectFactory $payzenRedirectFactory
-     * @param \Lyranetwork\Payzen\Helper\Rest $restHelper
+     * @param \Lyranetwork\Sogecommerce\Controller\Processor\ResponseProcessor $responseProcessor
+     * @param \Lyranetwork\Sogecommerce\Controller\Result\RedirectFactory $sogecommerceRedirectFactory
+     * @param \Lyranetwork\Sogecommerce\Helper\Rest $restHelper
      * @param \Magento\Quote\Api\CartManagementInterface $quoteManagement
      * @param \Magento\Checkout\Model\Type\Onepage $onepage
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
         \Magento\Quote\Api\CartRepositoryInterface $quoteRepository,
-        \Lyranetwork\Payzen\Controller\Processor\ResponseProcessor $responseProcessor,
+        \Lyranetwork\Sogecommerce\Controller\Processor\ResponseProcessor $responseProcessor,
         \Magento\Framework\View\Result\PageFactory $resultPageFactory,
-        \Lyranetwork\Payzen\Helper\Rest $restHelper,
+        \Lyranetwork\Sogecommerce\Helper\Rest $restHelper,
         \Magento\Quote\Api\CartManagementInterface $quoteManagement,
         \Magento\Checkout\Model\Type\Onepage $onepage,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper
+        \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper
     ) {
         $this->restHelper = $restHelper;
         $this->quoteManagement = $quoteManagement;
         $this->onepage = $onepage;
-        $this->payzenResponseFactory = $responseProcessor->getPayzenResponseFactory();
+        $this->sogecommerceResponseFactory = $responseProcessor->getSogecommerceResponseFactory();
 
         parent::__construct($context, $quoteRepository, $responseProcessor, $resultPageFactory, $paymentHelper);
     }
@@ -93,7 +93,7 @@ class Response extends \Lyranetwork\Payzen\Controller\Payment\Response
         $data = $this->restHelper->convertRestResult($answer);
 
         // Convert REST result to standard form response.
-        $response = $this->payzenResponseFactory->create(
+        $response = $this->sogecommerceResponseFactory->create(
             [
                 'params' => $data,
                 'ctx_mode' => null,
@@ -152,7 +152,7 @@ class Response extends \Lyranetwork\Payzen\Controller\Payment\Response
         if (! $this->restHelper->checkResponseHash($params, $this->restHelper->getReturnKey($storeId))) {
             // Authentication failed.
             throw new ResponseException(
-                "{$this->dataHelper->getIpAddress()} tries to access payzen/payment_rest/response page without valid signature with parameters: " . json_encode($params)
+                "{$this->dataHelper->getIpAddress()} tries to access sogecommerce/payment_rest/response page without valid signature with parameters: " . json_encode($params)
             );
         }
     }

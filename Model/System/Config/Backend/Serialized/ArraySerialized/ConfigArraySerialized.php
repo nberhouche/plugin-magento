@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\System\Config\Backend\Serialized\ArraySerialized;
+namespace Lyranetwork\Sogecommerce\Model\System\Config\Backend\Serialized\ArraySerialized;
 
 class ConfigArraySerialized extends \Magento\Config\Model\Config\Backend\Serialized\ArraySerialized
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Sogecommerce\Helper\Data
      */
     protected $dataHelper;
 
@@ -21,7 +21,7 @@ class ConfigArraySerialized extends \Magento\Config\Model\Config\Backend\Seriali
      * @param \Magento\Framework\Registry $registry
      * @param \Magento\Framework\App\Config\ScopeConfigInterface $config
      * @param \Magento\Framework\App\Cache\TypeListInterface $cacheTypeList
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
      * @param \Magento\Framework\Model\ResourceModel\AbstractResource|null $resource
      * @param \Magento\Framework\Data\Collection\AbstractDb|null $resourceCollection
      * @param array $data
@@ -31,7 +31,7 @@ class ConfigArraySerialized extends \Magento\Config\Model\Config\Backend\Seriali
         \Magento\Framework\Registry $registry,
         \Magento\Framework\App\Config\ScopeConfigInterface $config,
         \Magento\Framework\App\Cache\TypeListInterface $cacheTypeList,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper,
         \Magento\Framework\Model\ResourceModel\AbstractResource $resource = null,
         \Magento\Framework\Data\Collection\AbstractDb $resourceCollection = null,
         array $data = []

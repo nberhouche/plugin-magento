@@ -1,15 +1,15 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field;
+namespace Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
+use Lyranetwork\Sogecommerce\Model\Api\Form\Api as SogecommerceApi;
 
 /**
  * Custom renderer for the module documentation URLs.
@@ -17,11 +17,11 @@ use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
 class PluginDoc extends Label
 {
     /**
-     * @param \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Context $context
+     * @param \Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field\Context $context
      * @param array $data
      */
     public function __construct(
-        \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Context $context,
+        \Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field\Context $context,
         array $data = []
     ) {
         parent::__construct($context, $data);
@@ -45,7 +45,7 @@ class PluginDoc extends Label
         );
 
         $docs = "";
-        foreach (PayzenApi::getOnlineDocUri() as $lang => $docUri) {
+        foreach (SogecommerceApi::getOnlineDocUri() as $lang => $docUri) {
             $docs .= '<a style="margin-left: 10px; text-decoration: none; text-transform: uppercase;" href="' . $docUri . 'magento2/sitemap.html" target="_blank">' . $languages[$lang] . '</a>';
         }
 

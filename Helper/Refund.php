@@ -2,32 +2,32 @@
 
 /**
  * Copyright © Lyra Network and contributors.
- * This file is part of PayZen plugin for WooCommerce. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for WooCommerce. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @author    Geoffrey Crofte, Alsacréations (https://www.alsacreations.fr/)
  * @copyright Lyra Network and contributors
  * @license   http://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License (GPL v2)
  */
-namespace Lyranetwork\Payzen\Helper;
+namespace Lyranetwork\Sogecommerce\Helper;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
-use Lyranetwork\Payzen\Model\Api\Refund\WsException as WsException;
+use Lyranetwork\Sogecommerce\Model\Api\Form\Api as SogecommerceApi;
+use Lyranetwork\Sogecommerce\Model\Api\Refund\WsException as WsException;
 
-class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
+class Refund implements \Lyranetwork\Sogecommerce\Model\Api\Refund\Processor
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Sogecommerce\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Payment
+     * @var \Lyranetwork\Sogecommerce\Helper\Payment
      */
     protected $paymentHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Rest
+     * @var \Lyranetwork\Sogecommerce\Helper\Rest
      */
     protected $restHelper;
 
@@ -47,16 +47,16 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
     protected $collectionFactory;
 
     /**
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
-     * @param \Lyranetwork\Payzen\Helper\Rest $restHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Rest $restHelper
      * @param \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction\CollectionFactory $collectionFactory
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
      */
     public function __construct(
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper,
-        \Lyranetwork\Payzen\Helper\Rest $restHelper,
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper,
+        \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper,
+        \Lyranetwork\Sogecommerce\Helper\Rest $restHelper,
         \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction\CollectionFactory $collectionFactory,
         \Magento\Framework\Message\ManagerInterface $messageManager
     ) {
@@ -81,7 +81,7 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
     {
         if ($errorCode === 'PSP_100') {
             // Merchant has not subscribed to REST WS option, let Magento refund payment offline.
-            $notice = __('You are not authorized to do this action online. Please, do not forget to update payment in PayZen Back Office.');
+            $notice = __('You are not authorized to do this action online. Please, do not forget to update payment in Sogecommerce Back Office.');
             $this->messageManager->addWarningMessage($notice);
         } else {
             $this->messageManager->addWarningMessage($message);
@@ -102,7 +102,7 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
         } elseif ($operationType == 'cancel') { // Cancellation.
             $order->cancel();
         } elseif ($operationType == 'frac_update') { // Split payment.
-            $currency = PayzenApi::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
+            $currency = SogecommerceApi::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
 
             $transRefundAmount = 0;
             $transRefundedAmount = 0;
@@ -149,16 +149,16 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
                             $this->createRefundTransaction($this->payment, $transactionInfo);
                         } else {
                             // The amount of refund requested doesn't correspond to any refund transaction in merchant BO.
-                            throw new \Exception(__('The requested refund amount does not correspond to any refund transaction in the PayZen Back Office.'));
+                            throw new \Exception(__('The requested refund amount does not correspond to any refund transaction in the Sogecommerce Back Office.'));
                         }
                     }
                 } else {
                     // All transactions are created in Magento, it's just the order info that is not up to date, the merchant should do an offline refund just like a normal refund.
-                    throw new \Exception(__('Refund of split payment is already done in PayZen Back Office. Please, consider making an offline refund in Magento.'));
+                    throw new \Exception(__('Refund of split payment is already done in Sogecommerce Back Office. Please, consider making an offline refund in Magento.'));
                 }
             } else {
                 // Order already up to date, it's a new request of refund.
-                throw new \Exception(sprintf(__('Refund of split payment is not supported. Please, consider making necessary changes in %1$s Back Office.'), 'PayZen'));
+                throw new \Exception(sprintf(__('Refund of split payment is not supported. Please, consider making necessary changes in %1$s Back Office.'), 'Sogecommerce'));
             }
         }
     }
@@ -196,14 +196,14 @@ class Refund implements \Lyranetwork\Payzen\Model\Api\Refund\Processor
         }
 
         // Save paid amount.
-        $currency = PayzenApi::findCurrencyByNumCode($response['vads_currency']);
+        $currency = SogecommerceApi::findCurrencyByNumCode($response['vads_currency']);
         $amount = round($currency->convertAmountToFloat($response['vads_amount']), $currency->getDecimals());
 
         $amountDetail = $amount . ' ' . $currency->getAlpha3();
 
         if (isset($response['vads_effective_currency']) &&
             ($response['vads_currency'] !== $response['vads_effective_currency'])) {
-            $effectiveCurrency = PayzenApi::findCurrencyByNumCode($response['vads_effective_currency']);
+            $effectiveCurrency = SogecommerceApi::findCurrencyByNumCode($response['vads_effective_currency']);
 
             $effectiveAmount = round(
                 $effectiveCurrency->convertAmountToFloat($response['vads_effective_amount']),

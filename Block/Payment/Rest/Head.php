@@ -1,25 +1,25 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Payment\Rest;
+namespace Lyranetwork\Sogecommerce\Block\Payment\Rest;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
+use Lyranetwork\Sogecommerce\Model\Api\Form\Api as SogecommerceApi;
 
 class Head extends \Magento\Framework\View\Element\Template
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Sogecommerce\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\Method\Payzen
+     * @var \Lyranetwork\Sogecommerce\Model\Method\Sogecommerce
      */
     protected $method;
 
@@ -32,13 +32,13 @@ class Head extends \Magento\Framework\View\Element\Template
 
     /**
      * @param \Magento\Framework\View\Element\Template\Context $context
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
      * @param \Magento\Framework\Locale\ResolverInterface $localeResolver
      * @param array $data
      */
     public function __construct(
         \Magento\Framework\View\Element\Template\Context $context,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper,
         \Magento\Framework\Locale\ResolverInterface $localeResolver,
         array $data = []
     ) {
@@ -47,7 +47,7 @@ class Head extends \Magento\Framework\View\Element\Template
         $this->dataHelper = $dataHelper;
         $this->localeResolver = $localeResolver;
 
-        $this->method = $this->dataHelper->getMethodInstance(\Lyranetwork\Payzen\Helper\Data::METHOD_STANDARD);
+        $this->method = $this->dataHelper->getMethodInstance(\Lyranetwork\Sogecommerce\Helper\Data::METHOD_STANDARD);
         $this->method->setStore($this->_storeManager->getStore()->getId());
     }
 
@@ -64,7 +64,7 @@ class Head extends \Magento\Framework\View\Element\Template
     public function getLanguage()
     {
         $lang = strtolower(substr($this->localeResolver->getLocale(), 0, 2));
-        if (! PayzenApi::isSupportedLanguage($lang)) {
+        if (! SogecommerceApi::isSupportedLanguage($lang)) {
             $lang = $this->dataHelper->getCommonConfigData('language');
         }
 

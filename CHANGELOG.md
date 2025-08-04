@@ -1,3 +1,7 @@
+2.11.4, 2025-08-04:
+- [oney] Bug fix: Fix error related to Oney payment when customer checkout as guest.
+- Some code fixes.
+
 2.11.3, 2025-06-06:
 - [multi] Bug fix: Fix management of IPN on payment in installments.
 - Bug fix: Ignore IPN on cancelling expired waiting for payment transactions.
@@ -326,7 +330,6 @@
 - [multi] Bug fix: selected payment in installments option is not considered since Magento 2.1.3.
 - Update module structure and code to fulfill Magento marketplace requirements.
 - Using "lyranetwork" as vendor name instead of "lyra" (already used in Magento Marketplace).
-- [giropay] Upgrade supported card types list.
 
 2.1.0, 2016-11-05:
 - Bug fix: error relative to CMS version detection since Magento V 2.1.
@@ -351,4 +354,4 @@
 - [multi] Do not delete virtual multi payment methods (\_\_vads\_multi\_Nx) to avoid errors when viewing orders paid with these methods.
 
 2.0.0, 2016-03-10:
-- New PayZen payment module for magento 2.
+- New Sogecommerce payment module for magento 2.

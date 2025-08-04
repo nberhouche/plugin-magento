@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\Method;
+namespace Lyranetwork\Sogecommerce\Model\Method;
 
-class Franfinance extends Payzen
+class Franfinance extends Sogecommerce
 {
-    protected $_code = \Lyranetwork\Payzen\Helper\Data::METHOD_FRANFINANCE;
-    protected $_formBlockType = \Lyranetwork\Payzen\Block\Payment\Form\Franfinance::class;
+    protected $_code = \Lyranetwork\Sogecommerce\Helper\Data::METHOD_FRANFINANCE;
+    protected $_formBlockType = \Lyranetwork\Sogecommerce\Block\Payment\Form\Franfinance::class;
 
     protected $_canUseInternal = false;
 
@@ -25,18 +25,18 @@ class Franfinance extends Payzen
     protected function setExtraFields($order)
     {
         // Override with Franfinance specific params.
-        $this->payzenRequest->set('validation_mode', '0');
-        $this->payzenRequest->set('capture_delay', '0');
+        $this->sogecommerceRequest->set('validation_mode', '0');
+        $this->sogecommerceRequest->set('capture_delay', '0');
 
         $info = $this->getInfoInstance();
 
         // Override with selected Franfinance payment card.
-        $option = @unserialize($info->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::FRANFINANCE_OPTION));
-        $this->payzenRequest->set('payment_cards', $option['payment_means']);
+        $option = @unserialize($info->getAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::FRANFINANCE_OPTION));
+        $this->sogecommerceRequest->set('payment_cards', $option['payment_means']);
 
         $fees = $option['fees'] ? 'Y' : 'N';
         $code = substr($option['payment_means'], -2);
-        $this->payzenRequest->set('acquirer_transient_data', '{"FRANFINANCE":{"FEES_' . $code . '":"' . $fees . '"}}');
+        $this->sogecommerceRequest->set('acquirer_transient_data', '{"FRANFINANCE":{"FEES_' . $code . '":"' . $fees . '"}}');
     }
 
     /**
@@ -51,11 +51,11 @@ class Franfinance extends Payzen
 
         $info = $this->getInfoInstance();
 
-        $payzenData = $this->extractPaymentData($data);
+        $sogecommerceData = $this->extractPaymentData($data);
 
         // Load option information.
-        $option = $this->getOption($payzenData->getData('payzen_franfinance_option'));
-        $info->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::FRANFINANCE_OPTION, serialize($option));
+        $option = $this->getOption($sogecommerceData->getData('sogecommerce_franfinance_option'));
+        $info->setAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::FRANFINANCE_OPTION, serialize($option));
 
         return $this;
     }

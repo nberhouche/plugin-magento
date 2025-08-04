@@ -1,25 +1,25 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Adminhtml\Payment;
+namespace Lyranetwork\Sogecommerce\Controller\Adminhtml\Payment;
 
-use Lyranetwork\Payzen\Model\OrderException;
+use Lyranetwork\Sogecommerce\Model\OrderException;
 
 class Redirect extends \Magento\Backend\App\Action
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Sogecommerce\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Controller\Processor\RedirectProcessor
+     * @var \Lyranetwork\Sogecommerce\Controller\Processor\RedirectProcessor
      */
     protected $redirectProcessor;
 
@@ -30,12 +30,12 @@ class Redirect extends \Magento\Backend\App\Action
 
     /**
      * @param \Magento\Backend\App\Action\Context $context
-     * @param \Lyranetwork\Payzen\Controller\Processor\RedirectProcessor $redirectProcessor
+     * @param \Lyranetwork\Sogecommerce\Controller\Processor\RedirectProcessor $redirectProcessor
      * @param \Magento\Framework\View\Result\PageFactory $resultPageFactory
      */
     public function __construct(
         \Magento\Backend\App\Action\Context $context,
-        \Lyranetwork\Payzen\Controller\Processor\RedirectProcessor $redirectProcessor,
+        \Lyranetwork\Sogecommerce\Controller\Processor\RedirectProcessor $redirectProcessor,
         \Magento\Framework\View\Result\PageFactory $resultPageFactory
     ) {
         $this->redirectProcessor = $redirectProcessor;
@@ -53,7 +53,7 @@ class Redirect extends \Magento\Backend\App\Action
             $this->redirectProcessor->execute($order);
 
             return $this->forward();
-        } catch (\Lyranetwork\Payzen\Model\OrderException $e) {
+        } catch (\Lyranetwork\Sogecommerce\Model\OrderException $e) {
             return $this->back($e->getMessage());
         }
     }

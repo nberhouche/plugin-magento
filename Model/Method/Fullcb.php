@@ -1,21 +1,21 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\Method;
+namespace Lyranetwork\Sogecommerce\Model\Method;
 
-class Fullcb extends Payzen
+class Fullcb extends Sogecommerce
 {
     const FULLCB_THREE_TIMES_MAX_FEES = 9;
     const FULLCB_FOUR_TIMES_MAX_FEES = 12;
 
-    protected $_code = \Lyranetwork\Payzen\Helper\Data::METHOD_FULLCB;
-    protected $_formBlockType = \Lyranetwork\Payzen\Block\Payment\Form\Fullcb::class;
+    protected $_code = \Lyranetwork\Sogecommerce\Helper\Data::METHOD_FULLCB;
+    protected $_formBlockType = \Lyranetwork\Sogecommerce\Block\Payment\Form\Fullcb::class;
 
     protected $_canUseInternal = false;
 
@@ -24,18 +24,18 @@ class Fullcb extends Payzen
     protected function setExtraFields($order)
     {
         // Override with Full CB specific params.
-        $this->payzenRequest->set('cust_status', 'PRIVATE');
-        $this->payzenRequest->set('validation_mode', '0');
-        $this->payzenRequest->set('capture_delay', '0');
+        $this->sogecommerceRequest->set('cust_status', 'PRIVATE');
+        $this->sogecommerceRequest->set('validation_mode', '0');
+        $this->sogecommerceRequest->set('capture_delay', '0');
 
         // Override with selected Full CB payment card.
         $info = $this->getInfoInstance();
 
         // Set choosen card if any.
         if ($info->getCcType()) {
-            $this->payzenRequest->set('payment_cards', $info->getCcType());
+            $this->sogecommerceRequest->set('payment_cards', $info->getCcType());
         } else {
-            $this->payzenRequest->set('payment_cards', 'FULLCB3X;FULLCB4X');
+            $this->sogecommerceRequest->set('payment_cards', 'FULLCB3X;FULLCB4X');
         }
     }
 
@@ -51,12 +51,12 @@ class Fullcb extends Payzen
 
         $info = $this->getInfoInstance();
 
-        $payzenData = $this->extractPaymentData($data);
+        $sogecommerceData = $this->extractPaymentData($data);
 
         // Load option informations.
-        $option = $payzenData->getData('payzen_fullcb_option');
+        $option = $sogecommerceData->getData('sogecommerce_fullcb_option');
         if ($option) {
-            $info->setCcType($option)->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::FULLCB_OPTION, $option);
+            $info->setCcType($option)->setAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::FULLCB_OPTION, $option);
         }
 
         return $this;

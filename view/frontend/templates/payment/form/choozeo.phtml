@@ -1,7 +1,7 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -24,14 +24,14 @@
                 <input type="hidden"
                        id="option_<?php echo $block->escapeHtml($key); ?>"
                        value="<?php echo $block->escapeHtml($key); ?>"
-                       name="payment[payzen_choozeo_option]" />
+                       name="payment[sogecommerce_choozeo_option]" />
             <?php } else { ?>
                 <input class="radio"
                        type="radio"
                        <?php if ($first) { ?> checked="checked"<?php } ?>
                        id="option_<?php echo $block->escapeHtml($key); ?>"
                        value="<?php echo $block->escapeHtml($key); ?>"
-                       name="payment[payzen_choozeo_option]" />
+                       name="payment[sogecommerce_choozeo_option]" />
             <?php
                 $first = false;
             }

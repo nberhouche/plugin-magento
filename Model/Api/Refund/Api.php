@@ -7,10 +7,10 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\Payzen\Model\Api\Refund;
+namespace Lyranetwork\Sogecommerce\Model\Api\Refund;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
-use Lyranetwork\Payzen\Model\Api\Rest\Api as PayzenRest;
+use Lyranetwork\Sogecommerce\Model\Api\Form\Api as SogecommerceApi;
+use Lyranetwork\Sogecommerce\Model\Api\Rest\Api as SogecommerceRest;
 
 /**
  * Class allowing orders refund using REST WS.
@@ -54,7 +54,7 @@ class Api {
     /**
      * Constructor for refund API class.
      *
-     * @param \Lyranetwork\Payzen\Model\Api\Refund\Processor $refundProcessor
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Refund\Processor $refundProcessor
      * @param string $privateKey
      * @param string $restServerUrl
      * @param string $siteId
@@ -72,7 +72,7 @@ class Api {
     /**
      * Refund money.
      *
-     * @param \Lyranetwork\Payzen\Model\Api\Refund\OrderInfo $orderInfo
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Refund\OrderInfo $orderInfo
      * @param float $amount
      */
     public function refund($orderInfo, $amount)
@@ -85,7 +85,7 @@ class Api {
         }
 
         // Get currency.
-        $currency = PayzenApi::findCurrencyByAlphaCode($orderInfo->getOrderCurrencyIsoCode());
+        $currency = SogecommerceApi::findCurrencyByAlphaCode($orderInfo->getOrderCurrencyIsoCode());
         $amount = round($amount, $currency->getDecimals());
         $amountInCents = $currency->convertAmountToInteger($amount);
 
@@ -116,7 +116,7 @@ class Api {
 
                 if ($split) {
                     if (! $transactionRefundedAmount || $transactionRefundedAmount == 0) {
-                        $msg = sprintf($this->refundProcessor->translate('Refund of split payment is not supported. Please, consider making necessary changes in %1$s Back Office.'), 'PayZen');
+                        $msg = sprintf($this->refundProcessor->translate('Refund of split payment is not supported. Please, consider making necessary changes in %1$s Back Office.'), 'Sogecommerce');
                         throw new \Exception($msg);
                     }
 
@@ -203,7 +203,7 @@ class Api {
                 case 'PSP_100':
                     // Merchant don't have offer allowing REST WS.
                     // Allow offline refund and display warning message.
-                    $this->refundProcessor->doOnError($errorCode, sprintf($this->refundProcessor->translate('Payment is refunded/canceled only in %1$s. Please, consider making necessary changes in %2$s Back Office.'), $this->cmsName, 'PayZen'));
+                    $this->refundProcessor->doOnError($errorCode, sprintf($this->refundProcessor->translate('Payment is refunded/canceled only in %1$s. Please, consider making necessary changes in %2$s Back Office.'), $this->cmsName, 'Sogecommerce'));
                     return true;
 
                 case 'PSP_083':
@@ -232,16 +232,16 @@ class Api {
     /**
      * Get payment details for the passed order info.
      *
-     * @param \Lyranetwork\Payzen\Model\Api\Refund\OrderInfo $orderInfo
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Refund\OrderInfo $orderInfo
      * @param boolean $unpaid to include or not unpaid transactions
      * @return array
      */
     private function getPaymentDetails($orderInfo)
     {
         /**
-         * @var Lyranetwork\Payzen\Model\Api\Rest\Api $client
+         * @var Lyranetwork\Sogecommerce\Model\Api\Rest\Api $client
          * */
-        $client = new PayzenRest(
+        $client = new SogecommerceRest(
             $this->restServerUrl,
             $this->siteId,
             $this->privateKey
@@ -271,16 +271,16 @@ class Api {
     /**
      * Get refund details for the passed order info.
      *
-     * @param \Lyranetwork\Payzen\Model\Api\Refund\OrderInfo $orderInfo
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Refund\OrderInfo $orderInfo
      * @param boolean $unpaid to include or not unpaid transactions
      * @return array
      */
     private function getRefundDetails($orderInfo)
     {
         /**
-         * @var Lyranetwork\Payzen\Model\Api\Rest\Api $client
+         * @var Lyranetwork\Sogecommerce\Model\Api\Rest\Api $client
          * */
-        $client = new PayzenRest(
+        $client = new SogecommerceRest(
             $this->restServerUrl,
             $this->siteId,
             $this->privateKey
@@ -317,7 +317,7 @@ class Api {
                 $errorMessage .= ' Detailed message: ' . $answer['detailedErrorMessage'] . ' (' . $answer['detailedErrorCode'] . ').';
             }
 
-            throw new \Lyranetwork\Payzen\Model\Api\Refund\WsException($errorMessage, $answer['errorCode']);
+            throw new \Lyranetwork\Sogecommerce\Model\Api\Refund\WsException($errorMessage, $answer['errorCode']);
         } elseif (! empty($expectedStatuses) && ! in_array($answer['detailedStatus'], $expectedStatuses, true)) {
             throw new \Exception(sprintf($this->refundProcessor->translate('Unexpected transaction status received (%1$s).'), $answer['detailedStatus']));
         }
@@ -386,8 +386,8 @@ class Api {
 
         $amount = $currency->convertAmountToFloat($amountInCents, $currency->getDecimals());
         $successStatuses = array_merge(
-            PayzenApi::getSuccessStatuses(),
-            PayzenApi::getPendingStatuses()
+            SogecommerceApi::getSuccessStatuses(),
+            SogecommerceApi::getPendingStatuses()
         );
 
         $transStatus = $transaction['detailedStatus'];
@@ -395,9 +395,9 @@ class Api {
         $commentText = $orderInfo->getOrderUserInfo();
 
         /**
-         * @var Lyranetwork\Payzen\Model\Api\Rest\Api $client
+         * @var Lyranetwork\Sogecommerce\Model\Api\Rest\Api $client
          */
-        $client = new PayzenRest(
+        $client = new SogecommerceRest(
             $this->restServerUrl,
             $this->siteId,
             $this->privateKey

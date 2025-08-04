@@ -1,7 +1,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -9,25 +9,25 @@
  */
 -->
 <!-- ko if: ($parent.getEntryMode() == 5 && $parent.getRestPopinMode() != 1) --><!-- Smartform is enabled. -->
-<div id="payzen_rest_form">
+<div id="sogecommerce_rest_form">
     <div class="kr-smart-form" kr-single-payment-button></div>
 </div>
 <!--/ko-->
 
 <!-- ko if: (($parent.getEntryMode() == 5 || $parent.getEntryMode() == 6 || $parent.getEntryMode() == 7) && $parent.getRestPopinMode() == 1) --><!-- Smartform is enabled in popin mode. -->
-<div id="payzen_rest_form">
+<div id="sogecommerce_rest_form">
     <div class="kr-smart-form" kr-popin></div>
 </div>
 <!--/ko-->
 
 <!-- ko if: ($parent.getEntryMode() == 6 && $parent.getRestPopinMode() != 1) --><!-- Smartform extended is enabled. -->
-<div id="payzen_rest_form">
+<div id="sogecommerce_rest_form">
     <div class="kr-smart-form" kr-single-payment-button kr-card-form-expanded></div>
 </div>
 <!--/ko-->
 
 <!-- ko if: ($parent.getEntryMode() == 7 && $parent.getRestPopinMode() != 1) --><!-- Smartform extended without logos is enabled. -->
-<div id="payzen_rest_form">
+<div id="sogecommerce_rest_form">
     <div class="kr-smart-form" kr-single-payment-button kr-card-form-expanded kr-no-card-logo-header></div>
 </div>
 <!--/ko-->

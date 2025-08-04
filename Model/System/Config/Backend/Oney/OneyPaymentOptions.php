@@ -1,15 +1,15 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\System\Config\Backend\Oney;
+namespace Lyranetwork\Sogecommerce\Model\System\Config\Backend\Oney;
 
-use Lyranetwork\Payzen\Model\System\Config\Backend\Serialized\ArraySerialized\ConfigArraySerialized;
+use Lyranetwork\Sogecommerce\Model\System\Config\Backend\Serialized\ArraySerialized\ConfigArraySerialized;
 
 class OneyPaymentOptions extends ConfigArraySerialized
 {
@@ -30,8 +30,8 @@ class OneyPaymentOptions extends ConfigArraySerialized
     {
         $values = $this->getValue();
         if ($this->isEmptyOneyOptions($values)) {
-            if (isset($_SESSION['payzen_oney_enabled']) && $_SESSION['payzen_oney_enabled'] === 'True') {
-                unset($_SESSION['payzen_oney_enabled']);
+            if (isset($_SESSION['sogecommerce_oney_enabled']) && $_SESSION['sogecommerce_oney_enabled'] === 'True') {
+                unset($_SESSION['sogecommerce_oney_enabled']);
 
                 $config = $this->getFieldConfig();
 

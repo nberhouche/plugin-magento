@@ -1,25 +1,25 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\System\Config\Backend;
+namespace Lyranetwork\Sogecommerce\Model\System\Config\Backend;
 
 class PaymentCards extends \Magento\Framework\App\Config\Value
 {
     protected $messages;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Checkout
+     * @var \Lyranetwork\Sogecommerce\Helper\Checkout
      */
     protected $checkoutHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Sogecommerce\Helper\Data
      */
     protected $dataHelper;
 
@@ -28,8 +28,8 @@ class PaymentCards extends \Magento\Framework\App\Config\Value
      * @param \Magento\Framework\Registry $registry
      * @param \Magento\Framework\App\Config\ScopeConfigInterface $config
      * @param \Magento\Framework\App\Cache\TypeListInterface $cacheTypeList
-     * @param \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Checkout $checkoutHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
      * @param \Magento\Framework\Model\ResourceModel\AbstractResource|null $resource
      * @param \Magento\Framework\Data\Collection\AbstractDb|null $resourceCollection
      * @param array $data
@@ -39,8 +39,8 @@ class PaymentCards extends \Magento\Framework\App\Config\Value
         \Magento\Framework\Registry $registry,
         \Magento\Framework\App\Config\ScopeConfigInterface $config,
         \Magento\Framework\App\Cache\TypeListInterface $cacheTypeList,
-        \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
+        \Lyranetwork\Sogecommerce\Helper\Checkout $checkoutHelper,
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper,
         \Magento\Framework\Model\ResourceModel\AbstractResource $resource = null,
         \Magento\Framework\Data\Collection\AbstractDb $resourceCollection = null,
         array $data = []
@@ -68,7 +68,7 @@ class PaymentCards extends \Magento\Framework\App\Config\Value
             $field = __($config['label'])->render();
             $group = $this->dataHelper->getGroupTitle($config['path']);
 
-            $msg = '[PayZen] ' . __('Invalid value for field &laquo; %1 &raquo; in section &laquo; %2 &raquo;.', $field, $group)->render();
+            $msg = '[Sogecommerce] ' . __('Invalid value for field &laquo; %1 &raquo; in section &laquo; %2 &raquo;.', $field, $group)->render();
             $msg .= ' ' . __('Too many card types are selected.')->render();
             throw new \Magento\Framework\Exception\LocalizedException(__($msg));
         }

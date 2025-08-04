@@ -1,15 +1,15 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Payment\Rest;
+namespace Lyranetwork\Sogecommerce\Controller\Payment\Rest;
 
-use Lyranetwork\Payzen\Model\Api\Form\Api as PayzenApi;
+use Lyranetwork\Sogecommerce\Model\Api\Form\Api as SogecommerceApi;
 use Magento\Framework\DataObject;
 
 class Token extends \Magento\Framework\App\Action\Action
@@ -25,12 +25,12 @@ class Token extends \Magento\Framework\App\Action\Action
     protected $agreementsValidator;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Sogecommerce\Helper\Data
      */
     protected $dataHelper;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\Method\Standard
+     * @var \Lyranetwork\Sogecommerce\Model\Method\Standard
      */
     protected $standardMethod;
 
@@ -53,16 +53,16 @@ class Token extends \Magento\Framework\App\Action\Action
     /**
      * @param \Magento\Framework\App\Action\Context $context
      * @para \Magento\Framework\Data\Form\FormKey\Validator $formKeyValidator,
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param \Lyranetwork\Payzen\Model\Method\Standard $standardMethod
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Model\Method\Standard $standardMethod
      * @param \Magento\Quote\Api\CartRepositoryInterface $quoteRepository,
      * @param \Magento\Framework\Controller\Result\JsonFactory $resultJsonFactory
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
         \Magento\Framework\Data\Form\FormKey\Validator $formKeyValidator,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-        \Lyranetwork\Payzen\Model\Method\Standard $standardMethod,
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper,
+        \Lyranetwork\Sogecommerce\Model\Method\Standard $standardMethod,
         \Magento\Quote\Api\CartRepositoryInterface $quoteRepository,
         \Magento\Framework\Controller\Result\JsonFactory $resultJsonFactory
     ) {
@@ -85,7 +85,7 @@ class Token extends \Magento\Framework\App\Action\Action
 
         $token = null;
         $checkout = $this->dataHelper->getCheckout();
-        $action = $this->getRequest()->getParam('payzen_action');
+        $action = $this->getRequest()->getParam('sogecommerce_action');
 
         switch ($action) {
             case self::REFRESH_TOKEN:
@@ -102,7 +102,7 @@ class Token extends \Magento\Framework\App\Action\Action
 
             case self::SET_TOKEN:
                 // Create token from order data.
-                $lastIncrementId = $checkout->getData(\Lyranetwork\Payzen\Helper\Data::LAST_REAL_ID);
+                $lastIncrementId = $checkout->getData(\Lyranetwork\Sogecommerce\Helper\Data::LAST_REAL_ID);
                 if ($lastIncrementId) {
                     $order = $this->dataHelper->getOrderByIncrementId($lastIncrementId);
                 } else {
@@ -119,7 +119,7 @@ class Token extends \Magento\Framework\App\Action\Action
                 break;
 
             case self::RESTORE_CART:
-                $lastIncrementId = $checkout->getData(\Lyranetwork\Payzen\Helper\Data::LAST_REAL_ID);
+                $lastIncrementId = $checkout->getData(\Lyranetwork\Sogecommerce\Helper\Data::LAST_REAL_ID);
                 if (! $lastIncrementId) {
                     return;
                 }
@@ -128,7 +128,7 @@ class Token extends \Magento\Framework\App\Action\Action
                 $quote = $this->quoteRepository->get($order->getQuoteId());
 
                 if ($quote->getId() && ! $quote->getIsActive() && ($this->standardMethod->getConfigData('rest_attempts') !== '0')) {
-                    $checkout->setData(\Lyranetwork\Payzen\Helper\Data::LAST_REAL_ID, null);
+                    $checkout->setData(\Lyranetwork\Sogecommerce\Helper\Data::LAST_REAL_ID, null);
 
                     $this->dataHelper->log("Restore cart for order #{$order->getIncrementId()} to allow more payment attempts.");
                     $quote->setIsActive(true)->setReservedOrderId(null);
@@ -145,10 +145,10 @@ class Token extends \Magento\Framework\App\Action\Action
                 // Create token from order data.
                 $amount = $this->getRequest()->getParam('displayAmount');
                 $currencyCode = $this->getRequest()->getParam('displayCurrency');
-                $currency = $currencyCode ? PayzenApi::findCurrencyByAlphaCode($currencyCode) : null;
+                $currency = $currencyCode ? SogecommerceApi::findCurrencyByAlphaCode($currencyCode) : null;
                 if (($this->dataHelper->getCommonConfigData('online_transactions_currency') == '2') || (($this->dataHelper->getCommonConfigData('online_transactions_currency') !== '2') && ! $currency)) {
                     $currencyCode = $this->getRequest()->getParam('baseCurrency');
-                    $currency = $currencyCode ? PayzenApi::findCurrencyByAlphaCode($currencyCode) : null;
+                    $currency = $currencyCode ? SogecommerceApi::findCurrencyByAlphaCode($currencyCode) : null;
                     $amount = $this->getRequest()->getParam('baseAmount');
                 }
 
@@ -164,7 +164,7 @@ class Token extends \Magento\Framework\App\Action\Action
                 break;
 
             case self::LOG_SRC:
-                $src = $this->getRequest()->getParam('payzen_src');
+                $src = $this->getRequest()->getParam('sogecommerce_src');
                 $this->dataHelper->log("PlaceOrderClick() function has been called from source [{$src}].");
 
                 return;
@@ -211,7 +211,7 @@ class Token extends \Magento\Framework\App\Action\Action
      */
     protected function expireAjax()
     {
-        if ($this->getRequest()->getParam('payzen_action') == self::REFRESH_TOKEN) {
+        if ($this->getRequest()->getParam('sogecommerce_action') == self::REFRESH_TOKEN) {
             $quote = $this->dataHelper->getCheckoutQuote();
             if (! $quote->hasItems() || $quote->getHasError() || ! $quote->validateMinimumAmount()) {
                 return true;

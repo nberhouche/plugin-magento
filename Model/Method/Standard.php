@@ -1,20 +1,20 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\Method;
+namespace Lyranetwork\Sogecommerce\Model\Method;
 
-use Lyranetwork\Payzen\Helper\Data;
+use Lyranetwork\Sogecommerce\Helper\Data;
 
-class Standard extends Payzen
+class Standard extends Sogecommerce
 {
-    protected $_code = \Lyranetwork\Payzen\Helper\Data::METHOD_STANDARD;
-    protected $_formBlockType = \Lyranetwork\Payzen\Block\Payment\Form\Standard::class;
+    protected $_code = \Lyranetwork\Sogecommerce\Helper\Data::METHOD_STANDARD;
+    protected $_formBlockType = \Lyranetwork\Sogecommerce\Block\Payment\Form\Standard::class;
 
     /**
      * @var \Magento\Customer\Api\CustomerRepositoryInterface
@@ -35,17 +35,17 @@ class Standard extends Payzen
      * @param \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig
      * @param \Magento\Payment\Model\Method\Logger $logger
      * @param \Magento\Framework\Locale\ResolverInterface $localeResolver
-     * @param \Lyranetwork\Payzen\Model\Api\Form\Request $payzenRequest
-     * @param \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Form\Request $sogecommerceRequest
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Form\ResponseFactory $sogecommerceResponseFactory
      * @param \Magento\Sales\Model\Order\Payment\Transaction $transaction
      * @param \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction $transactionResource
      * @param \Magento\Framework\UrlInterface $urlBuilder
      * @param \Magento\Framework\App\Response\Http $redirect
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
-     * @param \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper
-     * @param \Lyranetwork\Payzen\Helper\Rest $restHelper
-     * @param \Lyranetwork\Payzen\Helper\Refund $refundHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Checkout $checkoutHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Rest $restHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Refund $refundHelper
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
      * @param \Magento\Framework\Module\Dir\Reader $dirReader
      * @param \Magento\Framework\DataObject\Factory $dataObjectFactory
@@ -65,17 +65,17 @@ class Standard extends Payzen
         \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
         \Magento\Payment\Model\Method\Logger $logger,
         \Magento\Framework\Locale\ResolverInterface $localeResolver,
-        \Lyranetwork\Payzen\Model\Api\Form\RequestFactory $payzenRequestFactory,
-        \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory,
+        \Lyranetwork\Sogecommerce\Model\Api\Form\RequestFactory $sogecommerceRequestFactory,
+        \Lyranetwork\Sogecommerce\Model\Api\Form\ResponseFactory $sogecommerceResponseFactory,
         \Magento\Sales\Model\Order\Payment\Transaction $transaction,
         \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction $transactionResource,
         \Magento\Framework\UrlInterface $urlBuilder,
         \Magento\Framework\App\Response\Http $redirect,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper,
-        \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper,
-        \Lyranetwork\Payzen\Helper\Rest $restHelper,
-        \Lyranetwork\Payzen\Helper\Refund $refundHelper,
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper,
+        \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper,
+        \Lyranetwork\Sogecommerce\Helper\Checkout $checkoutHelper,
+        \Lyranetwork\Sogecommerce\Helper\Rest $restHelper,
+        \Lyranetwork\Sogecommerce\Helper\Refund $refundHelper,
         \Magento\Framework\Message\ManagerInterface $messageManager,
         \Magento\Framework\Module\Dir\Reader $dirReader,
         \Magento\Framework\DataObject\Factory $dataObjectFactory,
@@ -98,8 +98,8 @@ class Standard extends Payzen
             $scopeConfig,
             $logger,
             $localeResolver,
-            $payzenRequestFactory,
-            $payzenResponseFactory,
+            $sogecommerceRequestFactory,
+            $sogecommerceResponseFactory,
             $transaction,
             $transactionResource,
             $urlBuilder,
@@ -125,19 +125,19 @@ class Standard extends Payzen
 
         if ($this->isLocalCcType()) {
             // Set payment_cards.
-            $this->payzenRequest->set('payment_cards', $info->getCcType());
+            $this->sogecommerceRequest->set('payment_cards', $info->getCcType());
         } else {
             // Payment_cards is given as csv by magento.
             $paymentCards = $this->dataHelper->explode(',', $this->getConfigData('payment_cards'));
             $paymentCards = in_array('', $paymentCards) ? '' : implode(';', $paymentCards);
 
-            $this->payzenRequest->set('payment_cards', $paymentCards);
+            $this->sogecommerceRequest->set('payment_cards', $paymentCards);
         }
 
         // Set payment_src to MOTO for backend payments.
         if ($this->dataHelper->isBackend()) {
-            $this->payzenRequest->set('payment_src', 'MOTO');
-            $this->payzenRequest->addExtInfo('admin_user_id', $this->authSession->getUser()->getId());
+            $this->sogecommerceRequest->set('payment_src', 'MOTO');
+            $this->sogecommerceRequest->addExtInfo('admin_user_id', $this->authSession->getUser()->getId());
             return;
         }
 
@@ -145,19 +145,19 @@ class Standard extends Payzen
             // 1-Click enabled and customer logged-in.
             $customer = $this->customerRepository->getById($order->getCustomerId());
 
-            if ($customer->getCustomAttribute('payzen_identifier') && $this->customerSession->getValidAlias()) {
+            if ($customer->getCustomAttribute('sogecommerce_identifier') && $this->customerSession->getValidAlias()) {
                 // Customer has an identifier.
-                $this->payzenRequest->set('identifier', $customer->getCustomAttribute('payzen_identifier')->getValue());
+                $this->sogecommerceRequest->set('identifier', $customer->getCustomAttribute('sogecommerce_identifier')->getValue());
 
-                if (! $info->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::IDENTIFIER)) {
+                if (! $info->getAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::IDENTIFIER)) {
                     // Customer choose to not use alias.
-                    $this->payzenRequest->set('page_action', 'REGISTER_UPDATE_PAY');
+                    $this->sogecommerceRequest->set('page_action', 'REGISTER_UPDATE_PAY');
                 }
             } else {
                 // Bank data acquisition on payment page, let's ask customer for data registration.
                 $this->dataHelper->log('Customer ' . $customer->getEmail() .
                      " will be asked for card data registration on payment page for order #{$order->getIncrementId()}.");
-                $this->payzenRequest->set('page_action', 'ASK_REGISTER_PAY');
+                $this->sogecommerceRequest->set('page_action', 'ASK_REGISTER_PAY');
             }
         }
 
@@ -176,7 +176,7 @@ class Standard extends Payzen
         }
 
         // All cards.
-        $allCards = \Lyranetwork\Payzen\Model\Api\Form\Api::getSupportedCardTypes();
+        $allCards = \Lyranetwork\Sogecommerce\Model\Api\Form\Api::getSupportedCardTypes();
 
         // Selected cards from module configuration.
         $cards = $this->getConfigData('payment_cards');
@@ -216,7 +216,7 @@ class Standard extends Payzen
 
         // Customer has not gateway identifier.
         $customer = $this->getCurrentCustomer();
-        if (! $customer || ! ($identifier = $customer->getCustomAttribute('payzen_identifier'))) {
+        if (! $customer || ! ($identifier = $customer->getCustomAttribute('sogecommerce_identifier'))) {
             return false;
         }
 
@@ -253,14 +253,14 @@ class Standard extends Payzen
 
         $info = $this->getInfoInstance();
 
-        $payzenData = $this->extractPaymentData($data);
+        $sogecommerceData = $this->extractPaymentData($data);
 
-        $info->setCcType($payzenData->getData('payzen_standard_cc_type'));
+        $info->setCcType($sogecommerceData->getData('sogecommerce_standard_cc_type'));
 
         // Whether to do a payment by identifier.
         $info->setAdditionalInformation(
-            \Lyranetwork\Payzen\Helper\Payment::IDENTIFIER,
-            $payzenData->getData('payzen_standard_use_identifier')
+            \Lyranetwork\Sogecommerce\Helper\Payment::IDENTIFIER,
+            $sogecommerceData->getData('sogecommerce_standard_use_identifier')
         );
 
         return $this;
@@ -336,9 +336,9 @@ class Standard extends Payzen
     protected function getRestApiFormTokenData($quote)
     {
         $amount = $quote->getGrandTotal();
-        $currency = \Lyranetwork\Payzen\Model\Api\Form\Api::findCurrencyByAlphaCode($quote->getQuoteCurrencyCode());
+        $currency = \Lyranetwork\Sogecommerce\Model\Api\Form\Api::findCurrencyByAlphaCode($quote->getQuoteCurrencyCode());
         if (($this->dataHelper->getCommonConfigData('online_transactions_currency') == '2') || (($this->dataHelper->getCommonConfigData('online_transactions_currency') !== '2') && ! $currency)) {
-            $currency = \Lyranetwork\Payzen\Model\Api\Form\Api::findCurrencyByAlphaCode($quote->getBaseCurrencyCode());
+            $currency = \Lyranetwork\Sogecommerce\Model\Api\Form\Api::findCurrencyByAlphaCode($quote->getBaseCurrencyCode());
             $amount = $quote->getBaseGrandTotal();
         }
 
@@ -443,9 +443,9 @@ class Standard extends Payzen
     protected function getTokenDataForOrder($order)
     {
         $amount = $order->getGrandTotal();
-        $currency = \Lyranetwork\Payzen\Model\Api\Form\Api::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
+        $currency = \Lyranetwork\Sogecommerce\Model\Api\Form\Api::findCurrencyByAlphaCode($order->getOrderCurrencyCode());
         if (($this->dataHelper->getCommonConfigData('online_transactions_currency') == '2') || (($this->dataHelper->getCommonConfigData('online_transactions_currency') !== '2') && ! $currency)) {
-            $currency = \Lyranetwork\Payzen\Model\Api\Form\Api::findCurrencyByAlphaCode($order->getBaseCurrencyCode());
+            $currency = \Lyranetwork\Sogecommerce\Model\Api\Form\Api::findCurrencyByAlphaCode($order->getBaseCurrencyCode());
             $amount = $order->getBaseGrandTotal();
         }
 
@@ -562,8 +562,8 @@ class Standard extends Payzen
 
         $params = $this->getRestApiFormTokenData($quote);
 
-        $tokenDataName = \Lyranetwork\Payzen\Helper\Payment::TOKEN_DATA;
-        $tokenName = \Lyranetwork\Payzen\Helper\Payment::TOKEN;
+        $tokenDataName = \Lyranetwork\Sogecommerce\Helper\Payment::TOKEN_DATA;
+        $tokenName = \Lyranetwork\Sogecommerce\Helper\Payment::TOKEN;
 
         if ($renew) {
             $quote->getPayment()->unsAdditionalInformation($tokenDataName);
@@ -584,7 +584,7 @@ class Standard extends Payzen
 
         try {
             // Perform our request.
-            $client = new \Lyranetwork\Payzen\Model\Api\Rest\Api(
+            $client = new \Lyranetwork\Sogecommerce\Model\Api\Rest\Api(
                 $this->dataHelper->getCommonConfigData('rest_url'),
                 $this->dataHelper->getCommonConfigData('site_id'),
                 $this->restHelper->getPrivateKey()
@@ -602,7 +602,7 @@ class Standard extends Payzen
                 }
 
                 $this->dataHelper->log($msg, \Psr\Log\LogLevel::WARNING);
-                $quote->getPayment()->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::REST_ERROR_MESSAGE, $frontMsg);
+                $quote->getPayment()->setAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::REST_ERROR_MESSAGE, $frontMsg);
 
                 return false;
             } else {
@@ -677,7 +677,7 @@ class Standard extends Payzen
 
         try {
             // Perform our request.
-            $client = new \Lyranetwork\Payzen\Model\Api\Rest\Api(
+            $client = new \Lyranetwork\Sogecommerce\Model\Api\Rest\Api(
                 $this->dataHelper->getCommonConfigData('rest_url'),
                 $this->dataHelper->getCommonConfigData('site_id'),
                 $this->restHelper->getPrivateKey()
@@ -730,7 +730,7 @@ class Standard extends Payzen
 
         try {
             // Perform our request.
-            $client = new \Lyranetwork\Payzen\Model\Api\Rest\Api(
+            $client = new \Lyranetwork\Sogecommerce\Model\Api\Rest\Api(
                 $this->dataHelper->getCommonConfigData('rest_url'),
                 $this->dataHelper->getCommonConfigData('site_id'),
                 $this->restHelper->getPrivateKey()

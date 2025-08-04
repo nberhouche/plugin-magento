@@ -7,7 +7,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\Payzen\Model\Api\Refund;
+namespace Lyranetwork\Sogecommerce\Model\Api\Refund;
 
 interface Processor
 {

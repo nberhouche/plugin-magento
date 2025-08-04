@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -11,7 +11,7 @@
 -->
 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
-    <module name="Lyranetwork_Payzen" active="true" setup_version="2.4.1">
+    <module name="Lyranetwork_Sogecommerce" active="true" setup_version="2.4.1">
         <sequence>
             <module name="Magento_Customer" />
             <module name="Magento_Sales" />

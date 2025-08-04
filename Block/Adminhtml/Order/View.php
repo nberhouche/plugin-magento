@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Adminhtml\Order;
+namespace Lyranetwork\Sogecommerce\Block\Adminhtml\Order;
 
 use Magento\Sales\Block\Adminhtml\Order\View as OrderView;
 
@@ -22,13 +22,13 @@ class View
         }
 
         switch ($order->getStatus()) {
-            case 'payzen_to_validate':
-                $message = __('Are you sure you want to validate this order in PayZen gateway?');
+            case 'sogecommerce_to_validate':
+                $message = __('Are you sure you want to validate this order in Sogecommerce gateway?');
                 $orderView->addButton(
-                    'payzen_validate_payment',
+                    'sogecommerce_validate_payment',
                     [
                         'label' => __('Validate payment'),
-                        'onclick' => "confirmSetLocation('{$message}', '{$orderView->getUrl('payzen/payment/validate')}')",
+                        'onclick' => "confirmSetLocation('{$message}', '{$orderView->getUrl('sogecommerce/payment/validate')}')",
                         'class' =>'go'
                     ]
                 );

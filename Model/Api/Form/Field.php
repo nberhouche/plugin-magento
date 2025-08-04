@@ -7,7 +7,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\Payzen\Model\Api\Form;
+namespace Lyranetwork\Sogecommerce\Model\Api\Form;
 
 /**
  * Class representing a form field to send to the payment gateway.

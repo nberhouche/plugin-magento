@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -12,12 +12,12 @@
 
 <page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
-        <css src="Lyranetwork_Payzen::css/payzen.css" />
+        <css src="Lyranetwork_Sogecommerce::css/sogecommerce.css" />
     </head>
 
     <body>
         <referenceContainer name="head.additional">
-            <block class="Lyranetwork\Payzen\Block\Payment\Rest\Head" name="payzen_rest_head" template="Lyranetwork_Payzen::payment/rest/head.phtml" />
+            <block class="Lyranetwork\Sogecommerce\Block\Payment\Rest\Head" name="sogecommerce_rest_head" template="Lyranetwork_Sogecommerce::payment/rest/head.phtml" />
         </referenceContainer>
 
         <referenceBlock name="checkout.root">
@@ -36,37 +36,37 @@
                                                         <item name="renders" xsi:type="array">
                                                             <!-- Merge payment method renders here. -->
                                                             <item name="children" xsi:type="array">
-                                                                <item name="payzen-payments" xsi:type="array">
-                                                                    <item name="component" xsi:type="string">Lyranetwork_Payzen/js/view/payment/payzen-payments</item>
+                                                                <item name="sogecommerce-payments" xsi:type="array">
+                                                                    <item name="component" xsi:type="string">Lyranetwork_Sogecommerce/js/view/payment/sogecommerce-payments</item>
                                                                     <item name="methods" xsi:type="array">
-                                                                        <item name="payzen_standard" xsi:type="array">
+                                                                        <item name="sogecommerce_standard" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_multi" xsi:type="array">
+                                                                        <item name="sogecommerce_multi" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_gift" xsi:type="array">
+                                                                        <item name="sogecommerce_gift" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_choozeo" xsi:type="array">
+                                                                        <item name="sogecommerce_choozeo" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_oney" xsi:type="array">
+                                                                        <item name="sogecommerce_oney" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_fullcb" xsi:type="array">
+                                                                        <item name="sogecommerce_fullcb" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_sepa" xsi:type="array">
+                                                                        <item name="sogecommerce_sepa" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_paypal" xsi:type="array">
+                                                                        <item name="sogecommerce_paypal" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_franfinance" xsi:type="array">
+                                                                        <item name="sogecommerce_franfinance" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
-                                                                        <item name="payzen_other" xsi:type="array">
+                                                                        <item name="sogecommerce_other" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>
                                                                         </item>
                                                                     </item>

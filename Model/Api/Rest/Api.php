@@ -8,7 +8,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\Payzen\Model\Api\Rest;
+namespace Lyranetwork\Sogecommerce\Model\Api\Rest;
 
 /**
  * Cient class for REST web services API.

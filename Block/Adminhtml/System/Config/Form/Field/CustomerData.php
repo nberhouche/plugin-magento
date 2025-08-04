@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field;
+namespace Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field;
 
 /**
  * Custom renderer for the Customer data field.
  */
-class CustomerData extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
+class CustomerData extends \Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
 {
     /**
      * @var \Magento\Customer\Model\ResourceModel\Attribute\CollectionFactory
@@ -54,7 +54,7 @@ class CustomerData extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\For
     public function render(\Magento\Framework\Data\Form\Element\AbstractElement $element)
     {
         // Get configured features.
-        $features = \Lyranetwork\Payzen\Helper\Data::$pluginFeatures;
+        $features = \Lyranetwork\Sogecommerce\Helper\Data::$pluginFeatures;
         if (! $features['brazil']) {
             return '';
         }
@@ -84,7 +84,7 @@ class CustomerData extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\For
             [
                 'label' => __('Magento field ID'),
                 'style' => 'width: 200px;',
-                'class' => 'payzen_field_list_type',
+                'class' => 'sogecommerce_field_list_type',
                 'renderer' => $this->getListRenderer(
                     '_field',
                     $options

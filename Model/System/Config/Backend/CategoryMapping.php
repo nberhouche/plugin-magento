@@ -1,15 +1,15 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\System\Config\Backend;
+namespace Lyranetwork\Sogecommerce\Model\System\Config\Backend;
 
-use Lyranetwork\Payzen\Model\System\Config\Backend\Serialized\ArraySerialized\ConfigArraySerialized;
+use Lyranetwork\Sogecommerce\Model\System\Config\Backend\Serialized\ArraySerialized\ConfigArraySerialized;
 
 class CategoryMapping extends ConfigArraySerialized
 {
@@ -25,7 +25,7 @@ class CategoryMapping extends ConfigArraySerialized
                     continue;
                 }
 
-                if (! isset($value['payzen_category']) || empty($value['payzen_category'])) {
+                if (! isset($value['sogecommerce_category']) || empty($value['sogecommerce_category'])) {
                     unset($values[$id]);
                 }
             }

@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\Method;
+namespace Lyranetwork\Sogecommerce\Model\Method;
 
-class Sepa extends Payzen
+class Sepa extends Sogecommerce
 {
-    protected $_code = \Lyranetwork\Payzen\Helper\Data::METHOD_SEPA;
-    protected $_formBlockType = \Lyranetwork\Payzen\Block\Payment\Form\Sepa::class;
+    protected $_code = \Lyranetwork\Sogecommerce\Helper\Data::METHOD_SEPA;
+    protected $_formBlockType = \Lyranetwork\Sogecommerce\Block\Payment\Form\Sepa::class;
 
     protected $_canUseInternal = false;
 
@@ -29,7 +29,7 @@ class Sepa extends Payzen
     protected $customerSession;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\System\Config\Source\SepaAvailableCountry
+     * @var \Lyranetwork\Sogecommerce\Model\System\Config\Source\SepaAvailableCountry
      */
     protected $sepaCountries;
 
@@ -42,24 +42,24 @@ class Sepa extends Payzen
      * @param \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig
      * @param \Magento\Payment\Model\Method\Logger $logger
      * @param \Magento\Framework\Locale\ResolverInterface $localeResolver
-     * @param \Lyranetwork\Payzen\Model\Api\Form\Request $payzenRequest
-     * @param \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Form\Request $sogecommerceRequest
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Form\ResponseFactory $sogecommerceResponseFactory
      * @param \Magento\Sales\Model\Order\Payment\Transaction $transaction
      * @param \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction $transactionResource
      * @param \Magento\Framework\UrlInterface $urlBuilder
      * @param \Magento\Framework\App\Response\Http $redirect
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
-     * @param \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper
-     * @param \Lyranetwork\Payzen\Helper\Rest $restHelper
-     * @param \Lyranetwork\Payzen\Helper\Refund $refundHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Checkout $checkoutHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Rest $restHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Refund $refundHelper
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
      * @param \Magento\Framework\Module\Dir\Reader $dirReader
      * @param \Magento\Framework\DataObject\Factory $dataObjectFactory
      * @param \Magento\Backend\Model\Auth\Session $authSession
      * @param \Magento\Customer\Api\CustomerRepositoryInterface $customerRepository
      * @param \Magento\Customer\Model\Session $customerSession
-     * @param \Lyranetwork\Payzen\Model\System\Config\Source\SepaAvailableCountry $sepaCountries
+     * @param \Lyranetwork\Sogecommerce\Model\System\Config\Source\SepaAvailableCountry $sepaCountries
      * @param \Magento\Framework\Model\ResourceModel\AbstractResource $resource
      * @param \Magento\Framework\Data\Collection\AbstractDb $resourceCollection
      * @param array $data
@@ -73,24 +73,24 @@ class Sepa extends Payzen
         \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
         \Magento\Payment\Model\Method\Logger $logger,
         \Magento\Framework\Locale\ResolverInterface $localeResolver,
-        \Lyranetwork\Payzen\Model\Api\Form\RequestFactory $payzenRequestFactory,
-        \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory,
+        \Lyranetwork\Sogecommerce\Model\Api\Form\RequestFactory $sogecommerceRequestFactory,
+        \Lyranetwork\Sogecommerce\Model\Api\Form\ResponseFactory $sogecommerceResponseFactory,
         \Magento\Sales\Model\Order\Payment\Transaction $transaction,
         \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction $transactionResource,
         \Magento\Framework\UrlInterface $urlBuilder,
         \Magento\Framework\App\Response\Http $redirect,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper,
-        \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper,
-        \Lyranetwork\Payzen\Helper\Rest $restHelper,
-        \Lyranetwork\Payzen\Helper\Refund $refundHelper,
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper,
+        \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper,
+        \Lyranetwork\Sogecommerce\Helper\Checkout $checkoutHelper,
+        \Lyranetwork\Sogecommerce\Helper\Rest $restHelper,
+        \Lyranetwork\Sogecommerce\Helper\Refund $refundHelper,
         \Magento\Framework\Message\ManagerInterface $messageManager,
         \Magento\Framework\Module\Dir\Reader $dirReader,
         \Magento\Framework\DataObject\Factory $dataObjectFactory,
         \Magento\Backend\Model\Auth\Session $authSession,
         \Magento\Customer\Api\CustomerRepositoryInterface $customerRepository,
         \Magento\Customer\Model\Session $customerSession,
-        \Lyranetwork\Payzen\Model\System\Config\Source\SepaAvailableCountry $sepaCountries,
+        \Lyranetwork\Sogecommerce\Model\System\Config\Source\SepaAvailableCountry $sepaCountries,
         \Magento\Framework\Model\ResourceModel\AbstractResource $resource = null,
         \Magento\Framework\Data\Collection\AbstractDb $resourceCollection = null,
         array $data = []
@@ -108,8 +108,8 @@ class Sepa extends Payzen
             $scopeConfig,
             $logger,
             $localeResolver,
-            $payzenRequestFactory,
-            $payzenResponseFactory,
+            $sogecommerceRequestFactory,
+            $sogecommerceResponseFactory,
             $transaction,
             $transactionResource,
             $urlBuilder,
@@ -132,7 +132,7 @@ class Sepa extends Payzen
     protected function setExtraFields($order)
     {
         // Override with SEPA payment card.
-        $this->payzenRequest->set('payment_cards', 'SDD');
+        $this->sogecommerceRequest->set('payment_cards', 'SDD');
 
         if ($this->isOneClickActive() && $order->getCustomerId()) {
             // Customer logged-in.
@@ -140,22 +140,22 @@ class Sepa extends Payzen
 
             $customer = $this->customerRepository->getById($order->getCustomerId());
 
-            if ($customer->getCustomAttribute('payzen_sepa_identifier') && $this->customerSession->getValidSepaAlias()) {
+            if ($customer->getCustomAttribute('sogecommerce_sepa_identifier') && $this->customerSession->getValidSepaAlias()) {
                 // Customer has an identifier.
-                $this->payzenRequest->set('identifier', $customer->getCustomAttribute('payzen_sepa_identifier')->getValue());
+                $this->sogecommerceRequest->set('identifier', $customer->getCustomAttribute('sogecommerce_sepa_identifier')->getValue());
 
-                if (! $info->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::SEPA_IDENTIFIER)) {
+                if (! $info->getAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::SEPA_IDENTIFIER)) {
                     // Customer choose to not use alias.
-                    $this->payzenRequest->set('page_action', 'REGISTER_UPDATE_PAY');
+                    $this->sogecommerceRequest->set('page_action', 'REGISTER_UPDATE_PAY');
                 }
             } else {
                 // Bank data acquisition on payment page, let's ask customer for data registration.
                 $this->dataHelper->log('Customer ' . $customer->getEmail() .
                     ' will be asked for card data registration on payment page.');
-                $this->payzenRequest->set('page_action', 'ASK_REGISTER_PAY');
+                $this->sogecommerceRequest->set('page_action', 'ASK_REGISTER_PAY');
             }
         } else {
-            $this->payzenRequest->set('page_action', $this->getMandateMode());
+            $this->sogecommerceRequest->set('page_action', $this->getMandateMode());
         }
 
         $this->customerSession->unsValidSepaAlias();
@@ -176,7 +176,7 @@ class Sepa extends Payzen
         }
 
         // Customer has not gateway identifier.
-        if (! $this->getCurrentCustomer() || ! ($identifier = $this->getCurrentCustomer()->getCustomAttribute('payzen_sepa_identifier'))) {
+        if (! $this->getCurrentCustomer() || ! ($identifier = $this->getCurrentCustomer()->getCustomAttribute('sogecommerce_sepa_identifier'))) {
             return false;
         }
 
@@ -223,12 +223,12 @@ class Sepa extends Payzen
 
         $info = $this->getInfoInstance();
 
-        $payzenData = $this->extractPaymentData($data);
+        $sogecommerceData = $this->extractPaymentData($data);
 
         // Whether to do a payment by identifier.
         $info->setAdditionalInformation(
-            \Lyranetwork\Payzen\Helper\Payment::SEPA_IDENTIFIER,
-            $payzenData->getData('payzen_sepa_use_identifier')
+            \Lyranetwork\Sogecommerce\Helper\Payment::SEPA_IDENTIFIER,
+            $sogecommerceData->getData('sogecommerce_sepa_use_identifier')
         );
 
         return $this;
@@ -236,7 +236,7 @@ class Sepa extends Payzen
 
     public function canUseForCountry($country)
     {
-        $availableCountries = \Lyranetwork\Payzen\Model\Api\Form\Api::getSepaCountries();
+        $availableCountries = \Lyranetwork\Sogecommerce\Model\Api\Form\Api::getSepaCountries();
 
         if ($this->getConfigData('allowspecific') == 1) {
             $availableCountries = $this->dataHelper->explode(',', $this->getConfigData('specificcountry'));

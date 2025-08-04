@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Adminhtml\Payment;
+namespace Lyranetwork\Sogecommerce\Controller\Adminhtml\Payment;
 
 class Validate extends \Magento\Backend\App\Action implements \Magento\Framework\App\ActionInterface
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Sogecommerce\Helper\Data
      */
     protected $dataHelper;
 
@@ -28,13 +28,13 @@ class Validate extends \Magento\Backend\App\Action implements \Magento\Framework
 
     /**
      * @param \Magento\Backend\App\Action\Context $context
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
      * @param \Magento\Framework\Registry $coreRegistry
      * @param \Magento\Framework\View\Result\PageFactory $resultPageFactory
      */
     public function __construct(
         \Magento\Backend\App\Action\Context $context,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper,
         \Magento\Framework\Registry $coreRegistry,
         \Magento\Framework\View\Result\PageFactory $resultPageFactory
     ) {
@@ -66,11 +66,11 @@ class Validate extends \Magento\Backend\App\Action implements \Magento\Framework
             }
 
             $this->coreRegistry->register(
-                \Lyranetwork\Payzen\Block\Constants::SALES_ORDER,
+                \Lyranetwork\Sogecommerce\Block\Constants::SALES_ORDER,
                 $order
             );
             $this->coreRegistry->register(
-                \Lyranetwork\Payzen\Block\Constants::CURRENT_ORDER,
+                \Lyranetwork\Sogecommerce\Block\Constants::CURRENT_ORDER,
                 $order
             );
 

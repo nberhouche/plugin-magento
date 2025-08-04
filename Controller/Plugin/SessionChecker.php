@@ -1,13 +1,13 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Plugin;
+namespace Lyranetwork\Sogecommerce\Controller\Plugin;
 
 /**
  * Class: SessionChecker
@@ -20,7 +20,7 @@ class SessionChecker
      * Array
      */
     const PAYMENT_RETURN_PATHS = [
-        'payzen/payment/response',
+        'sogecommerce/payment/response',
         'admin/sales/order/view'
     ];
 
@@ -48,7 +48,7 @@ class SessionChecker
             return false;
         }
 
-        if ($this->request->getFrontName() === 'payzen') {
+        if ($this->request->getFrontName() === 'sogecommerce') {
             foreach (self::PAYMENT_RETURN_PATHS as $path) {
                 if (($this->request->getPathInfo() != null) && (strpos((string) $this->request->getPathInfo(), $path) !== false)) {
                     return false;

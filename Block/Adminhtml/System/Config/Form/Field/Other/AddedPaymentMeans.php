@@ -1,18 +1,18 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\Other;
+namespace Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field\Other;
 
 /**
  * Custom renderer for the add gift cards field.
  */
-class AddedPaymentMeans extends \Lyranetwork\Payzen\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
+class AddedPaymentMeans extends \Lyranetwork\Sogecommerce\Block\Adminhtml\System\Config\Form\Field\FieldArray\ConfigFieldArray
 {
     /**
      * Prepare to render.
@@ -48,7 +48,7 @@ class AddedPaymentMeans extends \Lyranetwork\Payzen\Block\Adminhtml\System\Confi
      */
     public function getArrayRows()
     {
-        $supportedCards = \Lyranetwork\Payzen\Model\Api\Form\Api::getSupportedCardTypes();
+        $supportedCards = \Lyranetwork\Sogecommerce\Model\Api\Form\Api::getSupportedCardTypes();
 
         // Get Added payment means.
         $addedCards = $this->getElement()->getValue();

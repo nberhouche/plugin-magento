@@ -2,7 +2,7 @@
 <!--
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
@@ -11,40 +11,40 @@
 -->
 
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
-    <type name="Lyranetwork\Payzen\Model\Logger\Handler\Payzen">
+    <type name="Lyranetwork\Sogecommerce\Model\Logger\Handler\Sogecommerce">
         <arguments>
             <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
         </arguments>
     </type>
 
-    <type name="Lyranetwork\Payzen\Model\Logger\Payzen">
+    <type name="Lyranetwork\Sogecommerce\Model\Logger\Sogecommerce">
         <arguments>
-            <argument name="name" xsi:type="string">payzen</argument>
+            <argument name="name" xsi:type="string">sogecommerce</argument>
             <argument name="handlers"  xsi:type="array">
-                <item name="debug" xsi:type="object">Lyranetwork\Payzen\Model\Logger\Handler\Payzen</item>
+                <item name="debug" xsi:type="object">Lyranetwork\Sogecommerce\Model\Logger\Handler\Sogecommerce</item>
             </argument>
         </arguments>
     </type>
 
     <type name="Magento\Payment\Model\Info">
         <arguments>
-            <argument name="paymentData" xsi:type="object">Lyranetwork\Payzen\Helper\Payment\Data</argument>
+            <argument name="paymentData" xsi:type="object">Lyranetwork\Sogecommerce\Helper\Payment\Data</argument>
         </arguments>
     </type>
 
     <type name="Magento\Framework\App\Request\CsrfValidator">
-        <plugin name="payzen_skip_csrf_validator" type="Lyranetwork\Payzen\Controller\Plugin\CsrfValidator" />
+        <plugin name="sogecommerce_skip_csrf_validator" type="Lyranetwork\Sogecommerce\Controller\Plugin\CsrfValidator" />
     </type>
 
     <type name="Magento\Backend\App\Request\BackendValidator">
-        <plugin name="payzen_skip_backend_csrf_validator" type="Lyranetwork\Payzen\Controller\Plugin\CsrfValidator" />
+        <plugin name="sogecommerce_skip_backend_csrf_validator" type="Lyranetwork\Sogecommerce\Controller\Plugin\CsrfValidator" />
     </type>
 
     <type name="Magento\Framework\Session\SessionStartChecker">
-        <plugin name="payzen_session_checker" type="Lyranetwork\Payzen\Controller\Plugin\SessionChecker" />
+        <plugin name="sogecommerce_session_checker" type="Lyranetwork\Sogecommerce\Controller\Plugin\SessionChecker" />
     </type>
 
     <type name="Magento\Framework\View\Asset\Minification">
-        <plugin name="payzen_exclude_js" type="Lyranetwork\Payzen\Controller\Plugin\JsExcluder" />
+        <plugin name="sogecommerce_exclude_js" type="Lyranetwork\Sogecommerce\Controller\Plugin\JsExcluder" />
     </type>
 </config>

@@ -7,7 +7,7 @@
  * @license   See COPYING.md for license details.
  */
 
-namespace Lyranetwork\Payzen\Model\Api\Form;
+namespace Lyranetwork\Sogecommerce\Model\Api\Form;
 
 /**
  * Class managing and preparing request parameters and HTML rendering of request.
@@ -17,7 +17,7 @@ class Request
     /**
      * The fields to send to the payment gateway.
      *
-     * @var array[string][Lyranetwork\Payzen\Model\Api\Form\Field]
+     * @var array[string][Lyranetwork\Sogecommerce\Model\Api\Form\Field]
      * @access private
      */
     private $requestParameters;
@@ -522,7 +522,7 @@ class Request
     /**
      * Generate signature from a list of fields.
      *
-     * @param array[string][Lyranetwork\Payzen\Model\Api\Form\Field] $fields already filtered fields list
+     * @param array[string][Lyranetwork\Sogecommerce\Model\Api\Form\Field] $fields already filtered fields list
      * @param bool $hashed
      * @return string
      */
@@ -571,7 +571,7 @@ class Request
     /**
      * Return the list of fields to send to the payment gateway.
      *
-     * @return array[string][Lyranetwork\Payzen\Model\Api\Form\Field] a list of fields
+     * @return array[string][Lyranetwork\Sogecommerce\Model\Api\Form\Field] a list of fields
      */
     public function getRequestFields()
     {

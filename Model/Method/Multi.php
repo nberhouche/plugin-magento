@@ -1,26 +1,26 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Model\Method;
+namespace Lyranetwork\Sogecommerce\Model\Method;
 
-use Lyranetwork\Payzen\Helper\Data;
+use Lyranetwork\Sogecommerce\Helper\Data;
 
-class Multi extends Payzen
+class Multi extends Sogecommerce
 {
-    protected $_code = \Lyranetwork\Payzen\Helper\Data::METHOD_MULTI;
-    protected $_formBlockType = \Lyranetwork\Payzen\Block\Payment\Form\Multi::class;
+    protected $_code = \Lyranetwork\Sogecommerce\Helper\Data::METHOD_MULTI;
+    protected $_formBlockType = \Lyranetwork\Sogecommerce\Block\Payment\Form\Multi::class;
 
     protected $_canRefund = false;
     protected $_canRefundInvoicePartial = false;
 
     /**
-     * @var \Lyranetwork\Payzen\Model\System\Config\Source\MultiPaymentCard
+     * @var \Lyranetwork\Sogecommerce\Model\System\Config\Source\MultiPaymentCard
      */
     protected $multiCardPayment;
 
@@ -33,22 +33,22 @@ class Multi extends Payzen
      * @param \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig
      * @param \Magento\Payment\Model\Method\Logger $logger
      * @param \Magento\Framework\Locale\ResolverInterface $localeResolver
-     * @param \Lyranetwork\Payzen\Model\Api\Form\Request $payzenRequest
-     * @param \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Form\Request $sogecommerceRequest
+     * @param \Lyranetwork\Sogecommerce\Model\Api\Form\ResponseFactory $sogecommerceResponseFactory
      * @param \Magento\Sales\Model\Order\Payment\Transaction $transaction
      * @param \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction $transactionResource
      * @param \Magento\Framework\UrlInterface $urlBuilder
      * @param \Magento\Framework\App\Response\Http $redirect
-     * @param \Lyranetwork\Payzen\Helper\Data $dataHelper
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
-     * @param \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper
-     * @param \Lyranetwork\Payzen\Helper\Rest $restHelper,
-     * @param \Lyranetwork\Payzen\Helper\Refund $refundHelper,
+     * @param \Lyranetwork\Sogecommerce\Helper\Data $dataHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Checkout $checkoutHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Rest $restHelper,
+     * @param \Lyranetwork\Sogecommerce\Helper\Refund $refundHelper,
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
      * @param \Magento\Framework\Module\Dir\Reader $dirReader
      * @param \Magento\Framework\DataObject\Factory $dataObjectFactory
      * @param \Magento\Backend\Model\Auth\Session $authSession
-     * @param \Lyranetwork\Payzen\Model\System\Config\Source\MultiPaymentCard $multiCardPayment
+     * @param \Lyranetwork\Sogecommerce\Model\System\Config\Source\MultiPaymentCard $multiCardPayment
      * @param \Magento\Framework\Model\ResourceModel\AbstractResource $resource
      * @param \Magento\Framework\Data\Collection\AbstractDb $resourceCollection
      * @param array $data
@@ -62,22 +62,22 @@ class Multi extends Payzen
         \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
         \Magento\Payment\Model\Method\Logger $logger,
         \Magento\Framework\Locale\ResolverInterface $localeResolver,
-        \Lyranetwork\Payzen\Model\Api\Form\RequestFactory $payzenRequestFactory,
-        \Lyranetwork\Payzen\Model\Api\Form\ResponseFactory $payzenResponseFactory,
+        \Lyranetwork\Sogecommerce\Model\Api\Form\RequestFactory $sogecommerceRequestFactory,
+        \Lyranetwork\Sogecommerce\Model\Api\Form\ResponseFactory $sogecommerceResponseFactory,
         \Magento\Sales\Model\Order\Payment\Transaction $transaction,
         \Magento\Sales\Model\ResourceModel\Order\Payment\Transaction $transactionResource,
         \Magento\Framework\UrlInterface $urlBuilder,
         \Magento\Framework\App\Response\Http $redirect,
-        \Lyranetwork\Payzen\Helper\Data $dataHelper,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper,
-        \Lyranetwork\Payzen\Helper\Checkout $checkoutHelper,
-        \Lyranetwork\Payzen\Helper\Rest $restHelper,
-        \Lyranetwork\Payzen\Helper\Refund $refundHelper,
+        \Lyranetwork\Sogecommerce\Helper\Data $dataHelper,
+        \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper,
+        \Lyranetwork\Sogecommerce\Helper\Checkout $checkoutHelper,
+        \Lyranetwork\Sogecommerce\Helper\Rest $restHelper,
+        \Lyranetwork\Sogecommerce\Helper\Refund $refundHelper,
         \Magento\Framework\Message\ManagerInterface $messageManager,
         \Magento\Framework\Module\Dir\Reader $dirReader,
         \Magento\Framework\DataObject\Factory $dataObjectFactory,
         \Magento\Backend\Model\Auth\Session $authSession,
-        \Lyranetwork\Payzen\Model\System\Config\Source\MultiPaymentCard $multiCardPayment,
+        \Lyranetwork\Sogecommerce\Model\System\Config\Source\MultiPaymentCard $multiCardPayment,
         \Magento\Framework\Model\ResourceModel\AbstractResource $resource = null,
         \Magento\Framework\Data\Collection\AbstractDb $resourceCollection = null,
         array $data = []
@@ -93,8 +93,8 @@ class Multi extends Payzen
             $scopeConfig,
             $logger,
             $localeResolver,
-            $payzenRequestFactory,
-            $payzenResponseFactory,
+            $sogecommerceRequestFactory,
+            $sogecommerceResponseFactory,
             $transaction,
             $transactionResource,
             $urlBuilder,
@@ -118,31 +118,31 @@ class Multi extends Payzen
     {
         // Set payment_src to MOTO for backend payments.
         if ($this->dataHelper->isBackend()) {
-            $this->payzenRequest->set('payment_src', 'MOTO');
-            $this->payzenRequest->addExtInfo('admin_user_id', $this->authSession->getUser()->getId());
+            $this->sogecommerceRequest->set('payment_src', 'MOTO');
+            $this->sogecommerceRequest->addExtInfo('admin_user_id', $this->authSession->getUser()->getId());
         }
 
         $info = $this->getInfoInstance();
 
         if ($this->isLocalCcType() && $info->getCcType()) {
-            $this->payzenRequest->set('payment_cards', $info->getCcType());
+            $this->sogecommerceRequest->set('payment_cards', $info->getCcType());
         } else {
             // Payment_cards is given as csv by magento.
             $paymentCards = $this->dataHelper->explode(',', $this->getConfigData('payment_cards'));
             $paymentCards = in_array('', $paymentCards) ? '' : implode(';', $paymentCards);
 
-            $this->payzenRequest->set('payment_cards', $paymentCards);
+            $this->sogecommerceRequest->set('payment_cards', $paymentCards);
         }
 
         // Set mutiple payment option.
-        $option = @unserialize($info->getAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::MULTI_OPTION));
+        $option = @unserialize($info->getAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::MULTI_OPTION));
 
-        $amount = $this->payzenRequest->get('amount');
+        $amount = $this->sogecommerceRequest->get('amount');
         $first = ! empty($option['first']) ? round(($option['first'] / 100) * $amount) : null;
-        $this->payzenRequest->setMultiPayment($amount, $first, $option['count'], $option['period']);
-        $this->payzenRequest->set('contracts', ($option['contract']) ? 'CB=' . $option['contract'] : null);
+        $this->sogecommerceRequest->setMultiPayment($amount, $first, $option['count'], $option['period']);
+        $this->sogecommerceRequest->set('contracts', ($option['contract']) ? 'CB=' . $option['contract'] : null);
 
-        $this->dataHelper->log('Multiple payment configuration is ' . $this->payzenRequest->get('payment_config')
+        $this->dataHelper->log('Multiple payment configuration is ' . $this->sogecommerceRequest->get('payment_config')
             . ', order ID: #' . $order->getIncrementId());
     }
 
@@ -158,13 +158,13 @@ class Multi extends Payzen
 
         $info = $this->getInfoInstance();
 
-        $payzenData = $this->extractPaymentData($data);
+        $sogecommerceData = $this->extractPaymentData($data);
 
         // Load option informations.
-        $option = $this->getOption($payzenData->getData('payzen_multi_option'));
+        $option = $this->getOption($sogecommerceData->getData('sogecommerce_multi_option'));
 
-        $info->setCcType($payzenData->getData('payzen_multi_cc_type'))
-            ->setAdditionalInformation(\Lyranetwork\Payzen\Helper\Payment::MULTI_OPTION, serialize($option));
+        $info->setCcType($sogecommerceData->getData('sogecommerce_multi_cc_type'))
+            ->setAdditionalInformation(\Lyranetwork\Sogecommerce\Helper\Payment::MULTI_OPTION, serialize($option));
 
         return $this;
     }

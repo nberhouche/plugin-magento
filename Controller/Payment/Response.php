@@ -1,20 +1,20 @@
 <?php
 /**
  * Copyright © Lyra Network.
- * This file is part of PayZen plugin for Magento 2. See COPYING.md for license details.
+ * This file is part of Sogecommerce plugin for Magento 2. See COPYING.md for license details.
  *
  * @author    Lyra Network (https://www.lyra.com/)
  * @copyright Lyra Network
  * @license   https://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  */
-namespace Lyranetwork\Payzen\Controller\Payment;
+namespace Lyranetwork\Sogecommerce\Controller\Payment;
 
-use Lyranetwork\Payzen\Helper\Payment;
+use Lyranetwork\Sogecommerce\Helper\Payment;
 
 class Response extends \Magento\Framework\App\Action\Action
 {
     /**
-     * @var \Lyranetwork\Payzen\Helper\Data
+     * @var \Lyranetwork\Sogecommerce\Helper\Data
      */
     protected $dataHelper;
 
@@ -24,7 +24,7 @@ class Response extends \Magento\Framework\App\Action\Action
     protected $quoteRepository;
 
     /**
-     * @var \Lyranetwork\Payzen\Controller\Processor\ResponseProcessor
+     * @var \Lyranetwork\Sogecommerce\Controller\Processor\ResponseProcessor
      */
     protected $responseProcessor;
 
@@ -34,23 +34,23 @@ class Response extends \Magento\Framework\App\Action\Action
     protected $resultPageFactory;
 
     /**
-     * @var \Lyranetwork\Payzen\Helper\Payment
+     * @var \Lyranetwork\Sogecommerce\Helper\Payment
      */
     protected $paymentHelper;
 
     /**
      * @param \Magento\Framework\App\Action\Context $context
      * @param \Magento\Quote\Api\CartRepositoryInterface $quoteRepository
-     * @param \Lyranetwork\Payzen\Controller\Processor\ResponseProcessor $responseProcessor
+     * @param \Lyranetwork\Sogecommerce\Controller\Processor\ResponseProcessor $responseProcessor
      * @param \Magento\Framework\View\Result\PageFactory $resultPageFactory
-     * @param \Lyranetwork\Payzen\Helper\Payment $paymentHelper
+     * @param \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
         \Magento\Quote\Api\CartRepositoryInterface $quoteRepository,
-        \Lyranetwork\Payzen\Controller\Processor\ResponseProcessor $responseProcessor,
+        \Lyranetwork\Sogecommerce\Controller\Processor\ResponseProcessor $responseProcessor,
         \Magento\Framework\View\Result\PageFactory $resultPageFactory,
-        \Lyranetwork\Payzen\Helper\Payment $paymentHelper
+        \Lyranetwork\Sogecommerce\Helper\Payment $paymentHelper
     ) {
         $this->quoteRepository = $quoteRepository;
         $this->responseProcessor = $responseProcessor;
@@ -78,13 +78,13 @@ class Response extends \Magento\Framework\App\Action\Action
             $response = $data['response'];
             $result = $this->responseProcessor->execute($order, $response);
 
-            $updateOrder = $this->getRequest()->getParam('payzen_update_order', false);
+            $updateOrder = $this->getRequest()->getParam('sogecommerce_update_order', false);
             if ($updateOrder) {
                 return null;
             }
 
             return $this->redirectResponse($order, $result['case'], $result['warn']);
-        } catch (\Lyranetwork\Payzen\Model\ResponseException $e) {
+        } catch (\Lyranetwork\Sogecommerce\Model\ResponseException $e) {
             $this->dataHelper->log($e->getMessage(), \Psr\Log\LogLevel::ERROR);
             return $this->redirectError($order);
         }
@@ -137,7 +137,7 @@ class Response extends \Magento\Framework\App\Action\Action
 
         $storeId = $order->getStore()->getId();
         if ($this->dataHelper->getCommonConfigData('ctx_mode', $storeId) === 'TEST') {
-            $features = \Lyranetwork\Payzen\Helper\Data::$pluginFeatures;
+            $features = \Lyranetwork\Sogecommerce\Helper\Data::$pluginFeatures;
             if ($features['prodfaq']) {
                 // Display going to production message.
                 $message = __('GOING INTO PRODUCTION: You want to know how to put your shop into production mode, please read chapters &laquo; Proceeding to test phase &raquo; and &laquo; Shifting the shop to production mode &raquo; in the documentation of the module.');
@@ -150,7 +150,7 @@ class Response extends \Magento\Framework\App\Action\Action
                 if ($this->dataHelper->isMaintenanceMode()) {
                     $message = __('The shop is in maintenance mode.The automatic notification cannot work.');
                 } else {
-                    $message = __('The automatic validation has not worked. Have you correctly set up the notification URL in your PayZen Back Office?');
+                    $message = __('The automatic validation has not worked. Have you correctly set up the notification URL in your Sogecommerce Back Office?');
                     $message .= '&nbsp;';
                     $message .= __('For understanding the problem, please read the documentation of the module:&nbsp;&nbsp;&nbsp;- Chapter &laquo; To read carefully before going further &raquo;&nbsp;&nbsp;&nbsp;- Chapter &laquo; Notification URL settings &raquo;');
                 }
