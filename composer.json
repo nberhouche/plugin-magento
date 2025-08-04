@@ -1,5 +1,5 @@
 {
-	"name" : "lyranetwork/module-payzen",
+	"name" : "lyranetwork/module-lyranetwork-magento",
 	"description" : "PayZen payment platform integration for Magento 2",
 	"require" : {
 		"php" : "~7|~8"
